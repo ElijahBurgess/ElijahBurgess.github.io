@@ -2,17 +2,29 @@
 Proxmox Homelab API Backend for Personal AI Portfolio & Coaching Website
 Deployed on CT 104 (192.168.0.108:8006) at /opt/apps/website-api/main.py
 """
+import asyncio
+import base64
+import json
+import logging
 import os
-import time
+import re
 import sqlite3
+import time
+import urllib.parse
+from collections import defaultdict
+from datetime import datetime
+from email.message import EmailMessage
+from email.utils import formataddr, format_datetime, make_msgid
 from pathlib import Path
 from typing import Optional, List, Dict, Any
-from collections import defaultdict
+from zoneinfo import ZoneInfo
 
 import httpx
 from fastapi import FastAPI, HTTPException, Request, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, field_validator
+
+logger = logging.getLogger("website-api")
 
 app = FastAPI(
     title="Elijah Burgess — Portfolio & Coaching Homelab API",
@@ -40,6 +52,14 @@ app.add_middleware(
 
 DB_PATH = Path(os.environ.get("WEBSITE_DB_PATH", "/opt/apps/website-api/inquiries.db"))
 DEAL_HUNTER_DB = Path(os.environ.get("DEAL_HUNTER_DB_PATH", "/opt/apps/deal-hunter-data/deal_hunter.db"))
+GMAIL_TOKEN_PATH = Path(os.environ.get("GMAIL_TOKEN_FILE", "/opt/apps/website-api/gmail_token.json"))
+WEBSITE_INBOX_ADDRESS = os.environ.get("WEBSITE_INBOX_ADDRESS", "elib@eliburgessconsulting.com")
+INQUIRY_TZ = ZoneInfo("America/Chicago")
+_EMAIL_RE = re.compile(r"^[^@\s\r\n<>]+@[^@\s\r\n<>]+\.[^@\s\r\n<>]+$")
+
+_gmail_token_lock = asyncio.Lock()
+_gmail_cached_access_token: Optional[str] = None
+_gmail_cached_expires_at: float = 0.0
 
 # Lightweight in-memory rate limiting: max 5 requests per 600s window per client IP
 _inquiry_rate_limits: Dict[str, List[float]] = defaultdict(list)
@@ -138,6 +158,170 @@ def _load_fanout_endpoints() -> tuple[Optional[str], Optional[str]]:
     return ntfy_url, discord_webhook
 
 
+def _sanitize_header_text(val: str) -> str:
+    return re.sub(r"[\r\n]+", " ", val).strip()
+
+
+def _build_reply_mailto(name: str, email_addr: str, tier: str, message: str, ts: float) -> str:
+    """
+    Builds an RFC-6068 mailto: link (strictly <= 500 chars for Pushover's 512-char URL limit)
+    using %20 percent-encoding so mobile Gmail / Mail apps pre-fill To, Subject, and quoted body cleanly.
+    """
+    clean_email = _sanitize_header_text(email_addr)
+    clean_name = _sanitize_header_text(name)
+    clean_tier = _sanitize_header_text(tier or "General Inquiry")
+    first_name = clean_name.split()[0] if clean_name else "there"
+    subject = f"Re: Website Inquiry ({clean_tier})"
+    dt_str = datetime.fromtimestamp(ts, tz=INQUIRY_TZ).strftime("%b %d, %Y at %-I:%M %p %Z")
+
+    for max_quote in (180, 100, 40, 0):
+        if max_quote > 0:
+            snippet = message.strip()
+            if len(snippet) > max_quote:
+                snippet = snippet[:max_quote].rstrip() + "..."
+            quoted = "\n".join(f"> {line}" for line in snippet.splitlines())
+            body = f"Hi {first_name},\n\n\n\nOn {dt_str}, {clean_name} <{clean_email}> wrote:\n{quoted}"
+            url = (
+                f"mailto:{urllib.parse.quote(clean_email, safe='@._+-')}"
+                f"?subject={urllib.parse.quote(subject, safe='')}"
+                f"&body={urllib.parse.quote(body, safe='')}"
+            )
+        else:
+            url = (
+                f"mailto:{urllib.parse.quote(clean_email, safe='@._+-')}"
+                f"?subject={urllib.parse.quote(subject, safe='')}"
+            )
+        if len(url) <= 500:
+            return url
+
+    return f"mailto:{urllib.parse.quote(clean_email, safe='@._+-')}"[:500]
+
+
+async def _get_gmail_access_token(client: httpx.AsyncClient, force_refresh: bool = False) -> Optional[str]:
+    global _gmail_cached_access_token, _gmail_cached_expires_at
+    if not GMAIL_TOKEN_PATH.is_file():
+        return None
+
+    async with _gmail_token_lock:
+        now = time.time()
+        if not force_refresh and _gmail_cached_access_token and now < _gmail_cached_expires_at - 120:
+            return _gmail_cached_access_token
+
+        try:
+            tok_data = json.loads(GMAIL_TOKEN_PATH.read_text(encoding="utf-8"))
+        except Exception as exc:
+            logger.warning("Failed reading Gmail token file: %s", type(exc).__name__)
+            return None
+
+        client_id = tok_data.get("client_id")
+        client_secret = tok_data.get("client_secret")
+        refresh_token = tok_data.get("refresh_token")
+        if not (client_id and client_secret and refresh_token):
+            return None
+
+        resp = await client.post(
+            "https://oauth2.googleapis.com/token",
+            data={
+                "client_id": client_id,
+                "client_secret": client_secret,
+                "refresh_token": refresh_token,
+                "grant_type": "refresh_token",
+            },
+        )
+        resp.raise_for_status()
+        refreshed = resp.json()
+        access_token = refreshed.get("access_token")
+        expires_in = float(refreshed.get("expires_in", 3500))
+        if not access_token:
+            return None
+
+        _gmail_cached_access_token = access_token
+        _gmail_cached_expires_at = now + expires_in
+
+        try:
+            tok_data["access_token"] = access_token
+            tok_data["expires_in"] = int(expires_in)
+            tmp_path = GMAIL_TOKEN_PATH.with_suffix(".json.tmp")
+            tmp_path.write_text(json.dumps(tok_data, indent=2), encoding="utf-8")
+            os.chmod(tmp_path, 0o600)
+            os.replace(tmp_path, GMAIL_TOKEN_PATH)
+        except OSError:
+            pass
+
+        return access_token
+
+
+async def _deliver_inquiry_to_gmail(
+    inquiry_id: int,
+    created_ts: float,
+    name: str,
+    email_addr: str,
+    service_tier: str,
+    message_body: str,
+) -> None:
+    """
+    Imports website inquiries directly into the business Gmail inbox (INBOX + UNREAD + IMPORTANT,
+    neverMarkSpam=true) with Reply-To set to the visitor's email for native 1-click Gmail replies.
+    """
+    if not GMAIL_TOKEN_PATH.is_file():
+        return
+
+    clean_name = _sanitize_header_text(name)
+    clean_email = _sanitize_header_text(email_addr)
+    tier_label = _sanitize_header_text(service_tier or "General Inquiry")
+    dt = datetime.fromtimestamp(created_ts, tz=INQUIRY_TZ)
+    dt_str = dt.strftime("%Y-%m-%d %I:%M:%S %p %Z")
+
+    mime_msg = EmailMessage()
+    mime_msg["From"] = formataddr((f"{clean_name} (Website Inquiry)", clean_email))
+    mime_msg["To"] = formataddr(("Elijah Burgess", WEBSITE_INBOX_ADDRESS))
+    mime_msg["Reply-To"] = formataddr((clean_name, clean_email))
+    mime_msg["Subject"] = f"Website Inquiry ({tier_label}) — {clean_name}"
+    mime_msg["Date"] = format_datetime(dt)
+    mime_msg["Message-ID"] = make_msgid(idstring=f"inquiry-{inquiry_id}", domain="eliburgessconsulting.com")
+    mime_msg.set_content(
+        "New inquiry submitted on eliburgessconsulting.com:\n\n"
+        f"Name:  {clean_name}\n"
+        f"Email: {clean_email}\n"
+        f"Topic: {tier_label}\n"
+        f"Time:  {dt_str}\n"
+        "------------------------------------------------------------\n\n"
+        f"{message_body}\n\n"
+        "------------------------------------------------------------\n"
+        f"(Hit Reply in Gmail to respond directly to {clean_email})"
+    )
+
+    raw_b64 = base64.urlsafe_b64encode(mime_msg.as_bytes()).decode("ascii")
+    import_url = "https://gmail.googleapis.com/gmail/v1/users/me/messages/import?neverMarkSpam=true&internalDateSource=dateHeader"
+    payload = {
+        "raw": raw_b64,
+        "labelIds": ["INBOX", "UNREAD", "IMPORTANT"],
+    }
+
+    try:
+        async with httpx.AsyncClient(timeout=6.0) as client:
+            token = await _get_gmail_access_token(client, force_refresh=False)
+            if not token:
+                return
+            resp = await client.post(
+                import_url,
+                json=payload,
+                headers={"Authorization": f"Bearer {token}"},
+            )
+            if resp.status_code == 401:
+                token = await _get_gmail_access_token(client, force_refresh=True)
+                if token:
+                    resp = await client.post(
+                        import_url,
+                        json=payload,
+                        headers={"Authorization": f"Bearer {token}"},
+                    )
+            if resp.status_code >= 400:
+                logger.warning("Gmail inquiry import returned HTTP %s", resp.status_code)
+    except Exception as exc:
+        logger.warning("Gmail inquiry delivery failed: %s", type(exc).__name__)
+
+
 def init_db():
     try:
         DB_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -183,7 +367,7 @@ class InquiryRequest(BaseModel):
     @classmethod
     def validate_email(cls, v: str) -> str:
         s = v.strip()
-        if not ("@" in s and len(s) <= 254):
+        if not (len(s) <= 254 and _EMAIL_RE.match(s)):
             raise ValueError("A valid email address is required (max 254 characters).")
         return s
 
@@ -309,60 +493,75 @@ async def submit_inquiry(req: InquiryRequest, request: Request):
         )
 
     # 3. WAL-mode SQLite insertion
+    created_ts = time.time()
+    tier_label = _sanitize_header_text(req.service_tier or "General")
+    clean_name = _sanitize_header_text(req.name)
+    clean_email = _sanitize_header_text(req.email)
+
     with sqlite3.connect(DB_PATH) as conn:
         conn.execute("PRAGMA journal_mode=WAL;")
         conn.execute("PRAGMA busy_timeout=5000;")
         cur = conn.execute(
             "INSERT INTO inquiries (created_at, name, email, service_tier, message) VALUES (?, ?, ?, ?, ?)",
-            (time.time(), req.name, req.email, req.service_tier or "General", req.message),
+            (created_ts, clean_name, clean_email, tier_label, req.message),
         )
-        inquiry_id = cur.lastrowid
+        inquiry_id = int(cur.lastrowid or 0)
 
-    # 4. Instant Pushover Notification (failures never break the response)
-    user_key, api_token = _load_pushover_creds()
-    if user_key and api_token:
+    # 4. Concurrent Pushover (with 1-tap mailto: reply button), Gmail Inbox import, and optional fan-out
+    async def _send_pushover() -> None:
+        user_key, api_token = _load_pushover_creds()
+        if not (user_key and api_token):
+            return
+        reply_mailto = _build_reply_mailto(clean_name, clean_email, tier_label, req.message, created_ts)
         try:
-            async with httpx.AsyncClient(timeout=3.0) as client:
+            async with httpx.AsyncClient(timeout=4.0) as client:
                 await client.post(
                     "https://api.pushover.net/1/messages.json",
                     data={
                         "token": api_token,
                         "user": user_key,
-                        "title": f"New Website Inquiry: {req.service_tier}",
-                        "message": f"{req.name} <{req.email}>\n\n{req.message[:400]}",
+                        "title": f"Website Inquiry: {tier_label} — {clean_name}"[:250],
+                        "message": f"From: {clean_name} ({clean_email})\nTopic: {tier_label}\n\n{req.message[:750]}",
+                        "url": reply_mailto,
+                        "url_title": f"Reply in Gmail ({clean_email})"[:100],
                     },
                 )
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning("Pushover inquiry delivery failed: %s", type(exc).__name__)
 
-    # 5. Optional Notification Fan-Out: NTFY and Discord Webhook (failures never break the response)
-    ntfy_url, discord_webhook = _load_fanout_endpoints()
-    if ntfy_url:
-        try:
-            async with httpx.AsyncClient(timeout=3.0) as client:
-                tier_label = req.service_tier or "General"
-                body_text = f"From: {req.name} <{req.email}>\nTopic: {tier_label}\n\n{req.message}"
-                await client.post(
-                    ntfy_url,
-                    content=body_text.encode("utf-8"),
-                    headers={
-                        "Title": f"New Website Inquiry ({tier_label})",
-                        "Content-Type": "text/plain; charset=utf-8",
-                    },
-                )
-        except Exception:
-            pass
+    async def _send_fanout() -> None:
+        ntfy_url, discord_webhook = _load_fanout_endpoints()
+        if ntfy_url:
+            try:
+                async with httpx.AsyncClient(timeout=3.0) as client:
+                    body_text = f"From: {clean_name} <{clean_email}>\nTopic: {tier_label}\n\n{req.message}"
+                    await client.post(
+                        ntfy_url,
+                        content=body_text.encode("utf-8"),
+                        headers={
+                            "Title": f"New Website Inquiry ({tier_label})",
+                            "Content-Type": "text/plain; charset=utf-8",
+                        },
+                    )
+            except Exception:
+                pass
 
-    if discord_webhook:
-        try:
-            async with httpx.AsyncClient(timeout=3.0) as client:
-                tier_label = req.service_tier or "General"
-                discord_payload = {
-                    "content": f"**New Website Inquiry ({tier_label})**\nFrom: {req.name} <{req.email}>\n\n{req.message[:1800]}"
-                }
-                await client.post(discord_webhook, json=discord_payload)
-        except Exception:
-            pass
+        if discord_webhook:
+            try:
+                async with httpx.AsyncClient(timeout=3.0) as client:
+                    discord_payload = {
+                        "content": f"**New Website Inquiry ({tier_label})**\nFrom: {clean_name} <{clean_email}>\n\n{req.message[:1800]}"
+                    }
+                    await client.post(discord_webhook, json=discord_payload)
+            except Exception:
+                pass
+
+    await asyncio.gather(
+        _send_pushover(),
+        _deliver_inquiry_to_gmail(inquiry_id, created_ts, clean_name, clean_email, tier_label, req.message),
+        _send_fanout(),
+        return_exceptions=True,
+    )
 
     return {
         "ok": True,
