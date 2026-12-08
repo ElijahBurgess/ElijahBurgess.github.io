@@ -2,7 +2,7 @@
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/tokens.css';
-import { navItems, siteMeta } from '../data/site-content';
+import { navItems, servicesContent, siteMeta } from '../data/site-content';
 
 export interface Props {
   title?: string;
@@ -38,12 +38,34 @@ const structuredData = {
       '@type': 'Person',
       '@id': `${siteMeta.siteUrl}/#person`,
       name: siteMeta.name,
+      alternateName: [siteMeta.shortName],
       url: siteMeta.siteUrl,
+      email: `mailto:${siteMeta.email}`,
       image: `${siteMeta.siteUrl}/images/Eliheadshot.jpg`,
       jobTitle: 'AI & Workflow Consultant, Systems Builder & Coach',
+      description: siteMeta.defaultDescription,
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Western Governors University',
+      },
+      knowsAbout: [
+        'AI Consulting',
+        'Workflow Automation',
+        'Human-in-the-Loop AI Verification',
+        'Maker-Checker AI Auditing',
+        'Local-First AI & Retrieval Systems',
+        'Model Context Protocol (FastMCP)',
+        'Custom Software Engineering',
+        'Python',
+        'FastAPI',
+        'TypeScript',
+        'Rust',
+        'SQLite',
+        '1-on-1 AI Training & Coaching',
+        'Motivational Interviewing',
+      ],
       worksFor: {
-        '@type': 'Organization',
-        name: 'Burgess Meditation LLC',
+        '@id': `${siteMeta.siteUrl}/#service`,
       },
       address: {
         '@type': 'PostalAddress',
@@ -57,7 +79,10 @@ const structuredData = {
       '@type': 'ProfessionalService',
       '@id': `${siteMeta.siteUrl}/#service`,
       name: siteMeta.brand,
+      legalName: 'Burgess Meditation LLC',
+      alternateName: ['Eli Burgess', 'Eli Burgess Consulting'],
       url: siteMeta.siteUrl,
+      email: `mailto:${siteMeta.email}`,
       logo: `${siteMeta.siteUrl}/favicon.svg`,
       image: `${siteMeta.siteUrl}/images/Eliheadshot.jpg`,
       description: siteMeta.defaultDescription,
@@ -67,8 +92,105 @@ const structuredData = {
         addressRegion: 'WI',
         addressCountry: 'US',
       },
+      areaServed: [
+        {
+          '@type': 'City',
+          name: 'Madison',
+          containedInPlace: {
+            '@type': 'State',
+            name: 'Wisconsin',
+          },
+        },
+        {
+          '@type': 'State',
+          name: 'Wisconsin',
+        },
+        {
+          '@type': 'Country',
+          name: 'United States',
+        },
+      ],
+      knowsAbout: [
+        'Small Business AI Consulting',
+        'Workflow Automation',
+        'Human-in-the-Loop AI Systems',
+        'Maker-Checker AI Auditing',
+        'Private & Local-First AI Retrieval (MCP)',
+        'Billing, Scheduling & Document Automation',
+        '1-on-1 Personal AI Setup & Training',
+        '1-on-1 Execution Coaching',
+      ],
       founder: {
         '@id': `${siteMeta.siteUrl}/#person`,
+      },
+      sameAs: [
+        siteMeta.linkedin,
+        siteMeta.github,
+        'https://eliburgessconsulting.com',
+      ],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'consultations',
+        email: siteMeta.email,
+        url: `${siteMeta.siteUrl}/#contact`,
+        availableLanguage: 'English',
+      },
+      potentialAction: {
+        '@type': 'ScheduleAction',
+        name: 'Book a Free 30-Min Intro Consult',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: `${siteMeta.siteUrl}/#contact`,
+          actionPlatform: [
+            'http://schema.org/DesktopWebPlatform',
+            'http://schema.org/MobileWebPlatform',
+          ],
+        },
+      },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'AI Consulting, Workflow Automation & Coaching Services',
+        itemListElement: servicesContent.items.map((service) => ({
+          '@type': 'Offer',
+          url: `${siteMeta.siteUrl}/#services`,
+          itemOffered: {
+            '@type': 'Service',
+            name: service.title,
+            serviceType: service.tierValue,
+            description: `${service.summary} Key outcomes: ${service.outcomes.join('; ')}.`,
+            audience: {
+              '@type': 'Audience',
+              audienceType: service.audience,
+            },
+            provider: {
+              '@id': `${siteMeta.siteUrl}/#service`,
+            },
+          },
+        })),
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteMeta.siteUrl}/#website`,
+      url: siteMeta.siteUrl,
+      name: 'Eli Burgess Consulting',
+      alternateName: [siteMeta.brand, siteMeta.name],
+      description: siteMeta.defaultDescription,
+      publisher: {
+        '@id': `${siteMeta.siteUrl}/#service`,
+      },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: pageTitle,
+      description,
+      isPartOf: {
+        '@id': `${siteMeta.siteUrl}/#website`,
+      },
+      about: {
+        '@id': `${siteMeta.siteUrl}/#service`,
       },
     },
   ],
@@ -99,10 +221,12 @@ const structuredData = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(structuredData)}
-    />
+    {!noindex && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')}
+      />
+    )}
 
     <script is:inline>
       (function () {
