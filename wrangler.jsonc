@@ -8,9 +8,12 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page",
     "run_worker_first": [
-      "/google43c3fa07e4f754c4.html"
+      "/*",
+      "!/_astro/*",
+      "!/images/*"
     ]
   },
   "routes": [

@@ -208,6 +208,9 @@ def test_full_booking_lifecycle_api(tmp_path: Path):
     booking = r_book.json()["booking"]
     assert booking["status"] == "confirmed"
     assert booking["meet_url"].startswith("https://meet.google.com/")
+    assert booking["manage_url"].startswith(
+        "https://www.eliburgessconsulting.com/booking/manage/?token="
+    )
     assert "token=" in booking["manage_url"]
     token = booking["manage_url"].split("token=")[1]
 

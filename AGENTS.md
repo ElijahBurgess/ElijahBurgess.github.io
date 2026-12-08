@@ -21,18 +21,23 @@
 
 ## 2. Sleek Technical Studio UI & Anti-Bloat Rules
 
-1. **Single Source of Homepage Copy (`<= 450` words):**
-   - All homepage headlines, project summaries, service descriptions, and bio copy live in [`src/data/site-content.ts`](file:///home/elib_fedora/Antigravity/Dashmanager/Website/src/data/site-content.ts).
-   - `.astro` homepage components (`Hero`, `ProjectsGrid`, `ServicesLedger`, `BioSection`, `IntakeSection`) MUST NOT contain hardcoded marketing prose.
-2. **Crisp Bordered Surface Hierarchy (`v2.2` — AI Consulting Focus):**
+1. **Brand Identity & Canonical URL Convention:**
+   - **Primary Display Brand:** **`Eli Burgess`** / **`Eli Burgess Consulting`** (operating legally through **`Burgess Meditation LLC`**). Keep `Elijah Burgess` / `Elijah Burgess Consulting` in JSON-LD `alternateName` arrays, `public/llms.txt`, and external profile URLs (`github.com/ElijahBurgess`, `linkedin.com/in/elijah-burgess`). Never rename the Cloudflare Worker (`"name": "elijahburgess-github-io"` in `wrangler.jsonc`).
+   - **Canonical Host & Trailing Slashes:** Canonical host is **`https://www.eliburgessconsulting.com`** and all extensionless routes use **trailing slashes** (`/`). `worker/index.js` + `wrangler.jsonc` (`html_handling: "force-trailing-slash"`) perform single-hop `301` redirects from apex and slashless paths to `https://www.eliburgessconsulting.com/<path>/` while keeping `/google43c3fa07e4f754c4.html` `200 OK` on both hosts. `astro.config.mjs` mirrors trailing-slash redirects on `VM 102` dev preview (`:4321`).
+   - **Single Source of Homepage Copy (`<= 450` words):** All homepage headlines, service descriptions, project summaries, bio copy, FAQs, and contact copy live in [`src/data/site-content.ts`](file:///home/elib_fedora/Antigravity/Dashmanager/Website/src/data/site-content.ts). `.astro` homepage components (`Hero`, `ServicesLedger`, `ProjectsGrid`, `BioSection`, `FaqAccordion`, `IntakeSection`) MUST NOT contain hardcoded marketing prose.
+2. **Homepage Layout & Site Architecture (`Hero → Services → Projects → Bio → FAQ → Contact`):**
    - **Design Tokens:** Defined in [`src/styles/tokens.css`](file:///home/elib_fedora/Antigravity/Dashmanager/Website/src/styles/tokens.css) (`--bg-canvas: #080b10`, `--bg-panel: #0e131d`, `--bg-elevated: #131a27`, `--border-hairline: rgba(255, 255, 255, 0.16)`).
-   - **Hero (`Hero.astro`):** Circular top portrait (`Eliheadshot-avatar.jpg`, `loading="eager"`), consulting client availability pill, LinkedIn + GitHub social links, and 3 bordered value boxes for businesses & individuals.
-   - **Elevated Showcase Surfaces (`--bg-elevated`)** are used for `#projects` (`ProjectsGrid.astro`) and the `#contact` form (`IntakeSection.astro`, defaulting to `Business AI Consulting`), while text sections (`#services`, `#bio`, `#contact` engagement info) use crisp `1px` bordered `--bg-panel` boxes so no section ever reads like an unstructured wall of text.
-   - **`#bio` (`BioSection.astro`)** uses a 2-panel bordered split: **1 concise paragraph** + stack/education cells on the left, and **5 bulleted current AI & software highlights** on the right.
-   - **Project Subpages (`src/pages/projects/*.astro`)** inherit [`src/layouts/ProjectLayout.astro`](file:///home/elib_fedora/Antigravity/Dashmanager/Website/src/layouts/ProjectLayout.astro) (`<= 250` words of bordered architectural prose + interactive explorer/launchers).
+   - **Homepage Flow:** `Hero` (`Hero.astro` with circular `Eliheadshot-avatar.jpg` + availability pill + 3 value boxes) → `01 / Services` (`ServicesLedger.astro`) → `02 / Proven Systems` (`ProjectsGrid.astro`, `--bg-elevated`) → `03 / Bio & Track Record` (`BioSection.astro`, 2-panel split) → `04 / FAQ` (`FaqAccordion.astro` + `FAQPage` JSON-LD) → `05 / Contact` (`IntakeSection.astro`, live Google Calendar/Meet scheduler + inquiry form with 30-day first-touch UTM attribution).
+   - **Buyer-Intent Service Routes (`ServiceLayout.astro`):**
+     - `/ai-consulting-madison-wi/`
+     - `/services/workflow-automation/`
+     - `/services/personal-ai-training/`
+   - **Self-Serve Booking Portal:** `/booking/manage/` (`noindex, nofollow`, `no-referrer`, `Cache-Control: private, no-store`, excluded from `sitemap-0.xml`).
+   - **Project Subpages (`src/pages/projects/*.astro`):** Inherit [`src/layouts/ProjectLayout.astro`](file:///home/elib_fedora/Antigravity/Dashmanager/Website/src/layouts/ProjectLayout.astro) (`<= 250` words of bordered architectural prose + interactive explorer/telemetry/launchers).
+   - **AI / Search Discovery:** [`public/llms.txt`](file:///home/elib_fedora/Antigravity/Dashmanager/Website/public/llms.txt), [`public/robots.txt`](file:///home/elib_fedora/Antigravity/Dashmanager/Website/public/robots.txt), and unified JSON-LD `@graph` in `BaseLayout.astro`.
 3. **Untouchable Production Routes:**
    - `/toddler-touch-screen-lock-privacy/` (`public/toddler-touch-screen-lock-privacy/index.html`) — required for Google Play Store compliance (`com.burgessmeditation.touchguard`). Never rename or remove.
-   - `https://arena.eliburgessconsulting.com` (`CT 105`) & `/projects/deal-hunter` interactive explorer.
+   - `https://arena.eliburgessconsulting.com` (`CT 105`) & `/projects/deal-hunter/` interactive explorer.
 
 ---
 

@@ -29,7 +29,7 @@ from booking import create_booking_router
 logger = logging.getLogger("website-api")
 
 app = FastAPI(
-    title="Elijah Burgess — Portfolio & Coaching Homelab API",
+    title="Eli Burgess Consulting — Portfolio & Booking API",
     version="1.2.0",
 )
 
@@ -279,7 +279,7 @@ async def _deliver_inquiry_to_gmail(
 
     mime_msg = EmailMessage()
     mime_msg["From"] = formataddr((f"{clean_name} (Website Inquiry)", clean_email))
-    mime_msg["To"] = formataddr(("Elijah Burgess", WEBSITE_INBOX_ADDRESS))
+    mime_msg["To"] = formataddr(("Eli Burgess", WEBSITE_INBOX_ADDRESS))
     mime_msg["Reply-To"] = formataddr((clean_name, clean_email))
     mime_msg["Subject"] = f"Website Inquiry ({tier_label}) — {clean_name}"
     mime_msg["Date"] = format_datetime(dt)
@@ -448,7 +448,7 @@ async def list_projects():
                 "stack": ["Rust", "PyO3", "ONNX Runtime", "IS-MCTS", "FastAPI", "React"],
                 "summary": "24/7 multiplayer & AI board game lounge hosting neural Kingdomino and Partnership Pinochle agents trained via self-play.",
                 "live_demo_available": True,
-                "project_url": "/projects/boredgamer-arena",
+                "project_url": "/projects/boredgamer-arena/",
                 "external_url": "https://arena.eliburgessconsulting.com",
             },
             {
@@ -456,9 +456,9 @@ async def list_projects():
                 "title": "Local-First AI Research & Bioinformatics Knowledge Engine",
                 "category": "RAG, Search & Bioinformatics",
                 "stack": ["DuckDB BM25", "Zoekt", "FastMCP", "BLAST+", "FastAPI"],
-                "summary": "Sub-10ms code search across 59 repositories, 2.6M arXiv papers, and viral genomics databases exposed via Model Context Protocol (MCP).",
+                "summary": "Sub-10ms code search across 59 repositories, 135K+ arXiv preprint abstracts, and viral genomics databases exposed via Model Context Protocol (MCP).",
                 "live_demo_available": True,
-                "project_url": "/projects/research-hub",
+                "project_url": "/projects/research-hub/",
                 "external_url": None,
             },
             {
@@ -468,7 +468,7 @@ async def list_projects():
                 "stack": ["Python", "FastAPI", "SQLite WAL", "Playwright", "Pushover API", "Docker"],
                 "summary": "Autonomous eBay scraper & valuation engine tracking enterprise server gear, minipc clusters, and calculating live market benchmarks.",
                 "live_demo_available": True,
-                "project_url": "/projects/deal-hunter",
+                "project_url": "/projects/deal-hunter/",
                 "external_url": None,
             },
             {
@@ -478,7 +478,7 @@ async def list_projects():
                 "stack": ["Python", "Google Calendar API", "Square API", "SQLite"],
                 "summary": "Self-hosted billing pipeline that extracts coaching sessions from Google Calendar, stages client reviews, and automates Square invoicing.",
                 "live_demo_available": False,
-                "project_url": "/projects/coaching-payment-tracker",
+                "project_url": "/projects/coaching-payment-tracker/",
                 "external_url": None,
             },
             {
@@ -488,7 +488,7 @@ async def list_projects():
                 "stack": ["Android", "Kotlin", "Accessibility Overlay", "Google Play"],
                 "summary": "Published Android utility (Burgess Meditation LLC) that locks screen inputs during video playback so toddlers can watch without accidental taps.",
                 "live_demo_available": False,
-                "project_url": "/projects/toddler-touch-screen-lock",
+                "project_url": "/projects/toddler-touch-screen-lock/",
                 "external_url": None,
             },
             {
@@ -828,7 +828,7 @@ async def research_status():
     fallback = {
         "online": False,
         "status": "offline",
-        "arxiv_papers": 71500,
+        "arxiv_papers": 137700,
         "viral_records": 19625,
         "pmc_articles": 0,
         "zoekt_shards": 65,

@@ -30,13 +30,18 @@ const {
   faqItems = [],
 } = Astro.props;
 
-const currentPath = canonicalPath || Astro.url.pathname;
+const rawPath = canonicalPath || Astro.url.pathname;
+const lastSeg = rawPath.split('/').pop() || '';
+const currentPath =
+  rawPath === '/' || rawPath.endsWith('/') || lastSeg.includes('.')
+    ? rawPath
+    : `${rawPath}/`;
 const canonicalUrl = new URL(currentPath, siteMeta.siteUrl).href;
 
 const pageTitle = title
-  ? title.includes('Elijah Burgess')
+  ? /\bEli(jah)?\s+Burgess\b/i.test(title)
     ? title
-    : `${title} | Elijah Burgess`
+    : `${title} | ${siteMeta.name}`
   : siteMeta.defaultTitle;
 
 const structuredData = {
@@ -46,9 +51,9 @@ const structuredData = {
       '@type': 'Person',
       '@id': `${siteMeta.siteUrl}/#person`,
       name: siteMeta.name,
-      alternateName: [siteMeta.shortName],
+      alternateName: [siteMeta.legalPersonName],
       url: siteMeta.siteUrl,
-      email: `mailto:${siteMeta.email}`,
+      email: siteMeta.email,
       image: `${siteMeta.siteUrl}/images/Eliheadshot.jpg`,
       jobTitle: 'AI & Workflow Consultant, Systems Builder & Coach',
       description: siteMeta.defaultDescription,
@@ -88,9 +93,9 @@ const structuredData = {
       '@id': `${siteMeta.siteUrl}/#service`,
       name: siteMeta.brand,
       legalName: 'Burgess Meditation LLC',
-      alternateName: ['Eli Burgess', 'Eli Burgess Consulting'],
+      alternateName: ['Eli Burgess', 'Elijah Burgess', 'Elijah Burgess Consulting'],
       url: siteMeta.siteUrl,
-      email: `mailto:${siteMeta.email}`,
+      email: siteMeta.email,
       logo: `${siteMeta.siteUrl}/favicon.svg`,
       image: `${siteMeta.siteUrl}/images/Eliheadshot.jpg`,
       description: siteMeta.defaultDescription,
@@ -181,8 +186,8 @@ const structuredData = {
       '@type': 'WebSite',
       '@id': `${siteMeta.siteUrl}/#website`,
       url: siteMeta.siteUrl,
-      name: 'Eli Burgess Consulting',
-      alternateName: [siteMeta.brand, siteMeta.name],
+      name: siteMeta.brand,
+      alternateName: ['Eli Burgess', 'Elijah Burgess', 'Elijah Burgess Consulting'],
       description: siteMeta.defaultDescription,
       publisher: {
         '@id': `${siteMeta.siteUrl}/#service`,
@@ -229,7 +234,12 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {noindex && (
+      <>
+        <meta name="robots" content="noindex, nofollow" />
+        <meta name="referrer" content="no-referrer" />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
 
@@ -266,13 +276,30 @@ const structuredData = {
         window.__API_BASE__ = isLan ? lanApi : prodApi;
 
         // First-touch attribution capture (utm_source=chatgpt.com, referrer, landing_page)
+        // Persisted in sessionStorage + 30-day localStorage fallback for multi-day return bookings
         try {
           var key = 'ebc_attribution';
+          var ttlMs = 30 * 86400 * 1000;
+          var now = Date.now();
           var params = new URLSearchParams(window.location.search);
-          var existing = {};
-          try {
-            existing = JSON.parse(sessionStorage.getItem(key) || '{}') || {};
-          } catch (_) {}
+          var readStored = function (storage) {
+            try {
+              var raw = storage.getItem(key);
+              if (!raw) return null;
+              var parsed = JSON.parse(raw);
+              if (!parsed || typeof parsed !== 'object') return null;
+              if (parsed.captured_at && now - parsed.captured_at > ttlMs) {
+                try {
+                  storage.removeItem(key);
+                } catch (_) {}
+                return null;
+              }
+              return parsed;
+            } catch (_) {
+              return null;
+            }
+          };
+          var existing = readStored(sessionStorage) || readStored(localStorage) || {};
           var utmSource = params.get('utm_source') || '';
           var utmMedium = params.get('utm_medium') || '';
           var utmCampaign = params.get('utm_campaign') || '';
@@ -285,20 +312,33 @@ const structuredData = {
               if (refHost && refHost !== curHost) extRef = rawRef.slice(0, 300);
             } catch (_) {}
           }
+          var hasNewUtm = Boolean(utmSource);
           var merged = {
-            utm_source: utmSource || existing.utm_source || '',
-            utm_medium: utmMedium || existing.utm_medium || '',
-            utm_campaign: utmCampaign || existing.utm_campaign || '',
-            referrer: existing.referrer || extRef || '',
-            landing_page: existing.landing_page || window.location.pathname || '/',
+            utm_source: hasNewUtm ? utmSource : existing.utm_source || '',
+            utm_medium: hasNewUtm ? utmMedium : utmMedium || existing.utm_medium || '',
+            utm_campaign: hasNewUtm ? utmCampaign : utmCampaign || existing.utm_campaign || '',
+            referrer: hasNewUtm ? extRef || existing.referrer || '' : existing.referrer || extRef || '',
+            landing_page: hasNewUtm
+              ? window.location.pathname || existing.landing_page || '/'
+              : existing.landing_page || window.location.pathname || '/',
+            captured_at: hasNewUtm ? now : existing.captured_at || now,
           };
-          sessionStorage.setItem(key, JSON.stringify(merged));
+          var serialized = JSON.stringify(merged);
+          try {
+            sessionStorage.setItem(key, serialized);
+          } catch (_) {}
+          try {
+            localStorage.setItem(key, serialized);
+          } catch (_) {}
           window.__getAttribution = function () {
-            try {
-              return JSON.parse(sessionStorage.getItem(key) || '{}') || merged;
-            } catch (_) {
-              return merged;
-            }
+            var cur = readStored(sessionStorage) || readStored(localStorage) || merged;
+            return {
+              utm_source: cur.utm_source || '',
+              utm_medium: cur.utm_medium || '',
+              utm_campaign: cur.utm_campaign || '',
+              referrer: cur.referrer || '',
+              landing_page: cur.landing_page || '',
+            };
           };
         } catch (_) {
           window.__getAttribution = function () {
@@ -313,13 +353,12 @@ const structuredData = {
 
     <header class="site-header">
       <div class="container header-inner">
-        <a href="/" class="brand" aria-label="Elijah Burgess Home">
+        <a href="/" class="brand" aria-label="Eli Burgess Home">
           <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <rect width="64" height="64" rx="12" fill="#111620" stroke="rgba(255,255,255,0.14)" stroke-width="2"></rect>
             <path d="M18 18h17M18 32h15M18 46h17M18 18v28M35 18c6 0 10.5 3 10.5 7s-4.5 7-10.5 7c6.5 0 11.5 3 11.5 7s-5 7-11.5 7" stroke="#f3f5f8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
-          <span class="brand-text brand-full">{siteMeta.name}</span>
-          <span class="brand-text brand-short">{siteMeta.shortName}</span>
+          <span class="brand-text">{siteMeta.name}</span>
         </a>
 
         <nav class="site-nav" aria-label="Primary">
@@ -480,10 +519,6 @@ const structuredData = {
     color: var(--text-primary);
   }
 
-  .brand-short {
-    display: none;
-  }
-
   @media (max-width: 560px) {
     .brand-text {
       font-size: 0.9rem;
@@ -504,14 +539,6 @@ const structuredData = {
   }
 
   @media (max-width: 460px) {
-    .brand-full {
-      display: none;
-    }
-
-    .brand-short {
-      display: inline;
-    }
-
     .header-inner,
     .site-nav {
       gap: 0.5rem;

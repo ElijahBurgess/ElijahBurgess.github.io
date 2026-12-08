@@ -5,7 +5,7 @@ import ProjectLayout from '../../layouts/ProjectLayout.astro';
 <ProjectLayout
   title="Local-First AI Research & Bioinformatics Hub"
   description="Private MCP retrieval server on Proxmox CT 107 unifying sub-10ms Zoekt code search, DevDocs and Kiwix offline archives, DuckDB BM25 arXiv search, and NCBI BLAST+ genomics."
-  canonicalPath="/projects/research-hub"
+  canonicalPath="/projects/research-hub/"
   category="Retrieval Systems & Bioinformatics"
   summary="Private Model Context Protocol (FastMCP) server on Proxmox CT 107 giving coding and scientific agents sub-10ms local access to source repositories, offline documentation, arXiv literature, and viral sequence indexes."
   stack={['FastMCP', 'Zoekt', 'DuckDB BM25', 'virology.duckdb · BLAST+', 'DevDocs · Kiwix']}
@@ -34,8 +34,8 @@ import ProjectLayout from '../../layouts/ProjectLayout.astro';
         <span class="corpus-sub mono" id="kpi-repos">59 local &amp; upstream repos (&lt;10ms)</span>
       </div>
       <div class="corpus-cell">
-        <span class="spec-label">arXiv Literature</span>
-        <strong class="corpus-val mono" id="kpi-arxiv">71,500+</strong>
+        <span class="spec-label">arXiv Abstracts</span>
+        <strong class="corpus-val mono" id="kpi-arxiv">135,000+</strong>
         <span class="corpus-sub mono">DuckDB inverted BM25 (~3ms)</span>
       </div>
       <div class="corpus-cell">
@@ -109,7 +109,7 @@ import ProjectLayout from '../../layouts/ProjectLayout.astro';
       <div class="spec-cell">
         <span class="spec-label">03 / Literature</span>
         <h3 class="spec-title">DuckDB BM25 arXiv</h3>
-        <p class="spec-text">71,500+ CS, AI, and q-bio preprints stored in columnar DuckDB tables with inverted BM25 scoring across titles and abstracts in ~2.8 ms.</p>
+        <p class="spec-text">135,000+ CS, AI, math, and quantitative science preprint abstracts stored in columnar DuckDB tables with inverted BM25 scoring across titles and abstracts in ~2.8 ms.</p>
       </div>
       <div class="spec-cell">
         <span class="spec-label">04 / Bioinformatics</span>

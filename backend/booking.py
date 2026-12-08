@@ -36,10 +36,10 @@ _TOKEN_RE = re.compile(r"^[A-Za-z0-9_-]{24,128}$")
 
 # Default schedule: Tuesday (1) & Thursday (3), 1:00 PM - 4:30 PM America/Chicago
 DEFAULT_BOOKING_CONFIG: Dict[str, Any] = {
-    "host_name": "Elijah Burgess",
+    "host_name": "Eli Burgess",
     "host_email": "elijahpb@gmail.com",
     "host_timezone": "America/Chicago",
-    "site_url": "https://eliburgessconsulting.com",
+    "site_url": "https://www.eliburgessconsulting.com",
     "primary_calendar_id": "primary",
     "check_calendars": ["primary"],
     "duration_min": 30,
@@ -949,7 +949,7 @@ def create_booking_router(
                 dt_now = datetime.fromtimestamp(created_ts, tz=ZoneInfo(host_tz))
                 mime_msg = EmailMessage()
                 mime_msg["From"] = formataddr((f"{name} (Website Booking)", email))
-                mime_msg["To"] = formataddr(("Elijah Burgess", website_inbox_address))
+                mime_msg["To"] = formataddr(("Eli Burgess", website_inbox_address))
                 mime_msg["Reply-To"] = formataddr((name, email))
                 mime_msg["Subject"] = subject
                 mime_msg["Date"] = format_datetime(dt_now)
@@ -1140,7 +1140,7 @@ def create_booking_router(
             end_iso = valid_slots[req.start_iso]
             start_dt_utc = _parse_iso_utc(req.start_iso)
             manage_token = secrets.token_urlsafe(32)
-            manage_url = f"{site_url}/booking/manage?token={manage_token}"
+            manage_url = f"{site_url}/booking/manage/?token={manage_token}"
 
             description = _build_event_description(
                 host_name=str(cfg["host_name"]),
@@ -1351,7 +1351,7 @@ def create_booking_router(
             new_end_iso = valid_slots[req.new_start_iso]
             new_start_dt = _parse_iso_utc(req.new_start_iso)
             effective_tz = req.visitor_tz or row["visitor_tz"] or ""
-            manage_url = f"{site_url}/booking/manage?token={req.token}"
+            manage_url = f"{site_url}/booking/manage/?token={req.token}"
 
             description = _build_event_description(
                 host_name=str(cfg["host_name"]),
@@ -1500,7 +1500,7 @@ def create_booking_router(
             visitor_tz=row["visitor_tz"] or "",
             host_tz=host_tz_name,
             meet_url=row["meet_url"] or "",
-            manage_url=f"{site_url}/booking/manage?token={req.token}",
+            manage_url=f"{site_url}/booking/manage/?token={req.token}",
             notes=row["notes"] or "",
             extra_note=reason_line,
         )

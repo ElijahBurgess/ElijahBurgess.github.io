@@ -1582,7 +1582,7 @@ import { contactContent, siteMeta } from '../data/site-content';
         availableDays = Array.isArray(data.days) ? data.days : [];
         if (!availableDays.length) {
           showFallback(
-            'All Tuesday/Thursday intro slots over the next 14 days are currently booked. Send a note and we can find a custom time.'
+            'All open intro slots over the next 14 days are currently booked. Send a note and we can find a custom time.'
           );
           return;
         }
@@ -1608,20 +1608,20 @@ import { contactContent, siteMeta } from '../data/site-content';
       const fmtIcs = (iso: string) =>
         iso.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
       const descLines = [
-        `30-Minute Intro Consult with Elijah Burgess (${b.service_tier})`,
+        `30-Minute Intro Consult with Eli Burgess (${b.service_tier})`,
         b.meet_url ? `Google Meet: ${b.meet_url}` : '',
         b.manage_url ? `Reschedule or Cancel: ${b.manage_url}` : '',
       ].filter(Boolean);
       const ics = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//Elijah Burgess Consulting//Booking//EN',
+        'PRODID:-//Eli Burgess Consulting//Booking//EN',
         'BEGIN:VEVENT',
         `UID:${Date.now()}@eliburgessconsulting.com`,
         `DTSTAMP:${fmtIcs(new Date().toISOString())}`,
         `DTSTART:${fmtIcs(b.start_iso)}`,
         `DTEND:${fmtIcs(b.end_iso)}`,
-        `SUMMARY:Intro Consult — Elijah Burgess (${b.service_tier})`,
+        `SUMMARY:Intro Consult — Eli Burgess (${b.service_tier})`,
         `DESCRIPTION:${descLines.join('\\n')}`,
         b.meet_url ? `LOCATION:${b.meet_url}` : '',
         'END:VEVENT',
@@ -1680,7 +1680,7 @@ import { contactContent, siteMeta } from '../data/site-content';
         try {
           const parsed = new URL(b.manage_url);
           const tok = parsed.searchParams.get('token');
-          if (tok) localManageHref = `/booking/manage?token=${encodeURIComponent(tok)}`;
+          if (tok) localManageHref = `/booking/manage/?token=${encodeURIComponent(tok)}`;
         } catch (_) {}
         confirmedManageLink.href = localManageHref;
       }

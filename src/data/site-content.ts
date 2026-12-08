@@ -50,15 +50,16 @@ export interface FaqItem {
 }
 
 export const siteMeta = {
-  name: 'Elijah Burgess',
+  name: 'Eli Burgess',
+  legalPersonName: 'Elijah Burgess',
   shortName: 'Eli Burgess',
-  brand: 'Elijah Burgess Consulting',
+  brand: 'Eli Burgess Consulting',
   siteUrl: 'https://www.eliburgessconsulting.com',
   email: 'elib@eliburgessconsulting.com',
   linkedin: 'https://www.linkedin.com/in/elijah-burgess',
   github: 'https://github.com/ElijahBurgess',
   location: 'Madison, WI · Remote Nationwide',
-  defaultTitle: 'Elijah Burgess — AI Consulting, Workflow Automation & 1-on-1 Coaching',
+  defaultTitle: 'Eli Burgess — AI Consulting, Workflow Automation & 1-on-1 Coaching',
   defaultDescription:
     'Practical AI consulting, custom workflow automation, and 1-on-1 AI training and coaching for businesses and individuals in Madison, WI and remotely.',
 };
@@ -206,8 +207,8 @@ export const projectsContent: {
       summary:
         'Self-hosted operations pipeline reconciling Google Calendar sessions into Square invoices behind a 1-click LAN approval gate—cutting weekly billing admin from ~45 min to under 1 min.',
       stack: ['Python', 'Calendar API', 'Square API'],
-      href: '/projects/coaching-payment-tracker',
-      liveUrl: '/projects/coaching-payment-tracker#staging-demo',
+      href: '/projects/coaching-payment-tracker/',
+      liveUrl: '/projects/coaching-payment-tracker/#staging-demo',
       liveLabel: 'Try Staging Demo',
       featured: true,
       statusDefaultLabel: '1-Click Review Gate',
@@ -216,10 +217,10 @@ export const projectsContent: {
       slug: 'research-hub',
       title: 'Local-First AI Research Hub',
       summary:
-        'Private FastMCP retrieval server unifying sub-10ms Zoekt code search across 59 repos with 80K+ DuckDB BM25 arXiv papers and BLAST+ genomics—zero cloud data leakage.',
+        'Private FastMCP retrieval server unifying sub-10ms Zoekt code search across 59 repos with 135K+ DuckDB BM25 arXiv abstracts and BLAST+ genomics—zero cloud data leakage.',
       stack: ['FastMCP', 'DuckDB BM25', 'Zoekt'],
-      href: '/projects/research-hub',
-      liveUrl: '/projects/research-hub#telemetry',
+      href: '/projects/research-hub/',
+      liveUrl: '/projects/research-hub/#telemetry',
       liveLabel: 'View Index Telemetry',
       featured: true,
       statusEndpoint: '/api/research/status',
@@ -231,8 +232,8 @@ export const projectsContent: {
       summary:
         'Live OAuth 2.0 eBay valuation feed with listing photos, grouped hardware tiers, and rolling P20 price ceilings in SQLite WAL.',
       stack: ['Python', 'SQLite WAL', 'FastAPI'],
-      href: '/projects/deal-hunter',
-      liveUrl: '/projects/deal-hunter#explorer',
+      href: '/projects/deal-hunter/',
+      liveUrl: '/projects/deal-hunter/#explorer',
       liveLabel: 'Live Listings',
       featured: false,
       statusEndpoint: '/api/deal-hunter/summary',
@@ -244,7 +245,7 @@ export const projectsContent: {
       summary:
         'Multiplayer strategy arena powered by zero-copy Rust engines, self-play RL, IS-MCTS search, and ONNX bots over WebSockets.',
       stack: ['Rust · PyO3', 'ONNX RL', 'WebSockets'],
-      href: '/projects/boredgamer-arena',
+      href: '/projects/boredgamer-arena/',
       liveUrl: 'https://arena.eliburgessconsulting.com',
       liveLabel: 'Play Live',
       featured: false,
@@ -257,7 +258,7 @@ export const projectsContent: {
       summary:
         'Published offline Android utility using hardware-key unlock sequences and accessibility overlays to block accidental screen input.',
       stack: ['Kotlin', 'Android', 'Google Play'],
-      href: '/projects/toddler-touch-screen-lock',
+      href: '/projects/toddler-touch-screen-lock/',
       liveUrl:
         'https://play.google.com/store/apps/details?id=com.burgessmeditation.touchguard',
       liveLabel: 'Google Play',
@@ -312,7 +313,7 @@ export const bioContent: {
     {
       title: 'Research Lab QA & Sub-10ms MCP Hub',
       detail:
-        'Shipped automated viral genomics QA + PCRDash for a UW–Madison researcher, plus a FastMCP server indexing 59 code repos and 80K+ arXiv papers.',
+        'Shipped automated viral genomics QA + PCRDash for a UW–Madison researcher, plus a FastMCP server indexing 59 code repos and 135K+ arXiv abstracts.',
     },
     {
       title: 'Rust + ONNX Reinforcement Learning',

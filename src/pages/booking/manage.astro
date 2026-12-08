@@ -5,8 +5,8 @@ import { siteMeta } from '../../data/site-content';
 
 <BaseLayout
   title="Manage Booking"
-  description="Reschedule or cancel your consultation with Elijah Burgess."
-  canonicalPath="/booking/manage"
+  description="Reschedule or cancel your consultation with Eli Burgess."
+  canonicalPath="/booking/manage/"
   noindex={true}
 >
   <section class="manage-section">
@@ -987,7 +987,7 @@ import { siteMeta } from '../../data/site-content';
       if (!booking) return;
       const fmtIcs = (iso: string) => iso.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
       const desc = [
-        `${booking.duration_min}-Minute Intro Consult with Elijah Burgess (${booking.service_tier})`,
+        `${booking.duration_min}-Minute Intro Consult with Eli Burgess (${booking.service_tier})`,
         booking.meet_url ? `Google Meet: ${booking.meet_url}` : '',
         `Manage Booking: ${window.location.href}`,
       ]
@@ -996,13 +996,13 @@ import { siteMeta } from '../../data/site-content';
       const ics = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//Elijah Burgess Consulting//Booking//EN',
+        'PRODID:-//Eli Burgess Consulting//Booking//EN',
         'BEGIN:VEVENT',
         `UID:${Date.now()}@eliburgessconsulting.com`,
         `DTSTAMP:${fmtIcs(new Date().toISOString())}`,
         `DTSTART:${fmtIcs(booking.start_iso)}`,
         `DTEND:${fmtIcs(booking.end_iso)}`,
-        `SUMMARY:Intro Consult — Elijah Burgess (${booking.service_tier})`,
+        `SUMMARY:Intro Consult — Eli Burgess (${booking.service_tier})`,
         `DESCRIPTION:${desc}`,
         booking.meet_url ? `LOCATION:${booking.meet_url}` : '',
         'END:VEVENT',
