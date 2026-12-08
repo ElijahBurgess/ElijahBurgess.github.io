@@ -289,9 +289,9 @@ export const bioContent: {
 
 export const contactContent = {
   sectionLabel: '04 / Contact',
-  heading: 'Tell me what you want to automate or build',
+  heading: 'Book a free 30-min call or send a note',
   subhead:
-    'Whether you want to eliminate manual admin in your business or get 1-on-1 help adopting AI workflows for yourself, send a short note. I read every inquiry personally and reply within one business day.',
+    'Pick a live Google Meet slot directly from my calendar or drop a short message—I read every note personally and reply within one business day.',
   roleHighlights: [
     {
       label: 'Who I Work With',
@@ -308,4 +308,13 @@ export const contactContent = {
     '1-on-1 Coaching',
     'General Inquiry',
   ],
+  booking: {
+    tabBookLabel: 'Book a Call',
+    tabMessageLabel: 'Send a Message',
+    callTitle: 'Free 30-Min Intro Consult',
+    callPlatform: 'Google Meet · Live Calendar',
+    notesPlaceholder: 'Optional: what workflow or goal would you like to discuss?',
+    submitLabel: 'Confirm 30-Min Call',
+    trustNote: 'Free · Auto Google Meet invite · 1-click reschedule or cancel',
+  },
 };

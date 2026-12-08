@@ -44,11 +44,11 @@ if [ -d "$SHARED_PROJECTS_DIR" ]; then
 fi
 
 echo "==> [4/4] Syncing FastAPI backend to CT 104 (/opt/apps/website-api)..."
-scp -q "$REPO_DIR/backend/main.py" "${CT104_HOST}:/opt/apps/website-api/main.py"
+scp -q "$REPO_DIR/backend/main.py" "$REPO_DIR/backend/booking.py" "${CT104_HOST}:/opt/apps/website-api/"
 ssh -o BatchMode=yes "$CT104_HOST" "systemctl restart website-api.service"
 
 echo "==> [4b/4] Running Post-Deploy API Health Gate on CT 104..."
-HEALTH_URL="http://192.168.0.108:8006/api/health"
+HEALTH_URL="https://api.eliburgessconsulting.com/api/health"
 MAX_ATTEMPTS=6
 ATTEMPT=1
 HEALTHY=0

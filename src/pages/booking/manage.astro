@@ -1,0 +1,1055 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteMeta } from '../../data/site-content';
+---
+
+<BaseLayout
+  title="Manage Booking"
+  description="Reschedule or cancel your consultation with Elijah Burgess."
+  canonicalPath="/booking/manage"
+  noindex={true}
+>
+  <section class="manage-section">
+    <div class="container manage-container">
+      <a href="/#contact" class="back-link text-link mono">← Back to eliburgessconsulting.com</a>
+
+      <div id="manage-card" class="manage-card" data-email={siteMeta.email}>
+        <!-- Loading State -->
+        <div id="manage-loading" class="manage-state">
+          <span class="section-index">Booking Portal</span>
+          <h1 class="manage-title">Loading your booking…</h1>
+          <p class="manage-sub">Fetching live details from calendar.</p>
+        </div>
+
+        <!-- Error / Not Found State -->
+        <div id="manage-error" class="manage-state" hidden>
+          <span class="section-index">Booking Portal</span>
+          <h1 class="manage-title">Booking link not found</h1>
+          <p id="manage-error-msg" class="manage-sub">
+            This management link may be invalid or expired.
+          </p>
+          <div class="manage-actions">
+            <a href="/#contact" class="btn btn-primary btn-sm">Book a New 30-Min Call →</a>
+            <a href={`mailto:${siteMeta.email}`} class="btn btn-ghost btn-sm">Email Eli</a>
+          </div>
+        </div>
+
+        <!-- Active Booking Summary -->
+        <div id="manage-body" class="manage-body" hidden>
+          <div class="manage-header">
+            <div class="status-pill mono" id="manage-status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="manage-status-text">Confirmed</span>
+            </div>
+            <label class="tz-wrap">
+              <span class="sr-only">Time zone</span>
+              <select id="manage-tz-select" class="tz-select mono" aria-label="Select your time zone"></select>
+            </label>
+          </div>
+
+          <div class="manage-details">
+            <h1 id="manage-heading" class="manage-title">30-Min Intro Consult</h1>
+            <p id="manage-time-local" class="manage-time"></p>
+            <p id="manage-time-host" class="manage-time-sub mono" hidden></p>
+
+            <dl class="detail-grid">
+              <div class="detail-cell">
+                <dt class="detail-label mono">Attendee</dt>
+                <dd id="manage-attendee" class="detail-val"></dd>
+              </div>
+              <div class="detail-cell">
+                <dt class="detail-label mono">Topic</dt>
+                <dd id="manage-topic" class="detail-val"></dd>
+              </div>
+              <div class="detail-cell detail-cell-wide" id="manage-notes-row" hidden>
+                <dt class="detail-label mono">Notes</dt>
+                <dd id="manage-notes" class="detail-val"></dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Primary Meeting Links -->
+          <div id="manage-meet-row" class="manage-actions">
+            <a
+              id="manage-meet-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-sm"
+              hidden
+            >
+              Join Google Meet ↗
+            </a>
+            <button type="button" id="manage-ics-btn" class="btn btn-ghost btn-sm">
+              Download .ics
+            </button>
+          </div>
+
+          <!-- Self-Serve Controls (Confirmed Future Bookings Only) -->
+          <div id="manage-controls" class="manage-controls" hidden>
+            <div class="controls-bar">
+              <button type="button" id="toggle-reschedule-btn" class="btn btn-ghost btn-sm">
+                Reschedule Time
+              </button>
+              <button type="button" id="toggle-cancel-btn" class="btn btn-danger-ghost btn-sm">
+                Cancel Meeting
+              </button>
+            </div>
+
+            <!-- Inline Reschedule Drawer -->
+            <div id="reschedule-drawer" class="drawer-box" hidden>
+              <div class="drawer-head">
+                <h2 class="drawer-title">Pick a new 30-min slot</h2>
+                <button type="button" id="close-reschedule-btn" class="text-link mono close-btn">
+                  Close
+                </button>
+              </div>
+              <p id="reschedule-loading" class="manage-sub mono">Checking live calendar slots…</p>
+              <div id="reschedule-picker" class="reschedule-picker" hidden>
+                <div id="reschedule-day-strip" class="day-strip" role="radiogroup" aria-label="Available dates"></div>
+                <div id="reschedule-slot-grid" class="slot-grid" role="radiogroup" aria-label="Available times"></div>
+                <p id="reschedule-selected-summary" class="selected-summary mono" hidden></p>
+                <div class="drawer-actions">
+                  <button type="button" id="confirm-reschedule-btn" class="btn btn-primary btn-sm" disabled>
+                    Confirm New Time
+                  </button>
+                </div>
+              </div>
+              <div id="reschedule-status" class="form-status" aria-live="polite"></div>
+            </div>
+
+            <!-- Inline Cancel Confirmation Box -->
+            <div id="cancel-drawer" class="drawer-box drawer-danger" hidden>
+              <div class="drawer-head">
+                <h2 class="drawer-title">Cancel this consultation?</h2>
+                <button type="button" id="close-cancel-btn" class="text-link mono close-btn">
+                  Keep Meeting
+                </button>
+              </div>
+              <p class="manage-sub">
+                This will remove the event from Google Calendar and notify both of us immediately.
+              </p>
+              <input
+                type="text"
+                id="cancel-reason-input"
+                maxlength="500"
+                placeholder="Optional note (e.g., need to revisit next month)"
+                class="form-input"
+              />
+              <div class="drawer-actions">
+                <button type="button" id="confirm-cancel-btn" class="btn btn-danger btn-sm">
+                  Confirm Cancellation
+                </button>
+              </div>
+              <div id="cancel-status" class="form-status" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Post-Cancel / Past Rebook CTA -->
+          <div id="manage-rebook" class="manage-rebook" hidden>
+            <a href="/#contact" class="btn btn-primary btn-sm">Book a New 30-Min Call →</a>
+          </div>
+
+          <div id="manage-banner" class="form-status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .manage-section {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .manage-container {
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .back-link {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    width: fit-content;
+  }
+
+  .manage-card {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    border-top: 2px solid var(--border-accent);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.35rem, 3vw, 2.1rem);
+  }
+
+  .manage-state,
+  .manage-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .manage-state[hidden],
+  .manage-body[hidden],
+  .manage-controls[hidden],
+  .manage-rebook[hidden],
+  .drawer-box[hidden],
+  .reschedule-picker[hidden] {
+    display: none;
+  }
+
+  .manage-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.36rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--live-soft);
+    border: 1px solid var(--live-border);
+    color: var(--live-dot);
+  }
+
+  .status-pill.cancelled {
+    background-color: rgba(248, 113, 113, 0.1);
+    border-color: rgba(248, 113, 113, 0.32);
+    color: var(--danger);
+  }
+
+  .status-pill.past {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: var(--border-hairline);
+    color: var(--text-muted);
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+
+  .tz-select {
+    background-color: var(--bg-canvas);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    font-size: 0.74rem;
+    padding: 0.36rem 0.58rem;
+    cursor: pointer;
+    max-width: 220px;
+  }
+
+  .manage-title {
+    font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+  }
+
+  .manage-time {
+    margin-top: 0.45rem;
+    font-size: 1.05rem;
+    font-weight: 640;
+    color: var(--accent-hover);
+  }
+
+  .manage-time-sub {
+    margin-top: 0.2rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .manage-sub {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .detail-grid {
+    margin: 1rem 0 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 560px) {
+    .detail-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .detail-cell {
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+  }
+
+  .detail-cell-wide {
+    grid-column: 1 / -1;
+  }
+
+  .detail-cell-wide[hidden] {
+    display: none;
+  }
+
+  .detail-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .detail-val {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    word-break: break-word;
+  }
+
+  .manage-actions,
+  .controls-bar,
+  .drawer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .manage-controls {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .btn-danger-ghost {
+    background-color: rgba(248, 113, 113, 0.06);
+    border-color: rgba(248, 113, 113, 0.35);
+    color: #fca5a5;
+  }
+
+  .btn-danger-ghost:hover {
+    background-color: rgba(248, 113, 113, 0.14);
+    border-color: var(--danger);
+    color: #fecaca;
+  }
+
+  .btn-danger {
+    background-color: var(--danger);
+    border-color: var(--danger);
+    color: #080b10;
+  }
+
+  .btn-danger:hover {
+    background-color: #fca5a5;
+  }
+
+  .drawer-box {
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .drawer-danger {
+    border-color: rgba(248, 113, 113, 0.35);
+  }
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .drawer-title {
+    font-size: 1rem;
+  }
+
+  .close-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: 0.78rem;
+  }
+
+  .reschedule-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .day-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+    gap: 0.45rem;
+  }
+
+  :global(.day-pill) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.14rem;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.65rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-sans);
+  }
+
+  :global(.day-pill.active) {
+    background-color: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--text-primary);
+  }
+
+  :global(.day-pill-wk) {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  :global(.day-pill.active .day-pill-wk) {
+    color: var(--accent);
+  }
+
+  :global(.day-pill-date) {
+    font-size: 0.87rem;
+    font-weight: 640;
+    color: var(--text-primary);
+  }
+
+  :global(.day-pill-count) {
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    color: var(--live-dot);
+  }
+
+  .slot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 0.42rem;
+  }
+
+  :global(.slot-btn) {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 560;
+    color: var(--text-primary);
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.45rem;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  :global(.slot-btn:hover:not(:disabled)) {
+    border-color: var(--accent);
+  }
+
+  :global(.slot-btn.active),
+  :global(.slot-btn.active:hover) {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #080b10;
+    font-weight: 700;
+  }
+
+  :global(.slot-btn:disabled) {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .selected-summary {
+    font-size: 0.76rem;
+    color: var(--accent-hover);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-sm);
+    padding: 0.48rem 0.7rem;
+  }
+
+  .selected-summary[hidden] {
+    display: none;
+  }
+
+  .form-input {
+    width: 100%;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    padding: 0.62rem 0.8rem;
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .form-status {
+    font-size: 0.87rem;
+    line-height: 1.5;
+  }
+
+  :global(.form-status.status-success) {
+    color: var(--live-dot);
+    padding: 0.65rem 0.85rem;
+    background-color: rgba(52, 211, 153, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    border-radius: var(--radius-sm);
+  }
+
+  :global(.form-status.status-error) {
+    color: var(--text-primary);
+    padding: 0.65rem 0.85rem;
+    background-color: rgba(248, 113, 113, 0.08);
+    border: 1px solid rgba(248, 113, 113, 0.28);
+    border-radius: var(--radius-sm);
+  }
+</style>
+
+<script>
+  interface ManageBooking {
+    status: string;
+    start_iso: string;
+    end_iso: string;
+    duration_min: number;
+    host_timezone: string;
+    visitor_tz: string;
+    name: string;
+    email: string;
+    service_tier: string;
+    notes: string;
+    meet_url: string;
+    can_modify: boolean;
+    is_past: boolean;
+  }
+
+  interface SlotItem {
+    start: string;
+    end: string;
+  }
+
+  interface DayItem {
+    date: string;
+    weekday: string;
+    slots: SlotItem[];
+  }
+
+  function initManagePage() {
+    const card = document.getElementById('manage-card');
+    if (!card || card.dataset.initialized === 'true') return;
+    card.dataset.initialized = 'true';
+
+    const win = window as unknown as { __API_BASE__?: string };
+    const apiBase = (win.__API_BASE__ || '').replace(/\/+$/, '');
+
+    const loadingEl = document.getElementById('manage-loading');
+    const errorEl = document.getElementById('manage-error');
+    const errorMsgEl = document.getElementById('manage-error-msg');
+    const bodyEl = document.getElementById('manage-body');
+
+    const statusPill = document.getElementById('manage-status-pill');
+    const statusText = document.getElementById('manage-status-text');
+    const tzSelect = document.getElementById('manage-tz-select') as HTMLSelectElement | null;
+    const headingEl = document.getElementById('manage-heading');
+    const timeLocalEl = document.getElementById('manage-time-local');
+    const timeHostEl = document.getElementById('manage-time-host');
+    const attendeeEl = document.getElementById('manage-attendee');
+    const topicEl = document.getElementById('manage-topic');
+    const notesRow = document.getElementById('manage-notes-row');
+    const notesEl = document.getElementById('manage-notes');
+
+    const meetRow = document.getElementById('manage-meet-row');
+    const meetLink = document.getElementById('manage-meet-link') as HTMLAnchorElement | null;
+    const icsBtn = document.getElementById('manage-ics-btn');
+
+    const controlsEl = document.getElementById('manage-controls');
+    const rebookEl = document.getElementById('manage-rebook');
+    const bannerEl = document.getElementById('manage-banner');
+
+    const toggleReschedBtn = document.getElementById('toggle-reschedule-btn');
+    const closeReschedBtn = document.getElementById('close-reschedule-btn');
+    const reschedDrawer = document.getElementById('reschedule-drawer');
+    const reschedLoading = document.getElementById('reschedule-loading');
+    const reschedPicker = document.getElementById('reschedule-picker');
+    const reschedDayStrip = document.getElementById('reschedule-day-strip');
+    const reschedSlotGrid = document.getElementById('reschedule-slot-grid');
+    const reschedSummary = document.getElementById('reschedule-selected-summary');
+    const confirmReschedBtn = document.getElementById('confirm-reschedule-btn') as HTMLButtonElement | null;
+    const reschedStatus = document.getElementById('reschedule-status');
+
+    const toggleCancelBtn = document.getElementById('toggle-cancel-btn');
+    const closeCancelBtn = document.getElementById('close-cancel-btn');
+    const cancelDrawer = document.getElementById('cancel-drawer');
+    const cancelReasonInput = document.getElementById('cancel-reason-input') as HTMLInputElement | null;
+    const confirmCancelBtn = document.getElementById('confirm-cancel-btn') as HTMLButtonElement | null;
+    const cancelStatus = document.getElementById('cancel-status');
+
+    let token = '';
+    try {
+      token = new URLSearchParams(window.location.search).get('token')?.trim() || '';
+    } catch (_) {}
+
+    let selectedTz = 'America/Chicago';
+    try {
+      const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (detected) selectedTz = detected;
+    } catch (_) {}
+
+    let booking: ManageBooking | null = null;
+    let availableDays: DayItem[] = [];
+    let selectedDateKey = '';
+    let selectedNewSlot: SlotItem | null = null;
+
+    function tzShortLabel(tz: string): string {
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: tz,
+          timeZoneName: 'short',
+        }).formatToParts(new Date());
+        const abbr = parts.find((p) => p.type === 'timeZoneName')?.value || '';
+        const city = tz.includes('/') ? tz.split('/').slice(1).join('/').replace(/_/g, ' ') : tz;
+        return abbr ? `${city} (${abbr})` : city;
+      } catch (_) {
+        return tz;
+      }
+    }
+
+    const tzPresets = [
+      selectedTz,
+      'America/Chicago',
+      'America/New_York',
+      'America/Denver',
+      'America/Los_Angeles',
+      'UTC',
+    ].filter((v, i, arr) => v && arr.indexOf(v) === i);
+
+    if (tzSelect) {
+      tzSelect.innerHTML = '';
+      tzPresets.forEach((tz) => {
+        const opt = document.createElement('option');
+        opt.value = tz;
+        opt.textContent = tzShortLabel(tz);
+        if (tz === selectedTz) opt.selected = true;
+        tzSelect.appendChild(opt);
+      });
+      tzSelect.addEventListener('change', () => {
+        selectedTz = tzSelect.value;
+        renderBooking();
+        if (availableDays.length) renderRescheduleSlots();
+      });
+    }
+
+    function formatFullDateTime(iso: string, tz: string): string {
+      return new Intl.DateTimeFormat('en-US', {
+        timeZone: tz,
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZoneName: 'short',
+      }).format(new Date(iso));
+    }
+
+    function formatSlotTime(iso: string, tz: string): string {
+      return new Intl.DateTimeFormat('en-US', {
+        timeZone: tz,
+        hour: 'numeric',
+        minute: '2-digit',
+      }).format(new Date(iso));
+    }
+
+    function formatShortDay(iso: string, tz: string): { wk: string; md: string } {
+      const d = new Date(iso);
+      return {
+        wk: new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short' }).format(d),
+        md: new Intl.DateTimeFormat('en-US', { timeZone: tz, month: 'short', day: 'numeric' }).format(d),
+      };
+    }
+
+    function showError(msg: string) {
+      if (loadingEl) loadingEl.hidden = true;
+      if (bodyEl) bodyEl.hidden = true;
+      if (errorEl) errorEl.hidden = false;
+      if (errorMsgEl) errorMsgEl.textContent = msg;
+    }
+
+    function renderBooking() {
+      if (!booking) return;
+      if (loadingEl) loadingEl.hidden = true;
+      if (errorEl) errorEl.hidden = true;
+      if (bodyEl) bodyEl.hidden = false;
+
+      const isCancelled = booking.status === 'cancelled';
+      const isPast = booking.is_past && !isCancelled;
+
+      if (statusPill) {
+        statusPill.classList.toggle('cancelled', isCancelled);
+        statusPill.classList.toggle('past', isPast);
+      }
+      if (statusText) {
+        statusText.textContent = isCancelled ? 'Cancelled' : isPast ? 'Completed' : 'Confirmed';
+      }
+      if (headingEl) {
+        headingEl.textContent = `${booking.duration_min}-Min Intro Consult`;
+      }
+      if (timeLocalEl) {
+        timeLocalEl.textContent = formatFullDateTime(booking.start_iso, selectedTz);
+      }
+      const hostTz = booking.host_timezone || 'America/Chicago';
+      if (timeHostEl) {
+        if (selectedTz !== hostTz) {
+          timeHostEl.hidden = false;
+          timeHostEl.textContent = `Host time: ${formatFullDateTime(booking.start_iso, hostTz)}`;
+        } else {
+          timeHostEl.hidden = true;
+        }
+      }
+      if (attendeeEl) attendeeEl.textContent = `${booking.name} (${booking.email})`;
+      if (topicEl) topicEl.textContent = booking.service_tier;
+      if (notesRow && notesEl) {
+        if (booking.notes) {
+          notesRow.hidden = false;
+          notesEl.textContent = booking.notes;
+        } else {
+          notesRow.hidden = true;
+        }
+      }
+
+      if (meetRow) meetRow.hidden = isCancelled;
+      if (meetLink) {
+        if (booking.meet_url && !isCancelled) {
+          meetLink.href = booking.meet_url;
+          meetLink.hidden = false;
+        } else {
+          meetLink.hidden = true;
+        }
+      }
+
+      if (controlsEl) controlsEl.hidden = !booking.can_modify;
+      if (rebookEl) rebookEl.hidden = booking.can_modify;
+    }
+
+    function renderRescheduleSlots() {
+      if (!reschedDayStrip || !reschedSlotGrid || !booking) return;
+      reschedDayStrip.innerHTML = '';
+      reschedSlotGrid.innerHTML = '';
+
+      if (!availableDays.length) return;
+      if (!availableDays.some((d) => d.date === selectedDateKey)) {
+        selectedDateKey = availableDays[0].date;
+      }
+
+      availableDays.forEach((day) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = day.date === selectedDateKey;
+        btn.className = `day-pill${isActive ? ' active' : ''}`;
+        const parts = day.slots[0]
+          ? formatShortDay(day.slots[0].start, selectedTz)
+          : { wk: day.weekday, md: day.date };
+
+        const wk = document.createElement('span');
+        wk.className = 'day-pill-wk';
+        wk.textContent = parts.wk;
+        const dt = document.createElement('span');
+        dt.className = 'day-pill-date';
+        dt.textContent = parts.md;
+        const ct = document.createElement('span');
+        ct.className = 'day-pill-count';
+        ct.textContent = `${day.slots.length} open`;
+        btn.append(wk, dt, ct);
+        btn.addEventListener('click', () => {
+          selectedDateKey = day.date;
+          selectedNewSlot = null;
+          renderRescheduleSlots();
+        });
+        reschedDayStrip.appendChild(btn);
+      });
+
+      const activeDay = availableDays.find((d) => d.date === selectedDateKey) || availableDays[0];
+      activeDay.slots.forEach((slot) => {
+        const isCurrent = slot.start === booking?.start_iso;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `slot-btn${selectedNewSlot?.start === slot.start ? ' active' : ''}`;
+        btn.disabled = isCurrent;
+        btn.textContent = isCurrent
+          ? `${formatSlotTime(slot.start, selectedTz)} (Current)`
+          : formatSlotTime(slot.start, selectedTz);
+        btn.addEventListener('click', () => {
+          selectedNewSlot = slot;
+          renderRescheduleSlots();
+        });
+        reschedSlotGrid.appendChild(btn);
+      });
+
+      if (reschedSummary && confirmReschedBtn) {
+        if (selectedNewSlot) {
+          reschedSummary.hidden = false;
+          reschedSummary.textContent = `New time: ${formatFullDateTime(selectedNewSlot.start, selectedTz)}`;
+          confirmReschedBtn.disabled = false;
+        } else {
+          reschedSummary.hidden = true;
+          confirmReschedBtn.disabled = true;
+        }
+      }
+    }
+
+    async function loadRescheduleSlots() {
+      if (reschedLoading) {
+        reschedLoading.hidden = false;
+        reschedLoading.textContent = 'Checking live calendar slots…';
+      }
+      if (reschedPicker) reschedPicker.hidden = true;
+      if (reschedStatus) {
+        reschedStatus.className = 'form-status';
+        reschedStatus.textContent = '';
+      }
+
+      try {
+        const resp = await fetch(
+          `${apiBase}/api/booking/slots?exclude_token=${encodeURIComponent(token)}`,
+          { headers: { Accept: 'application/json' } }
+        );
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        availableDays = Array.isArray(data.days) ? data.days : [];
+        if (!availableDays.length) {
+          if (reschedLoading) {
+            reschedLoading.textContent = 'No alternate slots are open in the next 14 days.';
+          }
+          return;
+        }
+        selectedDateKey = availableDays[0].date;
+        selectedNewSlot = null;
+        if (reschedLoading) reschedLoading.hidden = true;
+        if (reschedPicker) reschedPicker.hidden = false;
+        renderRescheduleSlots();
+      } catch (_) {
+        if (reschedLoading) {
+          reschedLoading.textContent = 'Could not load open slots right now. Please try again.';
+        }
+      }
+    }
+
+    toggleReschedBtn?.addEventListener('click', () => {
+      if (cancelDrawer) cancelDrawer.hidden = true;
+      if (reschedDrawer) {
+        const opening = reschedDrawer.hidden;
+        reschedDrawer.hidden = !opening;
+        if (opening) loadRescheduleSlots();
+      }
+    });
+
+    closeReschedBtn?.addEventListener('click', () => {
+      if (reschedDrawer) reschedDrawer.hidden = true;
+    });
+
+    toggleCancelBtn?.addEventListener('click', () => {
+      if (reschedDrawer) reschedDrawer.hidden = true;
+      if (cancelDrawer) cancelDrawer.hidden = !cancelDrawer.hidden;
+    });
+
+    closeCancelBtn?.addEventListener('click', () => {
+      if (cancelDrawer) cancelDrawer.hidden = true;
+    });
+
+    confirmReschedBtn?.addEventListener('click', async () => {
+      if (!selectedNewSlot || !token) return;
+      confirmReschedBtn.disabled = true;
+      confirmReschedBtn.textContent = 'Updating Calendar…';
+      if (reschedStatus) {
+        reschedStatus.className = 'form-status';
+        reschedStatus.textContent = '';
+      }
+
+      try {
+        const resp = await fetch(`${apiBase}/api/booking/reschedule`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            token,
+            new_start_iso: selectedNewSlot.start,
+            visitor_tz: selectedTz,
+          }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          throw new Error(data.detail || `Reschedule failed (HTTP ${resp.status})`);
+        }
+        booking = data.booking;
+        if (reschedDrawer) reschedDrawer.hidden = true;
+        renderBooking();
+        if (bannerEl) {
+          bannerEl.className = 'form-status status-success';
+          bannerEl.textContent =
+            'Meeting rescheduled! Your updated Google Calendar invite has been emailed.';
+        }
+      } catch (err) {
+        if (reschedStatus) {
+          reschedStatus.className = 'form-status status-error';
+          reschedStatus.textContent =
+            err instanceof Error ? err.message : 'Could not reschedule right now.';
+        }
+      } finally {
+        confirmReschedBtn.textContent = 'Confirm New Time';
+        confirmReschedBtn.disabled = !selectedNewSlot;
+      }
+    });
+
+    confirmCancelBtn?.addEventListener('click', async () => {
+      if (!token) return;
+      confirmCancelBtn.disabled = true;
+      confirmCancelBtn.textContent = 'Cancelling…';
+      if (cancelStatus) {
+        cancelStatus.className = 'form-status';
+        cancelStatus.textContent = '';
+      }
+
+      try {
+        const resp = await fetch(`${apiBase}/api/booking/cancel`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            token,
+            reason: cancelReasonInput?.value?.trim() || '',
+          }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          throw new Error(data.detail || `Cancellation failed (HTTP ${resp.status})`);
+        }
+        if (booking) {
+          booking.status = 'cancelled';
+          booking.can_modify = false;
+        }
+        if (cancelDrawer) cancelDrawer.hidden = true;
+        renderBooking();
+        if (bannerEl) {
+          bannerEl.className = 'form-status status-success';
+          bannerEl.textContent =
+            'Your meeting has been cancelled and removed from Google Calendar.';
+        }
+      } catch (err) {
+        if (cancelStatus) {
+          cancelStatus.className = 'form-status status-error';
+          cancelStatus.textContent =
+            err instanceof Error ? err.message : 'Could not cancel right now.';
+        }
+      } finally {
+        confirmCancelBtn.textContent = 'Confirm Cancellation';
+        confirmCancelBtn.disabled = false;
+      }
+    });
+
+    icsBtn?.addEventListener('click', () => {
+      if (!booking) return;
+      const fmtIcs = (iso: string) => iso.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+      const desc = [
+        `${booking.duration_min}-Minute Intro Consult with Elijah Burgess (${booking.service_tier})`,
+        booking.meet_url ? `Google Meet: ${booking.meet_url}` : '',
+        `Manage Booking: ${window.location.href}`,
+      ]
+        .filter(Boolean)
+        .join('\\n');
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Elijah Burgess Consulting//Booking//EN',
+        'BEGIN:VEVENT',
+        `UID:${Date.now()}@eliburgessconsulting.com`,
+        `DTSTAMP:${fmtIcs(new Date().toISOString())}`,
+        `DTSTART:${fmtIcs(booking.start_iso)}`,
+        `DTEND:${fmtIcs(booking.end_iso)}`,
+        `SUMMARY:Intro Consult — Elijah Burgess (${booking.service_tier})`,
+        `DESCRIPTION:${desc}`,
+        booking.meet_url ? `LOCATION:${booking.meet_url}` : '',
+        'END:VEVENT',
+        'END:VCALENDAR',
+      ]
+        .filter(Boolean)
+        .join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'eli-burgess-intro-consult.ics';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    async function loadBooking() {
+      if (!token) {
+        showError('No booking token was provided in this link.');
+        return;
+      }
+      try {
+        const resp = await fetch(`${apiBase}/api/booking/manage/${encodeURIComponent(token)}`, {
+          headers: { Accept: 'application/json' },
+        });
+        if (resp.status === 404) {
+          showError('This booking link could not be found.');
+          return;
+        }
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        booking = data.booking;
+        renderBooking();
+      } catch (_) {
+        showError('Could not connect to the booking server. Please refresh or email Eli directly.');
+      }
+    }
+
+    loadBooking();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initManagePage);
+  } else {
+    initManagePage();
+  }
+  document.addEventListener('astro:page-load', initManagePage);
+</script>

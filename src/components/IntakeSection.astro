@@ -55,122 +55,369 @@ import { contactContent, siteMeta } from '../data/site-content';
         </div>
       </div>
 
-      <!-- Right Column: Interactive Studio Form Panel -->
+      <!-- Right Column: Tabbed Studio Booking + Message Panel -->
       <div class="intake-panel-wrapper">
-        <form
-          id="inquiry-form"
+        <div
+          id="contact-panel"
           class="inquiry-panel"
           data-email={siteMeta.email}
+          data-submit-label={contactContent.booking.submitLabel}
         >
-          <!-- Segmented Topic Selector -->
-          <div class="topic-section">
-            <span class="topic-label mono" id="topic-group-label">Topic</span>
-            <div
-              class="topic-group"
-              role="radiogroup"
-              aria-labelledby="topic-group-label"
+          <!-- Segmented Mode Switcher -->
+          <div class="mode-tabs" role="tablist" aria-label="Contact options">
+            <button
+              type="button"
+              id="tab-book"
+              role="tab"
+              class="mode-tab active"
+              aria-selected="true"
+              aria-controls="panel-book"
+              data-mode="book"
             >
-              {contactContent.topics.map((topic, index) => (
-                <button
-                  type="button"
-                  role="radio"
-                  class={`topic-chip ${index === 0 ? 'active' : ''}`}
-                  aria-checked={index === 0 ? 'true' : 'false'}
-                  tabindex={index === 0 ? '0' : '-1'}
-                  data-topic={topic}
-                >
-                  {topic}
-                </button>
-              ))}
-            </div>
-            <input
-              type="hidden"
-              name="service_tier"
-              id="service-tier-input"
-              value={contactContent.topics[0]}
-            />
+              <span class="tab-dot" id="booking-live-dot" aria-hidden="true"></span>
+              <span>{contactContent.booking.tabBookLabel}</span>
+            </button>
+            <button
+              type="button"
+              id="tab-message"
+              role="tab"
+              class="mode-tab"
+              aria-selected="false"
+              aria-controls="panel-message"
+              data-mode="message"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>{contactContent.booking.tabMessageLabel}</span>
+            </button>
           </div>
 
-          <!-- Name & Email 2-column row -->
-          <div class="form-row">
+          <!-- TAB PANEL 1: Live Google Calendar / Meet Slot Picker -->
+          <div
+            id="panel-book"
+            role="tabpanel"
+            aria-labelledby="tab-book"
+            class="mode-panel"
+          >
+            <div class="booking-meta-bar">
+              <div class="booking-meta-title-wrap">
+                <span class="booking-call-title">{contactContent.booking.callTitle}</span>
+                <span class="booking-call-sub mono">{contactContent.booking.callPlatform}</span>
+              </div>
+              <label class="tz-picker-wrap">
+                <span class="sr-only">Time zone</span>
+                <select id="booking-tz-select" class="tz-select mono" aria-label="Select your time zone"></select>
+              </label>
+            </div>
+
+            <!-- Loading Skeleton -->
+            <div id="booking-loading" class="booking-loading" aria-live="polite">
+              <div class="skeleton-row">
+                <span class="skeleton-pill"></span>
+                <span class="skeleton-pill"></span>
+                <span class="skeleton-pill"></span>
+                <span class="skeleton-pill"></span>
+              </div>
+              <p class="loading-caption mono">Checking live calendar availability…</p>
+            </div>
+
+            <!-- Offline / No Open Slots Fallback -->
+            <div id="booking-fallback" class="booking-fallback" hidden>
+              <p id="booking-fallback-msg" class="fallback-msg"></p>
+              <div class="fallback-actions">
+                <button type="button" id="switch-to-message-btn" class="btn btn-primary btn-sm">
+                  Send a Message Instead →
+                </button>
+                <button type="button" id="retry-slots-btn" class="btn btn-ghost btn-sm">
+                  Retry Calendar
+                </button>
+              </div>
+            </div>
+
+            <!-- Active Slot Picker + Booking Form -->
+            <form id="booking-form" class="booking-form" hidden>
+              <div class="picker-block">
+                <span class="form-label mono">1. Select Day</span>
+                <div id="booking-day-strip" class="day-strip" role="radiogroup" aria-label="Available dates"></div>
+              </div>
+
+              <div class="picker-block">
+                <div class="slot-head-row">
+                  <span class="form-label mono">2. Select Time</span>
+                  <span id="booking-slot-tz-hint" class="slot-tz-hint mono"></span>
+                </div>
+                <div id="booking-slot-grid" class="slot-grid" role="radiogroup" aria-label="Available time slots"></div>
+              </div>
+
+              <div id="booking-selected-summary" class="selected-summary mono" hidden></div>
+
+              <!-- Topic Selector (Synced with Message Tab) -->
+              <div class="topic-section">
+                <span class="topic-label mono" id="booking-topic-label">3. Topic</span>
+                <div
+                  class="topic-group"
+                  role="radiogroup"
+                  aria-labelledby="booking-topic-label"
+                >
+                  {contactContent.topics.map((topic, index) => (
+                    <button
+                      type="button"
+                      role="radio"
+                      class={`topic-chip ${index === 0 ? 'active' : ''}`}
+                      aria-checked={index === 0 ? 'true' : 'false'}
+                      tabindex={index === 0 ? '0' : '-1'}
+                      data-topic={topic}
+                    >
+                      {topic}
+                    </button>
+                  ))}
+                </div>
+                <input
+                  type="hidden"
+                  name="service_tier"
+                  id="booking-tier-input"
+                  value={contactContent.topics[0]}
+                />
+                <input type="hidden" name="start_iso" id="booking-start-input" value="" />
+              </div>
+
+              <!-- Name & Email -->
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="booking-name" class="form-label mono">Name</label>
+                  <input
+                    type="text"
+                    id="booking-name"
+                    name="name"
+                    required
+                    maxlength="200"
+                    placeholder="Your name or team"
+                    class="form-input"
+                    autocomplete="name"
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="booking-email" class="form-label mono">Email</label>
+                  <input
+                    type="email"
+                    id="booking-email"
+                    name="email"
+                    required
+                    maxlength="254"
+                    placeholder="you@company.com"
+                    class="form-input"
+                    autocomplete="email"
+                  />
+                </div>
+              </div>
+
+              <!-- Optional 1-line Note -->
+              <div class="form-field">
+                <label for="booking-notes" class="form-label mono">Note (Optional)</label>
+                <input
+                  type="text"
+                  id="booking-notes"
+                  name="notes"
+                  maxlength="1500"
+                  placeholder={contactContent.booking.notesPlaceholder}
+                  class="form-input"
+                />
+              </div>
+
+              <!-- Visually hidden honeypot field -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="booking-website">Website</label>
+                <input
+                  type="text"
+                  id="booking-website"
+                  name="website_url"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="booking-submit" class="btn btn-primary" disabled>
+                  {contactContent.booking.submitLabel}
+                </button>
+                <p class="booking-trust mono">{contactContent.booking.trustNote}</p>
+                <div id="booking-status" class="form-status" aria-live="polite"></div>
+              </div>
+            </form>
+
+            <!-- Instant Confirmation Card -->
+            <div id="booking-confirmed" class="booking-confirmed" hidden aria-live="polite">
+              <div class="confirmed-badge mono">
+                <span class="confirmed-dot" aria-hidden="true"></span>
+                <span>Confirmed · Google Calendar Invite Sent</span>
+              </div>
+              <h3 id="confirmed-heading" class="confirmed-heading"></h3>
+              <p id="confirmed-time-local" class="confirmed-time"></p>
+              <p id="confirmed-time-host" class="confirmed-time-sub mono" hidden></p>
+              <p id="confirmed-email-note" class="confirmed-note"></p>
+
+              <div class="confirmed-actions">
+                <a
+                  id="confirmed-meet-link"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                  hidden
+                >
+                  Join Google Meet ↗
+                </a>
+                <button type="button" id="confirmed-copy-meet" class="btn btn-ghost btn-sm" hidden>
+                  Copy Meet Link
+                </button>
+                <button type="button" id="confirmed-ics-btn" class="btn btn-ghost btn-sm">
+                  Download .ics
+                </button>
+              </div>
+
+              <div class="confirmed-footer">
+                <a id="confirmed-manage-link" href="#" class="text-link manage-link">
+                  Need to change plans? Reschedule or Cancel →
+                </a>
+                <button type="button" id="book-another-btn" class="text-link reset-link">
+                  Book another time
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB PANEL 2: Async Message Form -->
+          <form
+            id="inquiry-form"
+            role="tabpanel"
+            aria-labelledby="tab-message"
+            class="mode-panel inquiry-form"
+            hidden
+          >
+            <!-- Segmented Topic Selector -->
+            <div class="topic-section">
+              <span class="topic-label mono" id="topic-group-label">Topic</span>
+              <div
+                class="topic-group"
+                role="radiogroup"
+                aria-labelledby="topic-group-label"
+              >
+                {contactContent.topics.map((topic, index) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    class={`topic-chip ${index === 0 ? 'active' : ''}`}
+                    aria-checked={index === 0 ? 'true' : 'false'}
+                    tabindex={index === 0 ? '0' : '-1'}
+                    data-topic={topic}
+                  >
+                    {topic}
+                  </button>
+                ))}
+              </div>
+              <input
+                type="hidden"
+                name="service_tier"
+                id="service-tier-input"
+                value={contactContent.topics[0]}
+              />
+            </div>
+
+            <!-- Name & Email 2-column row -->
+            <div class="form-row">
+              <div class="form-field">
+                <label for="inquiry-name" class="form-label mono">Name</label>
+                <input
+                  type="text"
+                  id="inquiry-name"
+                  name="name"
+                  required
+                  maxlength="200"
+                  placeholder="Your name or team"
+                  class="form-input"
+                  autocomplete="name"
+                />
+              </div>
+              <div class="form-field">
+                <label for="inquiry-email" class="form-label mono">Email</label>
+                <input
+                  type="email"
+                  id="inquiry-email"
+                  name="email"
+                  required
+                  maxlength="254"
+                  placeholder="you@company.com"
+                  class="form-input"
+                  autocomplete="email"
+                />
+              </div>
+            </div>
+
+            <!-- Message textarea -->
             <div class="form-field">
-              <label for="inquiry-name" class="form-label mono">Name</label>
+              <label for="inquiry-message" class="form-label mono">Message</label>
+              <textarea
+                id="inquiry-message"
+                name="message"
+                rows="4"
+                required
+                maxlength="5000"
+                placeholder="Briefly describe the workflow bottleneck, AI setup, or coaching goal you want to tackle..."
+                class="form-textarea"
+              ></textarea>
+            </div>
+
+            <!-- Visually hidden honeypot field -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="inquiry-website">Website</label>
               <input
                 type="text"
-                id="inquiry-name"
-                name="name"
-                required
-                maxlength="200"
-                placeholder="Your name or team"
-                class="form-input"
-                autocomplete="name"
+                id="inquiry-website"
+                name="website_url"
+                tabindex="-1"
+                autocomplete="off"
               />
             </div>
-            <div class="form-field">
-              <label for="inquiry-email" class="form-label mono">Email</label>
-              <input
-                type="email"
-                id="inquiry-email"
-                name="email"
-                required
-                maxlength="254"
-                placeholder="you@company.com"
-                class="form-input"
-                autocomplete="email"
-              />
+
+            <!-- Actions & Feedback Region -->
+            <div class="form-actions">
+              <button type="submit" id="inquiry-submit" class="btn btn-primary">
+                Send Message
+              </button>
+              <div id="inquiry-status" class="form-status" aria-live="polite"></div>
             </div>
-          </div>
-
-          <!-- Message textarea -->
-          <div class="form-field">
-            <label for="inquiry-message" class="form-label mono">Message</label>
-            <textarea
-              id="inquiry-message"
-              name="message"
-              rows="4"
-              required
-              maxlength="5000"
-              placeholder="Briefly describe the workflow bottleneck, AI setup, or coaching goal you want to tackle..."
-              class="form-textarea"
-            ></textarea>
-          </div>
-
-          <!-- Visually hidden honeypot field -->
-          <div class="hp-field" aria-hidden="true">
-            <label for="inquiry-website">Website</label>
-            <input
-              type="text"
-              id="inquiry-website"
-              name="website_url"
-              tabindex="-1"
-              autocomplete="off"
-            />
-          </div>
-
-          <!-- Actions & Feedback Region -->
-          <div class="form-actions">
-            <button type="submit" id="inquiry-submit" class="btn btn-primary">
-              Send Message
-            </button>
-            <div id="inquiry-status" class="form-status" aria-live="polite"></div>
-          </div>
-        </form>
+          </form>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
   .intake-grid {
     display: grid;
-    grid-template-columns: 1fr 1.25fr;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.35fr);
     gap: 1.15rem;
     align-items: stretch;
   }
 
   @media (max-width: 859px) {
     .intake-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
@@ -257,23 +504,441 @@ import { contactContent, siteMeta } from '../data/site-content';
 
   .intake-panel-wrapper {
     width: 100%;
+    min-width: 0;
   }
 
   .inquiry-panel {
     height: 100%;
+    min-width: 0;
     background-color: var(--bg-elevated);
     border: 1px solid var(--border-hairline);
     border-radius: var(--radius-md);
-    padding: clamp(1.35rem, 2.6vw, 1.85rem);
+    padding: clamp(1.1rem, 2.5vw, 1.75rem);
     display: flex;
     flex-direction: column;
     gap: 1.15rem;
   }
 
+  /* Segmented Tab Bar */
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+    padding: 0.3rem;
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+  }
+
+  .mode-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-width: 0;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 560;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 0.56rem 0.65rem;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .mode-tab:hover {
+    color: var(--text-primary);
+  }
+
+  .mode-tab.active,
+  .mode-tab[aria-selected='true'] {
+    background-color: var(--bg-elevated);
+    border-color: var(--border-hairline);
+    color: var(--text-primary);
+    font-weight: 640;
+  }
+
+  .tab-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--live-dot);
+    box-shadow: 0 0 7px rgba(52, 211, 153, 0.55);
+    flex-shrink: 0;
+  }
+
+  .tab-dot.offline {
+    background-color: var(--text-muted);
+    box-shadow: none;
+  }
+
+  .mode-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1;
+  }
+
+  .mode-panel[hidden] {
+    display: none;
+  }
+
+  /* Booking Header + Timezone Selector */
+  .booking-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .booking-meta-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.16rem;
+  }
+
+  .booking-call-title {
+    font-size: 0.96rem;
+    font-weight: 650;
+    color: var(--text-primary);
+  }
+
+  .booking-call-sub {
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+  }
+
+  .tz-select {
+    background-color: var(--bg-canvas);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    font-size: 0.74rem;
+    padding: 0.36rem 0.58rem;
+    cursor: pointer;
+    max-width: 220px;
+  }
+
+  .tz-select:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  /* Loading Skeleton */
+  .booking-loading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.1rem 0;
+  }
+
+  .booking-loading[hidden] {
+    display: none;
+  }
+
+  .skeleton-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .skeleton-pill {
+    height: 52px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 25%,
+      rgba(255, 255, 255, 0.09) 50%,
+      rgba(255, 255, 255, 0.04) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  .loading-caption {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  /* Fallback Callout */
+  .booking-fallback {
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .booking-fallback[hidden] {
+    display: none;
+  }
+
+  .fallback-msg {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
+  .fallback-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  /* Booking Form & Pickers */
+  .booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    flex: 1;
+  }
+
+  .booking-form[hidden] {
+    display: none;
+  }
+
+  .picker-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .slot-head-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .slot-tz-hint {
+    font-size: 0.71rem;
+    color: var(--text-muted);
+  }
+
+  .day-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+    gap: 0.45rem;
+  }
+
+  :global(.day-pill) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.14rem;
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.52rem 0.68rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-sans);
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  :global(.day-pill:hover) {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  :global(.day-pill.active) {
+    background-color: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--text-primary);
+  }
+
+  :global(.day-pill-wk) {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  :global(.day-pill.active .day-pill-wk) {
+    color: var(--accent);
+  }
+
+  :global(.day-pill-date) {
+    font-size: 0.88rem;
+    font-weight: 640;
+    color: var(--text-primary);
+  }
+
+  :global(.day-pill-count) {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--live-dot);
+  }
+
+  .slot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 0.42rem;
+  }
+
+  :global(.slot-btn) {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 560;
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    padding: 0.52rem 0.45rem;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 100ms ease;
+  }
+
+  :global(.slot-btn:hover) {
+    border-color: var(--accent);
+    background-color: rgba(56, 189, 248, 0.08);
+  }
+
+  :global(.slot-btn.active),
+  :global(.slot-btn.active:hover) {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #080b10;
+    font-weight: 700;
+  }
+
+  .selected-summary {
+    font-size: 0.76rem;
+    color: var(--accent-hover);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.72rem;
+  }
+
+  .selected-summary[hidden] {
+    display: none;
+  }
+
+  .booking-trust {
+    font-size: 0.71rem;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  /* Confirmation Card */
+  .booking-confirmed {
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--live-border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .booking-confirmed[hidden] {
+    display: none;
+  }
+
+  .confirmed-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--live-dot);
+  }
+
+  .confirmed-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--live-dot);
+  }
+
+  .confirmed-heading {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+  }
+
+  .confirmed-time {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--accent-hover);
+  }
+
+  .confirmed-time-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .confirmed-note {
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+  }
+
+  .confirmed-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.35rem;
+  }
+
+  .confirmed-footer {
+    margin-top: 0.65rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .manage-link {
+    font-size: 0.84rem;
+    color: var(--accent);
+  }
+
+  .reset-link {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .reset-link:hover {
+    color: var(--text-primary);
+  }
+
+  /* Shared Form Styles */
   .topic-section {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .topic-label {
@@ -286,18 +951,18 @@ import { contactContent, siteMeta } from '../data/site-content';
   .topic-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.42rem;
   }
 
   .topic-chip {
     font-family: var(--font-sans);
-    font-size: 0.83rem;
+    font-size: 0.82rem;
     font-weight: 520;
     color: var(--text-secondary);
     background-color: var(--bg-canvas);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
-    padding: 0.45rem 0.8rem;
+    padding: 0.42rem 0.72rem;
     cursor: pointer;
     transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
     white-space: nowrap;
@@ -319,23 +984,28 @@ import { contactContent, siteMeta } from '../data/site-content';
   .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.9rem;
+    gap: 0.85rem;
   }
 
   @media (max-width: 560px) {
     .form-row {
       grid-template-columns: 1fr;
     }
+
+    .mode-tab {
+      font-size: 0.81rem;
+      padding: 0.54rem 0.5rem;
+    }
   }
 
   .form-field {
     display: flex;
     flex-direction: column;
-    gap: 0.38rem;
+    gap: 0.34rem;
   }
 
   .form-label {
-    font-size: 0.73rem;
+    font-size: 0.72rem;
     color: var(--text-muted);
     text-transform: uppercase;
     letter-spacing: 0.07em;
@@ -349,8 +1019,8 @@ import { contactContent, siteMeta } from '../data/site-content';
     border-radius: var(--radius-sm);
     color: var(--text-primary);
     font-family: var(--font-sans);
-    font-size: 0.92rem;
-    padding: 0.68rem 0.85rem;
+    font-size: 0.91rem;
+    padding: 0.64rem 0.82rem;
     transition: border-color 140ms ease, box-shadow 140ms ease;
   }
 
@@ -386,17 +1056,17 @@ import { contactContent, siteMeta } from '../data/site-content';
   .form-actions {
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
+    gap: 0.65rem;
     margin-top: auto;
   }
 
   .btn:disabled {
-    opacity: 0.6;
+    opacity: 0.55;
     cursor: not-allowed;
   }
 
   .form-status {
-    font-size: 0.88rem;
+    font-size: 0.87rem;
     line-height: 1.5;
   }
 
@@ -431,30 +1101,176 @@ import { contactContent, siteMeta } from '../data/site-content';
 </style>
 
 <script>
-  function initIntakeForm() {
-    const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
-    if (!form || form.dataset.initialized === 'true') return;
-    form.dataset.initialized = 'true';
+  interface SlotItem {
+    start: string;
+    end: string;
+  }
 
-    const submitBtn = document.getElementById('inquiry-submit') as HTMLButtonElement | null;
-    const statusEl = document.getElementById('inquiry-status');
-    const hiddenInput = document.getElementById('service-tier-input') as HTMLInputElement | null;
-    const topicGroup = form.querySelector('.topic-group');
-    const directEmail = form.dataset.email || 'elib@eliburgessconsulting.com';
+  interface DayItem {
+    date: string;
+    weekday: string;
+    slots: SlotItem[];
+  }
 
-    function getTopicChips(): HTMLElement[] {
-      return Array.from(form!.querySelectorAll('.topic-chip'));
+  interface BookingResult {
+    status: string;
+    start_iso: string;
+    end_iso: string;
+    duration_min: number;
+    host_timezone: string;
+    name: string;
+    email: string;
+    service_tier: string;
+    notes: string;
+    meet_url: string;
+    manage_url: string;
+  }
+
+  function initContactPanel() {
+    const panel = document.getElementById('contact-panel');
+    if (!panel || panel.dataset.initialized === 'true') return;
+    panel.dataset.initialized = 'true';
+
+    const directEmail = panel.dataset.email || 'elib@eliburgessconsulting.com';
+    const defaultSubmitLabel = panel.dataset.submitLabel || 'Confirm 30-Min Call';
+
+    const win = window as unknown as {
+      __API_BASE__?: string;
+      __getAttribution?: () => Record<string, string>;
+    };
+    const apiBase = (win.__API_BASE__ || '').replace(/\/+$/, '');
+    const getAttr = () => (typeof win.__getAttribution === 'function' ? win.__getAttribution() : {});
+
+    // Tabs
+    const tabBook = document.getElementById('tab-book') as HTMLButtonElement | null;
+    const tabMessage = document.getElementById('tab-message') as HTMLButtonElement | null;
+    const panelBook = document.getElementById('panel-book');
+    const panelMessage = document.getElementById('inquiry-form') as HTMLFormElement | null;
+    const liveDot = document.getElementById('booking-live-dot');
+
+    // Booking elements
+    const tzSelect = document.getElementById('booking-tz-select') as HTMLSelectElement | null;
+    const loadingEl = document.getElementById('booking-loading');
+    const fallbackEl = document.getElementById('booking-fallback');
+    const fallbackMsgEl = document.getElementById('booking-fallback-msg');
+    const switchToMsgBtn = document.getElementById('switch-to-message-btn');
+    const retrySlotsBtn = document.getElementById('retry-slots-btn');
+
+    const bookingForm = document.getElementById('booking-form') as HTMLFormElement | null;
+    const dayStrip = document.getElementById('booking-day-strip');
+    const slotGrid = document.getElementById('booking-slot-grid');
+    const slotTzHint = document.getElementById('booking-slot-tz-hint');
+    const selectedSummary = document.getElementById('booking-selected-summary');
+    const bookingStartInput = document.getElementById('booking-start-input') as HTMLInputElement | null;
+    const bookingTierInput = document.getElementById('booking-tier-input') as HTMLInputElement | null;
+    const bookingSubmitBtn = document.getElementById('booking-submit') as HTMLButtonElement | null;
+    const bookingStatusEl = document.getElementById('booking-status');
+
+    // Confirmed view elements
+    const confirmedCard = document.getElementById('booking-confirmed');
+    const confirmedHeading = document.getElementById('confirmed-heading');
+    const confirmedTimeLocal = document.getElementById('confirmed-time-local');
+    const confirmedTimeHost = document.getElementById('confirmed-time-host');
+    const confirmedEmailNote = document.getElementById('confirmed-email-note');
+    const confirmedMeetLink = document.getElementById('confirmed-meet-link') as HTMLAnchorElement | null;
+    const confirmedCopyMeet = document.getElementById('confirmed-copy-meet') as HTMLButtonElement | null;
+    const confirmedIcsBtn = document.getElementById('confirmed-ics-btn') as HTMLButtonElement | null;
+    const confirmedManageLink = document.getElementById('confirmed-manage-link') as HTMLAnchorElement | null;
+    const bookAnotherBtn = document.getElementById('book-another-btn');
+
+    // Message elements
+    const inquirySubmitBtn = document.getElementById('inquiry-submit') as HTMLButtonElement | null;
+    const inquiryStatusEl = document.getElementById('inquiry-status');
+    const inquiryTierInput = document.getElementById('service-tier-input') as HTMLInputElement | null;
+
+    // Booking state
+    let hostTz = 'America/Chicago';
+    let selectedTz = 'America/Chicago';
+    let availableDays: DayItem[] = [];
+    let selectedDateKey = '';
+    let selectedSlot: SlotItem | null = null;
+    let lastConfirmedBooking: BookingResult | null = null;
+
+    // Detect visitor timezone and populate compact selector
+    try {
+      const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (detected) selectedTz = detected;
+    } catch (_) {}
+
+    const tzPresets = [
+      selectedTz,
+      'America/Chicago',
+      'America/New_York',
+      'America/Denver',
+      'America/Los_Angeles',
+      'UTC',
+    ].filter((v, idx, arr) => v && arr.indexOf(v) === idx);
+
+    function tzShortLabel(tz: string): string {
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: tz,
+          timeZoneName: 'short',
+        }).formatToParts(new Date());
+        const abbr = parts.find((p) => p.type === 'timeZoneName')?.value || '';
+        const city = tz.includes('/') ? tz.split('/').slice(1).join('/').replace(/_/g, ' ') : tz;
+        return abbr ? `${city} (${abbr})` : city;
+      } catch (_) {
+        return tz;
+      }
+    }
+
+    if (tzSelect) {
+      tzSelect.innerHTML = '';
+      tzPresets.forEach((tz) => {
+        const opt = document.createElement('option');
+        opt.value = tz;
+        opt.textContent = tzShortLabel(tz);
+        if (tz === selectedTz) opt.selected = true;
+        tzSelect.appendChild(opt);
+      });
+      tzSelect.addEventListener('change', () => {
+        selectedTz = tzSelect.value;
+        renderDayAndSlots();
+      });
+    }
+
+    // Mode switching
+    function setMode(mode: 'book' | 'message') {
+      const isBook = mode === 'book';
+      if (tabBook) {
+        tabBook.classList.toggle('active', isBook);
+        tabBook.setAttribute('aria-selected', isBook ? 'true' : 'false');
+      }
+      if (tabMessage) {
+        tabMessage.classList.toggle('active', !isBook);
+        tabMessage.setAttribute('aria-selected', !isBook ? 'true' : 'false');
+      }
+      if (panelBook) panelBook.hidden = !isBook;
+      if (panelMessage) panelMessage.hidden = isBook;
+    }
+
+    tabBook?.addEventListener('click', () => setMode('book'));
+    tabMessage?.addEventListener('click', () => setMode('message'));
+    switchToMsgBtn?.addEventListener('click', () => {
+      setMode('message');
+      document.getElementById('inquiry-name')?.focus();
+    });
+
+    // Shared topic synchronization across BOTH tabs
+    function getAllTopicChips(): HTMLElement[] {
+      return Array.from(panel!.querySelectorAll('.topic-chip'));
     }
 
     function findTopicMatch(val: string | null): string | null {
       if (!val) return null;
       const clean = val.toLowerCase().trim();
-      const chips = getTopicChips();
-      const allTopics = chips.map((btn) => btn.getAttribute('data-topic') || '');
+      const allTopics = Array.from(
+        new Set(getAllTopicChips().map((btn) => btn.getAttribute('data-topic') || ''))
+      ).filter(Boolean);
 
       const direct = allTopics.find((t) => t.toLowerCase() === clean);
       if (direct) return direct;
-
       if (clean === 'consulting' || clean.includes('consult') || clean.includes('business')) {
         return allTopics.find((t) => t.toLowerCase().includes('consulting')) || null;
       }
@@ -470,32 +1286,26 @@ import { contactContent, siteMeta } from '../data/site-content';
         return (
           allTopics.find(
             (t) =>
-              t.toLowerCase().includes('training') ||
-              t.toLowerCase().includes('individual')
+              t.toLowerCase().includes('training') || t.toLowerCase().includes('individual')
           ) || null
         );
       }
       if (clean.includes('general')) {
         return allTopics.find((t) => t.toLowerCase().includes('general')) || null;
       }
-
       return (
-        allTopics.find(
-          (t) => t.toLowerCase().includes(clean) || clean.includes(t.toLowerCase())
-        ) || null
+        allTopics.find((t) => t.toLowerCase().includes(clean) || clean.includes(t.toLowerCase())) ||
+        null
       );
     }
 
     function selectTopic(topicName: string) {
       const matched = findTopicMatch(topicName);
       if (!matched) return;
+      if (inquiryTierInput) inquiryTierInput.value = matched;
+      if (bookingTierInput) bookingTierInput.value = matched;
 
-      if (hiddenInput) {
-        hiddenInput.value = matched;
-      }
-
-      const chips = getTopicChips();
-      chips.forEach((btn) => {
+      getAllTopicChips().forEach((btn) => {
         const isTarget = btn.getAttribute('data-topic') === matched;
         btn.setAttribute('aria-checked', isTarget ? 'true' : 'false');
         btn.setAttribute('tabindex', isTarget ? '0' : '-1');
@@ -503,104 +1313,405 @@ import { contactContent, siteMeta } from '../data/site-content';
       });
     }
 
-    if (topicGroup) {
-      topicGroup.addEventListener('click', (e) => {
-        const target = e.target as HTMLElement | null;
-        const btn = target?.closest('.topic-chip');
+    panel.querySelectorAll('.topic-group').forEach((group) => {
+      group.addEventListener('click', (e) => {
+        const btn = (e.target as HTMLElement | null)?.closest('.topic-chip');
         if (!btn) return;
         const topic = btn.getAttribute('data-topic');
         if (topic) selectTopic(topic);
       });
 
-      topicGroup.addEventListener('keydown', (e) => {
+      group.addEventListener('keydown', (e) => {
         const ke = e as KeyboardEvent;
-        const chips = getTopicChips();
-        const currentIndex = chips.findIndex((c) => c === document.activeElement);
-        if (currentIndex === -1) return;
-
-        let nextIndex: number | null = null;
+        const chips = Array.from(group.querySelectorAll('.topic-chip')) as HTMLElement[];
+        const idx = chips.findIndex((c) => c === document.activeElement);
+        if (idx === -1) return;
+        let nextIdx: number | null = null;
         if (ke.key === 'ArrowRight' || ke.key === 'ArrowDown') {
-          nextIndex = (currentIndex + 1) % chips.length;
+          nextIdx = (idx + 1) % chips.length;
         } else if (ke.key === 'ArrowLeft' || ke.key === 'ArrowUp') {
-          nextIndex = (currentIndex - 1 + chips.length) % chips.length;
+          nextIdx = (idx - 1 + chips.length) % chips.length;
         }
-
-        if (nextIndex !== null) {
+        if (nextIdx !== null) {
           ke.preventDefault();
-          chips[nextIndex].focus();
-          const topic = chips[nextIndex].getAttribute('data-topic');
+          chips[nextIdx].focus();
+          const topic = chips[nextIdx].getAttribute('data-topic');
           if (topic) selectTopic(topic);
         }
       });
-    }
+    });
 
+    // Global CTA triggers ([data-select-tier], [data-contact-mode])
     document.addEventListener('click', (e) => {
       const target = e.target as HTMLElement | null;
-      const trigger = target?.closest('[data-select-tier]');
+      const trigger = target?.closest('[data-select-tier], [data-contact-mode]');
       if (!trigger) return;
       const tierVal = trigger.getAttribute('data-select-tier');
-      if (tierVal) {
-        selectTopic(tierVal);
-      }
-      const nameInput = document.getElementById('inquiry-name');
-      const messageInput = document.getElementById('inquiry-message');
-      const targetInput = nameInput || messageInput;
-      if (targetInput) {
-        setTimeout(() => {
-          targetInput.focus();
-        }, 120);
+      if (tierVal) selectTopic(tierVal);
+      const modeVal = trigger.getAttribute('data-contact-mode');
+      if (modeVal === 'book' || modeVal === 'message') {
+        setMode(modeVal);
       }
     });
 
+    // URL query params (?mode=book|message&tier=...)
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const tierParam = urlParams.get('tier');
-      if (tierParam) {
-        selectTopic(tierParam);
+      if (tierParam) selectTopic(tierParam);
+      const modeParam = urlParams.get('mode');
+      if (modeParam === 'message' || modeParam === 'book') {
+        setMode(modeParam);
       }
     } catch (_) {}
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
+    // Formatting helpers
+    function formatSlotTime(iso: string, tz: string): string {
+      return new Intl.DateTimeFormat('en-US', {
+        timeZone: tz,
+        hour: 'numeric',
+        minute: '2-digit',
+      }).format(new Date(iso));
+    }
 
-      if (!form.checkValidity()) {
-        form.reportValidity();
+    function formatFullDateTime(iso: string, tz: string): string {
+      return new Intl.DateTimeFormat('en-US', {
+        timeZone: tz,
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZoneName: 'short',
+      }).format(new Date(iso));
+    }
+
+    function formatShortDay(iso: string, tz: string): { wk: string; md: string } {
+      const d = new Date(iso);
+      return {
+        wk: new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short' }).format(d),
+        md: new Intl.DateTimeFormat('en-US', {
+          timeZone: tz,
+          month: 'short',
+          day: 'numeric',
+        }).format(d),
+      };
+    }
+
+    function updateSelectedSlotUI() {
+      if (!selectedSlot) {
+        if (bookingStartInput) bookingStartInput.value = '';
+        if (selectedSummary) selectedSummary.hidden = true;
+        if (bookingSubmitBtn) {
+          bookingSubmitBtn.disabled = true;
+          bookingSubmitBtn.textContent = defaultSubmitLabel;
+        }
         return;
       }
 
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
+      if (bookingStartInput) bookingStartInput.value = selectedSlot.start;
+      const localFull = formatFullDateTime(selectedSlot.start, selectedTz);
+      const hostFull = formatFullDateTime(selectedSlot.start, hostTz);
+      if (selectedSummary) {
+        selectedSummary.hidden = false;
+        selectedSummary.textContent =
+          selectedTz !== hostTz
+            ? `Selected: ${localFull} (${hostFull})`
+            : `Selected: ${localFull}`;
+      }
+      if (bookingSubmitBtn) {
+        bookingSubmitBtn.disabled = false;
+        const shortDay = formatShortDay(selectedSlot.start, selectedTz);
+        const shortTime = formatSlotTime(selectedSlot.start, selectedTz);
+        bookingSubmitBtn.textContent = `Confirm ${shortDay.wk}, ${shortDay.md} · ${shortTime}`;
+      }
+    }
+
+    function renderDayAndSlots() {
+      if (!dayStrip || !slotGrid) return;
+      dayStrip.innerHTML = '';
+      slotGrid.innerHTML = '';
+
+      if (!availableDays.length) return;
+
+      if (!availableDays.some((d) => d.date === selectedDateKey)) {
+        selectedDateKey = availableDays[0].date;
       }
 
-      if (statusEl) {
-        statusEl.className = 'form-status';
-        statusEl.textContent = '';
+      if (slotTzHint) {
+        slotTzHint.textContent = `Times in ${tzShortLabel(selectedTz)}`;
       }
 
-      const formData = new FormData(form);
-      const currentChips = getTopicChips();
-      const defaultTier = currentChips.length
-        ? currentChips[0].getAttribute('data-topic') || 'Business AI Consulting'
-        : 'Business AI Consulting';
+      availableDays.forEach((day) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'radio');
+        const isActive = day.date === selectedDateKey;
+        btn.className = `day-pill${isActive ? ' active' : ''}`;
+        btn.setAttribute('aria-checked', isActive ? 'true' : 'false');
 
+        const firstSlot = day.slots[0];
+        const parts = firstSlot
+          ? formatShortDay(firstSlot.start, selectedTz)
+          : { wk: day.weekday, md: day.date };
+
+        const wkEl = document.createElement('span');
+        wkEl.className = 'day-pill-wk';
+        wkEl.textContent = parts.wk;
+
+        const dtEl = document.createElement('span');
+        dtEl.className = 'day-pill-date';
+        dtEl.textContent = parts.md;
+
+        const ctEl = document.createElement('span');
+        ctEl.className = 'day-pill-count';
+        ctEl.textContent = `${day.slots.length} open`;
+
+        btn.append(wkEl, dtEl, ctEl);
+        btn.addEventListener('click', () => {
+          selectedDateKey = day.date;
+          selectedSlot = day.slots[0] || null;
+          renderDayAndSlots();
+        });
+        dayStrip.appendChild(btn);
+      });
+
+      const activeDay = availableDays.find((d) => d.date === selectedDateKey) || availableDays[0];
+      if (
+        !selectedSlot ||
+        !activeDay.slots.some((s) => s.start === selectedSlot?.start)
+      ) {
+        selectedSlot = activeDay.slots[0] || null;
+      }
+
+      activeDay.slots.forEach((slot) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'radio');
+        const isChosen = selectedSlot?.start === slot.start;
+        btn.className = `slot-btn${isChosen ? ' active' : ''}`;
+        btn.setAttribute('aria-checked', isChosen ? 'true' : 'false');
+        btn.textContent = formatSlotTime(slot.start, selectedTz);
+        btn.addEventListener('click', () => {
+          selectedSlot = slot;
+          Array.from(slotGrid.querySelectorAll('.slot-btn')).forEach((el) => {
+            el.classList.remove('active');
+            el.setAttribute('aria-checked', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-checked', 'true');
+          updateSelectedSlotUI();
+        });
+        slotGrid.appendChild(btn);
+      });
+
+      updateSelectedSlotUI();
+    }
+
+    function showFallback(message: string) {
+      if (loadingEl) loadingEl.hidden = true;
+      if (bookingForm) bookingForm.hidden = true;
+      if (confirmedCard) confirmedCard.hidden = true;
+      if (fallbackEl) fallbackEl.hidden = false;
+      if (fallbackMsgEl) fallbackMsgEl.textContent = message;
+      liveDot?.classList.add('offline');
+    }
+
+    async function loadSlots() {
+      if (loadingEl) loadingEl.hidden = false;
+      if (fallbackEl) fallbackEl.hidden = true;
+      if (bookingForm) bookingForm.hidden = true;
+      if (confirmedCard) confirmedCard.hidden = true;
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 7000);
+
+      try {
+        const resp = await fetch(`${apiBase}/api/booking/slots`, {
+          headers: { Accept: 'application/json' },
+          signal: controller.signal,
+        });
+        clearTimeout(timeoutId);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        hostTz = data.host_timezone || 'America/Chicago';
+
+        if (!data.configured || !data.available) {
+          showFallback(
+            'Live calendar sync is temporarily offline. Send a quick message and I will follow up with times within one business day.'
+          );
+          return;
+        }
+
+        availableDays = Array.isArray(data.days) ? data.days : [];
+        if (!availableDays.length) {
+          showFallback(
+            'All Tuesday/Thursday intro slots over the next 14 days are currently booked. Send a note and we can find a custom time.'
+          );
+          return;
+        }
+
+        liveDot?.classList.remove('offline');
+        if (loadingEl) loadingEl.hidden = true;
+        if (bookingForm) bookingForm.hidden = false;
+        selectedDateKey = availableDays[0].date;
+        selectedSlot = availableDays[0].slots[0] || null;
+        renderDayAndSlots();
+      } catch (_) {
+        clearTimeout(timeoutId);
+        showFallback(
+          'Could not load live calendar availability right now. Switch to the message tab or email me directly.'
+        );
+      }
+    }
+
+    retrySlotsBtn?.addEventListener('click', loadSlots);
+
+    // .ics calendar download generator
+    function downloadIcs(b: BookingResult) {
+      const fmtIcs = (iso: string) =>
+        iso.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+      const descLines = [
+        `30-Minute Intro Consult with Elijah Burgess (${b.service_tier})`,
+        b.meet_url ? `Google Meet: ${b.meet_url}` : '',
+        b.manage_url ? `Reschedule or Cancel: ${b.manage_url}` : '',
+      ].filter(Boolean);
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Elijah Burgess Consulting//Booking//EN',
+        'BEGIN:VEVENT',
+        `UID:${Date.now()}@eliburgessconsulting.com`,
+        `DTSTAMP:${fmtIcs(new Date().toISOString())}`,
+        `DTSTART:${fmtIcs(b.start_iso)}`,
+        `DTEND:${fmtIcs(b.end_iso)}`,
+        `SUMMARY:Intro Consult — Elijah Burgess (${b.service_tier})`,
+        `DESCRIPTION:${descLines.join('\\n')}`,
+        b.meet_url ? `LOCATION:${b.meet_url}` : '',
+        'END:VEVENT',
+        'END:VCALENDAR',
+      ]
+        .filter(Boolean)
+        .join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'eli-burgess-intro-consult.ics';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function showConfirmedBooking(b: BookingResult) {
+      lastConfirmedBooking = b;
+      if (bookingForm) bookingForm.hidden = true;
+      if (confirmedCard) confirmedCard.hidden = false;
+
+      if (confirmedHeading) {
+        confirmedHeading.textContent = `${b.duration_min}-Min Intro Consult — ${b.service_tier}`;
+      }
+      if (confirmedTimeLocal) {
+        confirmedTimeLocal.textContent = formatFullDateTime(b.start_iso, selectedTz);
+      }
+      if (confirmedTimeHost) {
+        if (selectedTz !== (b.host_timezone || hostTz)) {
+          confirmedTimeHost.hidden = false;
+          confirmedTimeHost.textContent = `Host time: ${formatFullDateTime(b.start_iso, b.host_timezone || hostTz)}`;
+        } else {
+          confirmedTimeHost.hidden = true;
+        }
+      }
+      if (confirmedEmailNote) {
+        confirmedEmailNote.textContent = `A Google Calendar invite with your Meet link has been emailed to ${b.email}.`;
+      }
+      if (confirmedMeetLink) {
+        if (b.meet_url) {
+          confirmedMeetLink.href = b.meet_url;
+          confirmedMeetLink.hidden = false;
+        } else {
+          confirmedMeetLink.hidden = true;
+        }
+      }
+      if (confirmedCopyMeet) {
+        confirmedCopyMeet.hidden = !b.meet_url;
+        confirmedCopyMeet.textContent = 'Copy Meet Link';
+      }
+      if (confirmedManageLink) {
+        let localManageHref = b.manage_url || '#';
+        try {
+          const parsed = new URL(b.manage_url);
+          const tok = parsed.searchParams.get('token');
+          if (tok) localManageHref = `/booking/manage?token=${encodeURIComponent(tok)}`;
+        } catch (_) {}
+        confirmedManageLink.href = localManageHref;
+      }
+    }
+
+    confirmedCopyMeet?.addEventListener('click', async () => {
+      if (!lastConfirmedBooking?.meet_url) return;
+      try {
+        await navigator.clipboard.writeText(lastConfirmedBooking.meet_url);
+        confirmedCopyMeet.textContent = 'Copied!';
+        setTimeout(() => {
+          confirmedCopyMeet.textContent = 'Copy Meet Link';
+        }, 1800);
+      } catch (_) {}
+    });
+
+    confirmedIcsBtn?.addEventListener('click', () => {
+      if (lastConfirmedBooking) downloadIcs(lastConfirmedBooking);
+    });
+
+    bookAnotherBtn?.addEventListener('click', () => {
+      bookingForm?.reset();
+      const firstTopic = getAllTopicChips()[0]?.getAttribute('data-topic');
+      if (firstTopic) selectTopic(firstTopic);
+      loadSlots();
+    });
+
+    // Submit booking
+    bookingForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!bookingForm.checkValidity()) {
+        bookingForm.reportValidity();
+        return;
+      }
+      if (!selectedSlot) return;
+
+      if (bookingSubmitBtn) {
+        bookingSubmitBtn.disabled = true;
+        bookingSubmitBtn.textContent = 'Booking Google Meet…';
+      }
+      if (bookingStatusEl) {
+        bookingStatusEl.className = 'form-status';
+        bookingStatusEl.textContent = '';
+      }
+
+      const fd = new FormData(bookingForm);
+      const attr = getAttr();
       const payload = {
-        name: String(formData.get('name') || '').trim(),
-        email: String(formData.get('email') || '').trim(),
-        service_tier: String(formData.get('service_tier') || defaultTier).trim(),
-        message: String(formData.get('message') || '').trim(),
-        website_url: String(formData.get('website_url') || '').trim(),
+        name: String(fd.get('name') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        service_tier: String(fd.get('service_tier') || 'Business AI Consulting').trim(),
+        start_iso: selectedSlot.start,
+        visitor_tz: selectedTz,
+        notes: String(fd.get('notes') || '').trim(),
+        website_url: String(fd.get('website_url') || '').trim(),
+        utm_source: attr.utm_source || '',
+        utm_medium: attr.utm_medium || '',
+        utm_campaign: attr.utm_campaign || '',
+        referrer: attr.referrer || '',
+        landing_page: attr.landing_page || '',
       };
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 5000);
-
-      const win = window as unknown as { __API_BASE__?: string };
-      const apiBase = (win.__API_BASE__ || '').replace(/\/+$/, '');
-      const endpoint = `${apiBase}/api/coaching/inquiry`;
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
 
       try {
-        const response = await fetch(endpoint, {
+        const resp = await fetch(`${apiBase}/api/booking/book`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -609,49 +1720,133 @@ import { contactContent, siteMeta } from '../data/site-content';
           body: JSON.stringify(payload),
           signal: controller.signal,
         });
-
         clearTimeout(timeoutId);
 
-        if (response.ok) {
-          form.reset();
-          const firstTopic = getTopicChips()[0]?.getAttribute('data-topic');
-          if (firstTopic) selectTopic(firstTopic);
-
-          if (statusEl) {
-            statusEl.className = 'form-status status-success';
-            statusEl.textContent =
-              "Thanks — your note is in. I'll reply within one business day.";
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data?.booking) {
+            showConfirmedBooking(data.booking);
           }
-        } else {
-          const errData = await response.json().catch(() => ({}));
-          throw new Error(errData.detail || `HTTP ${response.status}`);
+          return;
+        }
+
+        const errData = await resp.json().catch(() => ({}));
+        const detail = errData.detail || `Booking failed (HTTP ${resp.status}).`;
+        if (bookingStatusEl) {
+          bookingStatusEl.className = 'form-status status-error';
+          bookingStatusEl.textContent = detail;
+        }
+        if (resp.status === 409) {
+          // Refresh live slots after conflict
+          setTimeout(loadSlots, 1200);
         }
       } catch (_) {
         clearTimeout(timeoutId);
+        if (bookingStatusEl) {
+          bookingStatusEl.className = 'form-status status-error';
+          bookingStatusEl.textContent =
+            'Could not reach the booking server. Please retry or switch to the Send a Message tab.';
+        }
+      } finally {
+        updateSelectedSlotUI();
+      }
+    });
 
-        if (statusEl) {
-          statusEl.className = 'form-status status-error';
+    // Submit async message inquiry (with attribution)
+    panelMessage?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!panelMessage.checkValidity()) {
+        panelMessage.reportValidity();
+        return;
+      }
+
+      if (inquirySubmitBtn) {
+        inquirySubmitBtn.disabled = true;
+        inquirySubmitBtn.textContent = 'Sending...';
+      }
+      if (inquiryStatusEl) {
+        inquiryStatusEl.className = 'form-status';
+        inquiryStatusEl.textContent = '';
+      }
+
+      const fd = new FormData(panelMessage);
+      const attr = getAttr();
+      const payload = {
+        name: String(fd.get('name') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        service_tier: String(fd.get('service_tier') || 'Business AI Consulting').trim(),
+        message: String(fd.get('message') || '').trim(),
+        website_url: String(fd.get('website_url') || '').trim(),
+        utm_source: attr.utm_source || '',
+        utm_medium: attr.utm_medium || '',
+        utm_campaign: attr.utm_campaign || '',
+        referrer: attr.referrer || '',
+        landing_page: attr.landing_page || '',
+      };
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 6000);
+
+      try {
+        const resp = await fetch(`${apiBase}/api/coaching/inquiry`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        });
+        clearTimeout(timeoutId);
+
+        if (resp.ok) {
+          panelMessage.reset();
+          const firstTopic = getAllTopicChips()[0]?.getAttribute('data-topic');
+          if (firstTopic) selectTopic(firstTopic);
+          if (inquiryStatusEl) {
+            inquiryStatusEl.className = 'form-status status-success';
+            inquiryStatusEl.textContent =
+              "Thanks — your note is in. I'll reply within one business day.";
+          }
+        } else {
+          const errData = await resp.json().catch(() => ({}));
+          throw new Error(errData.detail || `HTTP ${resp.status}`);
+        }
+      } catch (_) {
+        clearTimeout(timeoutId);
+        if (inquiryStatusEl) {
+          inquiryStatusEl.className = 'form-status status-error';
           const subject = encodeURIComponent(`Inquiry: ${payload.service_tier}`);
           const body = encodeURIComponent(
             `Hi Eli,\n\nName: ${payload.name}\nEmail: ${payload.email}\nTopic: ${payload.service_tier}\n\n${payload.message}`
           );
           const mailtoUrl = `mailto:${directEmail}?subject=${subject}&body=${body}`;
-
-          statusEl.innerHTML = `Could not reach the server. You can send your note directly: <a href="${mailtoUrl}" class="fallback-link">Open in Email Client &rarr;</a>`;
+          inquiryStatusEl.innerHTML = '';
+          inquiryStatusEl.append(
+            document.createTextNode('Could not reach the server. You can send your note directly: ')
+          );
+          const link = document.createElement('a');
+          link.href = mailtoUrl;
+          link.className = 'fallback-link';
+          link.textContent = 'Open in Email Client →';
+          inquiryStatusEl.appendChild(link);
         }
       } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Send Message';
+        if (inquirySubmitBtn) {
+          inquirySubmitBtn.disabled = false;
+          inquirySubmitBtn.textContent = 'Send Message';
         }
       }
     });
+
+    // Load live slots on init
+    loadSlots();
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initIntakeForm);
+    document.addEventListener('DOMContentLoaded', initContactPanel);
   } else {
-    initIntakeForm();
+    initContactPanel();
   }
-  document.addEventListener('astro:page-load', initIntakeForm);
+  document.addEventListener('astro:page-load', initContactPanel);
 </script>

@@ -30,6 +30,7 @@ import { heroContent, siteMeta } from '../data/site-content';
           href="#contact"
           class="availability-pill mono"
           data-select-tier={heroContent.primaryCta.tier}
+          data-contact-mode="book"
         >
           <span class="availability-dot" aria-hidden="true"></span>
           <span>{heroContent.availability}</span>
@@ -45,6 +46,7 @@ import { heroContent, siteMeta } from '../data/site-content';
             href={heroContent.primaryCta.href}
             class="btn btn-primary"
             data-select-tier={heroContent.primaryCta.tier}
+            data-contact-mode="book"
           >
             {heroContent.primaryCta.label}
           </a>

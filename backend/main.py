@@ -24,11 +24,13 @@ from fastapi import FastAPI, HTTPException, Request, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, field_validator
 
+from booking import create_booking_router
+
 logger = logging.getLogger("website-api")
 
 app = FastAPI(
     title="Elijah Burgess — Portfolio & Coaching Homelab API",
-    version="1.1.0",
+    version="1.2.0",
 )
 
 # Hardened CORS policy: specific public origins + regex for local dev & tailscale
@@ -53,6 +55,7 @@ app.add_middleware(
 DB_PATH = Path(os.environ.get("WEBSITE_DB_PATH", "/opt/apps/website-api/inquiries.db"))
 DEAL_HUNTER_DB = Path(os.environ.get("DEAL_HUNTER_DB_PATH", "/opt/apps/deal-hunter-data/deal_hunter.db"))
 GMAIL_TOKEN_PATH = Path(os.environ.get("GMAIL_TOKEN_FILE", "/opt/apps/website-api/gmail_token.json"))
+CALENDAR_TOKEN_PATH = Path(os.environ.get("CALENDAR_TOKEN_FILE", "/opt/apps/website-api/calendar_token.json"))
 WEBSITE_INBOX_ADDRESS = os.environ.get("WEBSITE_INBOX_ADDRESS", "elib@eliburgessconsulting.com")
 INQUIRY_TZ = ZoneInfo("America/Chicago")
 _EMAIL_RE = re.compile(r"^[^@\s\r\n<>]+@[^@\s\r\n<>]+\.[^@\s\r\n<>]+$")
@@ -258,6 +261,7 @@ async def _deliver_inquiry_to_gmail(
     email_addr: str,
     service_tier: str,
     message_body: str,
+    attribution_block: str = "",
 ) -> None:
     """
     Imports website inquiries directly into the business Gmail inbox (INBOX + UNREAD + IMPORTANT,
@@ -271,6 +275,7 @@ async def _deliver_inquiry_to_gmail(
     tier_label = _sanitize_header_text(service_tier or "General Inquiry")
     dt = datetime.fromtimestamp(created_ts, tz=INQUIRY_TZ)
     dt_str = dt.strftime("%Y-%m-%d %I:%M:%S %p %Z")
+    attr_section = f"{attribution_block}\n" if attribution_block else ""
 
     mime_msg = EmailMessage()
     mime_msg["From"] = formataddr((f"{clean_name} (Website Inquiry)", clean_email))
@@ -285,6 +290,7 @@ async def _deliver_inquiry_to_gmail(
         f"Email: {clean_email}\n"
         f"Topic: {tier_label}\n"
         f"Time:  {dt_str}\n"
+        f"{attr_section}"
         "------------------------------------------------------------\n\n"
         f"{message_body}\n\n"
         "------------------------------------------------------------\n"
@@ -336,16 +342,39 @@ def init_db():
                     name TEXT NOT NULL,
                     email TEXT NOT NULL,
                     service_tier TEXT NOT NULL,
-                    message TEXT NOT NULL
+                    message TEXT NOT NULL,
+                    utm_source TEXT DEFAULT '',
+                    utm_medium TEXT DEFAULT '',
+                    utm_campaign TEXT DEFAULT '',
+                    referrer TEXT DEFAULT '',
+                    landing_page TEXT DEFAULT ''
                 )
                 """
             )
+            existing_cols = {
+                row[1] for row in conn.execute("PRAGMA table_info(inquiries)").fetchall()
+            }
+            for col in ("utm_source", "utm_medium", "utm_campaign", "referrer", "landing_page"):
+                if col not in existing_cols:
+                    conn.execute(f"ALTER TABLE inquiries ADD COLUMN {col} TEXT DEFAULT ''")
     except Exception:
         # Avoid crashing during module import if running in dev environment without /opt/apps permissions
         pass
 
 
 init_db()
+
+app.include_router(
+    create_booking_router(
+        db_path=DB_PATH,
+        calendar_token_path=CALENDAR_TOKEN_PATH,
+        website_inbox_address=WEBSITE_INBOX_ADDRESS,
+        get_gmail_access_token=_get_gmail_access_token,
+        load_pushover_creds=_load_pushover_creds,
+        load_fanout_endpoints=_load_fanout_endpoints,
+        build_reply_mailto=_build_reply_mailto,
+    )
+)
 
 
 class InquiryRequest(BaseModel):
@@ -354,6 +383,11 @@ class InquiryRequest(BaseModel):
     service_tier: Optional[str] = "General Consulting / Coaching"
     message: str
     website_url: Optional[str] = ""
+    utm_source: Optional[str] = ""
+    utm_medium: Optional[str] = ""
+    utm_campaign: Optional[str] = ""
+    referrer: Optional[str] = ""
+    landing_page: Optional[str] = ""
 
     @field_validator("name")
     @classmethod
@@ -397,6 +431,7 @@ async def health():
         "status": "online",
         "service": "website-api",
         "cluster": "proxmox-homelab",
+        "booking_configured": CALENDAR_TOKEN_PATH.is_file(),
         "timestamp": time.time(),
     }
 
@@ -492,18 +527,53 @@ async def submit_inquiry(req: InquiryRequest, request: Request):
             detail="Too many inquiries submitted from this network. Please try again later.",
         )
 
-    # 3. WAL-mode SQLite insertion
+    # 3. WAL-mode SQLite insertion (with optional first-touch attribution)
     created_ts = time.time()
     tier_label = _sanitize_header_text(req.service_tier or "General")
     clean_name = _sanitize_header_text(req.name)
     clean_email = _sanitize_header_text(req.email)
+    utm_source = _sanitize_header_text(req.utm_source or "")[:120]
+    utm_medium = _sanitize_header_text(req.utm_medium or "")[:120]
+    utm_campaign = _sanitize_header_text(req.utm_campaign or "")[:160]
+    referrer = _sanitize_header_text(req.referrer or "")[:300]
+    landing_page = _sanitize_header_text(req.landing_page or "")[:240]
+
+    attr_lines: List[str] = []
+    if utm_source:
+        src = utm_source
+        if utm_medium:
+            src += f" / {utm_medium}"
+        if utm_campaign:
+            src += f" ({utm_campaign})"
+        attr_lines.append(f"Source: {src}")
+    if referrer:
+        attr_lines.append(f"Referrer: {referrer}")
+    if landing_page:
+        attr_lines.append(f"Landing: {landing_page}")
+    attribution_block = "\n".join(attr_lines)
 
     with sqlite3.connect(DB_PATH) as conn:
         conn.execute("PRAGMA journal_mode=WAL;")
         conn.execute("PRAGMA busy_timeout=5000;")
         cur = conn.execute(
-            "INSERT INTO inquiries (created_at, name, email, service_tier, message) VALUES (?, ?, ?, ?, ?)",
-            (created_ts, clean_name, clean_email, tier_label, req.message),
+            """
+            INSERT INTO inquiries (
+                created_at, name, email, service_tier, message,
+                utm_source, utm_medium, utm_campaign, referrer, landing_page
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                created_ts,
+                clean_name,
+                clean_email,
+                tier_label,
+                req.message,
+                utm_source,
+                utm_medium,
+                utm_campaign,
+                referrer,
+                landing_page,
+            ),
         )
         inquiry_id = int(cur.lastrowid or 0)
 
@@ -513,6 +583,7 @@ async def submit_inquiry(req: InquiryRequest, request: Request):
         if not (user_key and api_token):
             return
         reply_mailto = _build_reply_mailto(clean_name, clean_email, tier_label, req.message, created_ts)
+        attr_suffix = f"\n{attribution_block}" if attribution_block else ""
         try:
             async with httpx.AsyncClient(timeout=4.0) as client:
                 await client.post(
@@ -521,7 +592,7 @@ async def submit_inquiry(req: InquiryRequest, request: Request):
                         "token": api_token,
                         "user": user_key,
                         "title": f"Website Inquiry: {tier_label} — {clean_name}"[:250],
-                        "message": f"From: {clean_name} ({clean_email})\nTopic: {tier_label}\n\n{req.message[:750]}",
+                        "message": f"From: {clean_name} ({clean_email})\nTopic: {tier_label}{attr_suffix}\n\n{req.message[:700]}",
                         "url": reply_mailto,
                         "url_title": f"Reply in Gmail ({clean_email})"[:100],
                     },
@@ -531,10 +602,11 @@ async def submit_inquiry(req: InquiryRequest, request: Request):
 
     async def _send_fanout() -> None:
         ntfy_url, discord_webhook = _load_fanout_endpoints()
+        attr_suffix = f"\n{attribution_block}" if attribution_block else ""
         if ntfy_url:
             try:
                 async with httpx.AsyncClient(timeout=3.0) as client:
-                    body_text = f"From: {clean_name} <{clean_email}>\nTopic: {tier_label}\n\n{req.message}"
+                    body_text = f"From: {clean_name} <{clean_email}>\nTopic: {tier_label}{attr_suffix}\n\n{req.message}"
                     await client.post(
                         ntfy_url,
                         content=body_text.encode("utf-8"),
@@ -550,7 +622,7 @@ async def submit_inquiry(req: InquiryRequest, request: Request):
             try:
                 async with httpx.AsyncClient(timeout=3.0) as client:
                     discord_payload = {
-                        "content": f"**New Website Inquiry ({tier_label})**\nFrom: {clean_name} <{clean_email}>\n\n{req.message[:1800]}"
+                        "content": f"**New Website Inquiry ({tier_label})**\nFrom: {clean_name} <{clean_email}>{attr_suffix}\n\n{req.message[:1800]}"
                     }
                     await client.post(discord_webhook, json=discord_payload)
             except Exception:
@@ -558,7 +630,15 @@ async def submit_inquiry(req: InquiryRequest, request: Request):
 
     await asyncio.gather(
         _send_pushover(),
-        _deliver_inquiry_to_gmail(inquiry_id, created_ts, clean_name, clean_email, tier_label, req.message),
+        _deliver_inquiry_to_gmail(
+            inquiry_id,
+            created_ts,
+            clean_name,
+            clean_email,
+            tier_label,
+            req.message,
+            attribution_block=attribution_block,
+        ),
         _send_fanout(),
         return_exceptions=True,
     )

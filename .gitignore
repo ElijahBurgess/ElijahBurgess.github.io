@@ -14,6 +14,9 @@ node_modules/
 __pycache__/
 .venv/
 *.db
+.pytest_cache/
+*_token.json
+credentials.json
 
 # OS / Editor
 .DS_Store
