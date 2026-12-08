@@ -348,6 +348,11 @@ def test_date_overrides_custom_thursday_and_friday_slots():
         "2026-12-11T21:30:00Z",
         "2026-12-11T22:00:00Z",
     ]
+    # Tue Dec 15 trimmed to 1:00 & 1:30 PM CST only (2:00-4:00 PM afternoon slots removed for flight)
+    assert by_date["2026-12-15"] == [
+        "2026-12-15T19:00:00Z",
+        "2026-12-15T19:30:00Z",
+    ]
 
     # Once a website booking is confirmed at 3:00 PM CST on Thu Dec 10, 3:00 & 3:30 (15m buffer)
     # are blocked even with override_busy=True, while 4:00 PM CST remains open.
