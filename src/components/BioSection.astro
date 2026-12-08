@@ -17,7 +17,11 @@ import { bioContent } from '../data/site-content';
           <h3 class="panel-heading">{bioContent.bioBoxTitle}</h3>
         </div>
 
-        <p class="bio-paragraph">{bioContent.paragraph}</p>
+        <div class="bio-paragraphs">
+          {bioContent.paragraphs.map((para) => (
+            <p class="bio-paragraph">{para}</p>
+          ))}
+        </div>
 
         <dl class="bio-facts">
           {bioContent.facts.map((fact) => (
@@ -82,21 +86,27 @@ import { bioContent } from '../data/site-content';
   }
 
   .panel-eyebrow {
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-muted);
   }
 
   .panel-heading {
-    font-size: 1.12rem;
+    font-size: 1.16rem;
+  }
+
+  .bio-paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-bottom: 1.35rem;
   }
 
   .bio-paragraph {
-    font-size: 0.96rem;
-    line-height: 1.66;
+    font-size: 1rem;
+    line-height: 1.68;
     color: var(--text-secondary);
-    margin-bottom: 1.35rem;
   }
 
   .bio-facts {
@@ -123,7 +133,7 @@ import { bioContent } from '../data/site-content';
   }
 
   .bio-fact-label {
-    font-size: 0.7rem;
+    font-size: 0.78rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--text-muted);
@@ -131,8 +141,8 @@ import { bioContent } from '../data/site-content';
 
   .bio-fact-value {
     margin: 0;
-    font-size: 0.85rem;
-    line-height: 1.44;
+    font-size: 0.92rem;
+    line-height: 1.5;
     color: var(--text-primary);
   }
 
@@ -152,9 +162,9 @@ import { bioContent } from '../data/site-content';
     background-color: var(--bg-canvas);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
-    padding: 0.78rem 0.95rem;
-    font-size: 0.88rem;
-    line-height: 1.52;
+    padding: 0.85rem 1rem;
+    font-size: 0.94rem;
+    line-height: 1.58;
   }
 
   .achievement-bullet {

@@ -7,7 +7,7 @@ const secondaryProjects = projectsContent.items.filter((p) => !p.featured);
 const isExternal = (url?: string) => Boolean(url && /^https?:\/\//.test(url));
 ---
 
-<section id="projects" class="section-rule" aria-labelledby="projects-heading">
+<section id="projects" class="section-rule section-band-alt" aria-labelledby="projects-heading">
   <div class="container">
     <div class="section-head">
       <span class="section-index">{projectsContent.sectionLabel}</span>
@@ -249,20 +249,20 @@ const isExternal = (url?: string) => Boolean(url && /^https?:\/\//.test(url));
   }
 
   .stack-pill {
-    font-size: 0.71rem;
+    font-size: 0.78rem;
     letter-spacing: 0.01em;
     color: var(--text-secondary);
     background-color: rgba(255, 255, 255, 0.035);
     border: 1px solid var(--border-subtle);
     border-radius: 4px;
-    padding: 0.18rem 0.48rem;
+    padding: 0.2rem 0.52rem;
   }
 
   .live-metric {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     color: var(--text-muted);
     white-space: nowrap;
   }
@@ -285,25 +285,25 @@ const isExternal = (url?: string) => Boolean(url && /^https?:\/\//.test(url));
   }
 
   .card-title-featured {
-    font-size: 1.22rem;
+    font-size: 1.26rem;
     margin-bottom: 0.55rem;
   }
 
   .card-summary-featured {
-    font-size: 0.94rem;
-    line-height: 1.6;
+    font-size: 0.98rem;
+    line-height: 1.64;
     color: var(--text-secondary);
     margin-bottom: 1.35rem;
   }
 
   .card-title-secondary {
-    font-size: 1.06rem;
-    margin-bottom: 0.45rem;
+    font-size: 1.12rem;
+    margin-bottom: 0.48rem;
   }
 
   .card-summary-secondary {
-    font-size: 0.89rem;
-    line-height: 1.56;
+    font-size: 0.95rem;
+    line-height: 1.6;
     color: var(--text-secondary);
     margin-bottom: 1.2rem;
   }
@@ -327,7 +327,7 @@ const isExternal = (url?: string) => Boolean(url && /^https?:\/\//.test(url));
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    font-size: 0.82rem;
+    font-size: 0.88rem;
     font-weight: 600;
     color: var(--accent);
     transition: color 140ms ease;
@@ -339,10 +339,10 @@ const isExternal = (url?: string) => Boolean(url && /^https?:\/\//.test(url));
 
   .card-case-link {
     color: var(--text-primary);
-    font-size: 0.86rem;
+    font-size: 0.9rem;
   }
 
   .card-footer-compact .text-link {
-    font-size: 0.86rem;
+    font-size: 0.9rem;
   }
 </style>

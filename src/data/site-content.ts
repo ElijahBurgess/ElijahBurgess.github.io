@@ -94,7 +94,7 @@ export const heroContent: {
   headline:
     'Practical AI consulting, custom automation, and hands-on workflow training.',
   subhead:
-    'I partner with businesses, teams, and individuals to pinpoint where manual workflows break down—then build governed AI tools, clean automations, and durable habits that save hours every week without SaaS bloat.',
+    'I help businesses, teams, and individuals pinpoint where manual workflows break down—then build governed AI tools and clean automations you own outright.',
   primaryCta: {
     label: 'Book a Free 30-Min Call',
     href: '#contact',
@@ -274,7 +274,7 @@ export const bioContent: {
   heading: string;
   bioBoxLabel: string;
   bioBoxTitle: string;
-  paragraph: string;
+  paragraphs: string[];
   facts: BioFact[];
   achievementsLabel: string;
   achievementsTitle: string;
@@ -284,8 +284,10 @@ export const bioContent: {
   heading: 'Software delivery grounded in real-world operations',
   bioBoxLabel: 'About Eli',
   bioBoxTitle: 'AI builder, operator & coach',
-  paragraph:
-    'I’m Eli Burgess, an independent AI consultant, software builder, and coach based in Madison, Wisconsin. Over seven years running my own practice alongside custom engineering, I’ve specialized in sitting down with business owners, researchers, and individuals to find where manual workflows break down—and building governed Python, React, Rust, and AI tools that fix the bottleneck. I hold an M.S. in Management & Leadership (WGU) and serve as Board Co-Treasurer for a Madison nonprofit.',
+  paragraphs: [
+    'I’m Eli Burgess, an independent AI consultant, software builder, and coach in Madison, Wisconsin. Over 7+ years running my own practice, I’ve worked directly with business owners, researchers, and individuals to pinpoint manual bottlenecks and ship governed Python, TypeScript, Rust, and AI tools.',
+    'I hold an M.S. in Management & Leadership (WGU) and serve as Board Co-Treasurer for a Madison nonprofit—combining hands-on engineering with practical change adoption.',
+  ],
   facts: [
     {
       label: 'Engineering Stack',

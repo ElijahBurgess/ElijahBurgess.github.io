@@ -12,15 +12,19 @@
   --border-strong: rgba(255, 255, 255, 0.28);
   --border-accent: rgba(56, 189, 248, 0.45);
 
-  /* Typography Colors */
-  --text-primary: #f3f6fa;
-  --text-secondary: #a6b1c2;
-  --text-muted: #758298;
+  /* Typography Colors — High-Contrast Studio Hierarchy */
+  --text-primary: #f4f7fb;
+  --text-secondary: #bcc7d8;
+  --text-muted: #909eb5;
 
-  /* Restrained Studio Accents */
+  /* Restrained Studio Accents + Dedicated Warm Amber Booking CTA */
   --accent: #38bdf8;
   --accent-hover: #7dd3fc;
   --accent-soft: rgba(56, 189, 248, 0.1);
+  --cta: #f59e0b;
+  --cta-hover: #fbbf24;
+  --cta-soft: rgba(245, 158, 11, 0.12);
+  --cta-border: rgba(245, 158, 11, 0.45);
   --live-dot: #34d399;
   --live-soft: rgba(52, 211, 153, 0.1);
   --live-border: rgba(52, 211, 153, 0.32);
@@ -96,8 +100,8 @@ h4 {
   margin: 0;
   color: var(--text-primary);
   font-weight: 650;
-  letter-spacing: -0.028em;
-  line-height: 1.18;
+  letter-spacing: -0.018em;
+  line-height: 1.22;
 }
 
 p {
@@ -131,9 +135,13 @@ section[id] {
   margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
 }
 
+.section-band-alt {
+  background-color: #0b1018;
+}
+
 .section-index {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
@@ -178,6 +186,20 @@ section[id] {
 
 .btn-primary:hover {
   background-color: #ffffff;
+}
+
+.btn-cta {
+  background-color: var(--cta);
+  border-color: var(--cta);
+  color: #080b10;
+  font-weight: 680;
+  box-shadow: 0 2px 14px rgba(245, 158, 11, 0.22);
+}
+
+.btn-cta:hover {
+  background-color: var(--cta-hover);
+  border-color: var(--cta-hover);
+  box-shadow: 0 4px 18px rgba(245, 158, 11, 0.34);
 }
 
 .btn-ghost {
