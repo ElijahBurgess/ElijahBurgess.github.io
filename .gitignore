@@ -20,3 +20,6 @@ credentials.json
 
 # OS / Editor
 .DS_Store
+
+# Local traffic snapshots (contain origin visitor IPs)
+analytics/

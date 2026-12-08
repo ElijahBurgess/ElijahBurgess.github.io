@@ -347,6 +347,16 @@ const structuredData = {
         }
       })();
     </script>
+
+    {import.meta.env.PROD && !noindex && (
+      <!-- Cloudflare Web Analytics (manual embed for Workers Static Assets) -->
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "70df751f9d634f889c9c174dcd7648b4"}'
+      ></script>
+    )}
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
