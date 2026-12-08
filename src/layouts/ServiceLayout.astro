@@ -1,0 +1,360 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import type { FaqItem } from '../data/site-content';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  eyebrow: string;
+  headline: string;
+  summary: string;
+  scopeTags: string[];
+  bookingTier: string;
+  primaryCtaLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  faqHeading?: string;
+  faqItems?: FaqItem[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  eyebrow,
+  headline,
+  summary,
+  scopeTags,
+  bookingTier,
+  primaryCtaLabel = 'Book a Free 30-Min Call →',
+  secondaryHref = '/#projects',
+  secondaryLabel = 'View Live Case Studies',
+  faqHeading = 'Frequently asked questions',
+  faqItems = [],
+} = Astro.props;
+
+const bookingHref = `/?tier=${encodeURIComponent(bookingTier)}&mode=book#contact`;
+const messageHref = `/?tier=${encodeURIComponent(bookingTier)}&mode=message#contact`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  faqItems={faqItems}
+>
+  <article class="service-shell">
+    <header class="service-hero">
+      <div class="container">
+        <a href="/#services" class="back-link mono">← Back to All Services</a>
+        <p class="service-eyebrow mono">{eyebrow}</p>
+        <h1 class="service-title">{headline}</h1>
+        <p class="service-summary">{summary}</p>
+
+        <div class="service-hero-actions">
+          <a href={bookingHref} class="btn btn-primary">
+            {primaryCtaLabel}
+          </a>
+          <a href={messageHref} class="btn btn-ghost">
+            Send a Project Note
+          </a>
+          {secondaryHref && secondaryLabel && (
+            <a href={secondaryHref} class="text-link hero-secondary-link">
+              {secondaryLabel} →
+            </a>
+          )}
+        </div>
+
+        <ul class="scope-bar mono" aria-label="Engagement format">
+          {scopeTags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      </div>
+    </header>
+
+    <div class="container service-body">
+      <slot />
+
+      {faqItems.length > 0 && (
+        <FaqAccordion
+          id="service-faq"
+          sectionLabel="FAQ"
+          heading={faqHeading}
+          items={faqItems}
+          framed={false}
+        />
+      )}
+
+      <section class="cta-band studio-panel" aria-labelledby="service-cta-heading">
+        <div class="cta-band-copy">
+          <span class="spec-label">Next Step · Free 30-Min Google Meet</span>
+          <h2 id="service-cta-heading" class="cta-band-title">
+            Talk through your workflow—leave with a clear plan
+          </h2>
+          <p class="cta-band-sub">
+            Zero-pressure intro call directly on my calendar. 100% code and documentation ownership,
+            no recurring SaaS lock-in, and clear scope before anything begins.
+          </p>
+        </div>
+        <div class="cta-band-actions">
+          <a href={bookingHref} class="btn btn-primary">
+            {primaryCtaLabel}
+          </a>
+          <a href={messageHref} class="btn btn-ghost">
+            Send a Message Instead
+          </a>
+        </div>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .service-hero {
+    padding-top: clamp(2.4rem, 5vw, 3.85rem);
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--border-hairline);
+    background: linear-gradient(
+      180deg,
+      rgba(56, 189, 248, 0.04) 0%,
+      rgba(8, 11, 16, 0) 100%
+    );
+  }
+
+  .back-link {
+    display: inline-block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 1.35rem;
+    transition: color 140ms ease;
+  }
+
+  .back-link:hover {
+    color: var(--text-primary);
+  }
+
+  .service-eyebrow {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.65rem;
+  }
+
+  .service-title {
+    font-size: clamp(1.9rem, 4vw, 2.85rem);
+    max-width: 24ch;
+    margin-bottom: 1rem;
+    line-height: 1.12;
+  }
+
+  .service-summary {
+    font-size: clamp(1.02rem, 1.45vw, 1.14rem);
+    color: var(--text-secondary);
+    max-width: 66ch;
+    line-height: 1.64;
+  }
+
+  .service-hero-actions {
+    margin-top: 1.65rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .hero-secondary-link {
+    font-size: 0.88rem;
+    padding-inline: 0.25rem;
+  }
+
+  .scope-bar {
+    list-style: none;
+    padding: 1.15rem 0 0;
+    margin: 1.65rem 0 0;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 1.35rem;
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+  }
+
+  .scope-bar li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .scope-bar li::before {
+    content: '▸';
+    color: var(--accent);
+  }
+
+  .service-body {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.25rem, 4.5vw, 3.25rem);
+  }
+
+  .service-body :global(.section-block) {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .service-body :global(.spec-grid) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  .service-body :global(.spec-grid-2) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  @media (max-width: 760px) {
+    .service-body :global(.spec-grid-2) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .service-body :global(.spec-cell) {
+    padding: 1.35rem 1.45rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .service-body :global(.spec-cell-elevated) {
+    background: var(--bg-elevated);
+    border-top: 2px solid var(--border-accent);
+  }
+
+  .service-body :global(.spec-label) {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+
+  .service-body :global(.spec-title) {
+    font-size: 1.06rem;
+    font-weight: 640;
+    color: var(--text-primary);
+  }
+
+  .service-body :global(.spec-text) {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .service-body :global(.bullet-list) {
+    list-style: none;
+    padding: 0;
+    margin: 0.25rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .service-body :global(.bullet-list li) {
+    position: relative;
+    padding-left: 0.95rem;
+    font-size: 0.89rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+  }
+
+  .service-body :global(.bullet-list li::before) {
+    content: '•';
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: var(--font-mono);
+    color: var(--accent);
+  }
+
+  .service-body :global(.prose-block) {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: clamp(1.35rem, 2.8vw, 1.85rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .service-body :global(.prose-block h2) {
+    font-size: 1.35rem;
+  }
+
+  .service-body :global(.prose-block p) {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.66;
+    max-width: 74ch;
+  }
+
+  .service-body :global(.studio-panel) {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: clamp(1.35rem, 3vw, 1.9rem);
+  }
+
+  .service-body :global(.cell-link) {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    font-size: 0.86rem;
+    color: var(--accent);
+    font-weight: 560;
+  }
+
+  .service-body :global(.cell-link:hover) {
+    color: var(--accent-hover);
+  }
+
+  .cta-band {
+    border-top: 2px solid var(--border-accent);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.35rem 2rem;
+  }
+
+  .cta-band-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    max-width: 58ch;
+  }
+
+  .cta-band-title {
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  }
+
+  .cta-band-sub {
+    font-size: 0.93rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .cta-band-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

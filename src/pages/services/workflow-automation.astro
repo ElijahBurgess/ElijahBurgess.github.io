@@ -1,0 +1,184 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import type { FaqItem } from '../../data/site-content';
+
+const automationFaq: FaqItem[] = [
+  {
+    question: 'Why build custom Python/API automations instead of stacking Zapier or Make?',
+    answer:
+      'No-code glue tools work for tiny triggers, but they get expensive and brittle when you need idempotency, financial reconciliation, private data handling, or multi-step verification. A small self-hosted Python + SQLite/FastAPI service runs for pennies a month, gives you full code ownership, and eliminates per-task SaaS fees.',
+  },
+  {
+    question: 'What is a Maker-Checker or human-in-the-loop AI pipeline?',
+    answer:
+      'Instead of letting a single LLM act unchecked on invoices, contracts, or client communications, one step drafts or extracts structured data, a segregated checker validates constraints against source records, and high-stakes actions pause at a 1-click human review dashboard before dispatching.',
+  },
+  {
+    question: 'How long does a typical workflow automation sprint take?',
+    answer:
+      'Most targeted pipelines—such as calendar-to-billing reconciliation, automated document auditing, or a private internal knowledge/MCP server—are scoped as a fixed-deliverable 1–2 week build sprint following a brief discovery audit.',
+  },
+  {
+    question: 'Can these tools run privately on our own servers or cloud accounts?',
+    answer:
+      'Yes. I routinely deploy on client-controlled Linux hosts, Proxmox/Docker infrastructure, Raspberry Pi LAN appliances, Cloudflare Workers, or zero-retention API setups so sensitive records remain strictly inside your security boundary.',
+  },
+  {
+    question: 'What do we receive at the end of an engagement?',
+    answer:
+      'You receive the complete documented codebase, automated verification tests, deployment instructions, plain-English SOPs, and live team training—with 100% ownership and zero mandatory recurring retainers.',
+  },
+];
+---
+
+<ServiceLayout
+  title="Custom AI & Workflow Automation Consulting — Eli Burgess"
+  description="Governed AI workflow automation, Maker-Checker document verification, billing/calendar sync, and private local-first MCP retrieval systems for small businesses and research teams."
+  canonicalPath="/services/workflow-automation/"
+  eyebrow="Business AI Consulting · Remote & Madison, WI"
+  headline="Governed workflow automation and human-verified AI pipelines."
+  summary="Replace fragile spreadsheets, repetitive invoicing, and risky unverified AI outputs with reliable Python, FastAPI, SQLite, and private LLM systems built around human-in-the-loop guardrails—and 100% owned by your team."
+  scopeTags={[
+    'Free 30-min workflow scoping call',
+    'Fixed-scope audits & 1–2 week build sprints',
+    'Maker-Checker QA & human approval gates',
+    'Full code, SOPs & team handoff',
+  ]}
+  bookingTier="Business AI Consulting"
+  primaryCtaLabel="Book a Workflow Scoping Call →"
+  secondaryHref="/projects/coaching-payment-tracker/"
+  secondaryLabel="Try Live Billing Gate Demo"
+  faqHeading="Workflow automation FAQ"
+  faqItems={automationFaq}
+>
+  <section class="section-block" aria-labelledby="architectures-heading">
+    <div class="section-head">
+      <span class="section-index">01 / What I Build</span>
+      <h2 id="architectures-heading" class="section-title">
+        Four proven automation patterns with real operational ROI
+      </h2>
+    </div>
+
+    <div class="spec-grid-2">
+      <article class="spec-cell spec-cell-elevated">
+        <span class="spec-label">01 / Operations &amp; Billing Sync</span>
+        <h3 class="spec-title">Calendar, CRM &amp; Invoice Reconciliation</h3>
+        <p class="spec-text">
+          Eliminate weekly manual cross-checking across Google Calendar, Square, Stripe, Airtable, or
+          spreadsheets using idempotent SQLite state machines and explicit pre-send review gates.
+        </p>
+        <ul class="bullet-list">
+          <li><strong>Measured result:</strong> Cut weekly billing admin from ~45 min to &lt;1 min</li>
+          <li>Deterministic idempotency keys prevent duplicate invoices</li>
+          <li>Zero monthly per-task automation subscriptions</li>
+        </ul>
+        <a href="/projects/coaching-payment-tracker/" class="cell-link">
+          Inspect Coaching Sync &amp; Square Pipeline →
+        </a>
+      </article>
+
+      <article class="spec-cell spec-cell-elevated">
+        <span class="spec-label">02 / Document QA &amp; Auditing</span>
+        <h3 class="spec-title">Maker-Checker AI Verification Pipelines</h3>
+        <p class="spec-text">
+          Audit contracts, fee-waiver terms, financial statements, or compliance PDFs with segregated AI
+          extraction and independent verification checks—flagging discrepancies for human sign-off rather than
+          guessing silently.
+        </p>
+        <ul class="bullet-list">
+          <li>Proven in FinDash 8-endpoint Plaid analytics + contract auditing</li>
+          <li>Citation-backed extraction tied directly to source clauses</li>
+          <li>Built for finance, operations, nonprofit, and research teams</li>
+        </ul>
+      </article>
+
+      <article class="spec-cell spec-cell-elevated">
+        <span class="spec-label">03 / Private Knowledge &amp; Research</span>
+        <h3 class="spec-title">Local-First MCP &amp; Retrieval Systems</h3>
+        <p class="spec-text">
+          Give your team or AI agents sub-10ms private search across internal codebases, SOPs, PDFs, academic
+          literature, and domain databases using FastMCP, DuckDB BM25, and Zoekt—without uploading private files
+          to third-party RAG SaaS platforms.
+        </p>
+        <ul class="bullet-list">
+          <li>Proven indexing 59 code repos, 80K+ arXiv papers &amp; BLAST+ genomics</li>
+          <li>Runs on your own LAN container, workstation, or private cloud</li>
+          <li>Zero recurring vector-DB seat fees or training-data exposure</li>
+        </ul>
+        <a href="/projects/research-hub/" class="cell-link">
+          Inspect Local-First Research Hub →
+        </a>
+      </article>
+
+      <article class="spec-cell spec-cell-elevated">
+        <span class="spec-label">04 / Market &amp; Lab Pipelines</span>
+        <h3 class="spec-title">Continuous Data Normalization &amp; QA Dashboards</h3>
+        <p class="spec-text">
+          Turn messy external feeds, OAuth APIs, or lab outputs into clean SQLite/DuckDB catalogs with rolling
+          statistical thresholds, instant mobile alerts, and focused internal dashboards.
+        </p>
+        <ul class="bullet-list">
+          <li>Proven in live eBay P20 valuation feeds &amp; UW–Madison viral QA / PCRDash</li>
+          <li>Lightweight FastAPI backends with read-only WAL safety</li>
+          <li>Pushover, Gmail, Slack, or Discord alerting built in</li>
+        </ul>
+        <a href="/projects/deal-hunter/" class="cell-link">
+          Browse Live eBay Valuation Explorer →
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="formats-heading">
+    <div class="section-head">
+      <span class="section-index">02 / Engagement Formats</span>
+      <h2 id="formats-heading" class="section-title">Transparent scope before a line of code is written</h2>
+    </div>
+
+    <div class="spec-grid">
+      <article class="spec-cell">
+        <span class="spec-label">Entry Step · Free</span>
+        <h3 class="spec-title">30-Minute Scoping Call</h3>
+        <p class="spec-text">
+          Walk through your bottleneck live on Google Meet. We identify whether custom automation is genuinely
+          worth building or if a simpler process tweak solves 80% of the pain.
+        </p>
+      </article>
+
+      <article class="spec-cell">
+        <span class="spec-label">Phase 1 · Fixed Flat Fee</span>
+        <h3 class="spec-title">AI Workflow Audit &amp; Architecture Spec</h3>
+        <p class="spec-text">
+          Deep-dive review of your tools, data flows, and privacy constraints—delivering a prioritized ROI
+          roadmap, failure-mode guardrails, and exact build blueprint you can execute with me or in-house.
+        </p>
+      </article>
+
+      <article class="spec-cell">
+        <span class="spec-label">Phase 2 · 1–2 Week Sprint</span>
+        <h3 class="spec-title">Custom Build, Testing &amp; Team Handoff</h3>
+        <p class="spec-text">
+          Focused implementation of one end-to-end automated pipeline with automated tests, human approval UI,
+          written SOPs, and live staff training—100% owned by your organization.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="principles-heading">
+    <div class="prose-block">
+      <span class="spec-label">03 / Engineering Guardrails</span>
+      <h2 id="principles-heading">Why governed simplicity beats autonomous black boxes</h2>
+      <p>
+        Unchecked AI agents fail silently when upstream data formats drift or edge cases appear. Every business
+        pipeline I ship pairs deterministic Python/SQLite state machines for anything financial or structured
+        with bounded LLM steps only where language judgment adds clear value—guarded by schema validation,
+        idempotency keys, audit logs, and human sign-off where stakes are high.
+      </p>
+      <p>
+        Based in Madison, WI and working remotely across the U.S. Looking for local support? Read the{' '}
+        <a href="/ai-consulting-madison-wi/" class="cell-link">Madison, WI AI Consulting guide →</a>
+      </p>
+    </div>
+  </section>
+</ServiceLayout>

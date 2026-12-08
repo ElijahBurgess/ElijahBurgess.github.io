@@ -76,6 +76,12 @@ import { heroContent, siteMeta } from '../data/site-content';
             <span>GitHub ↗</span>
           </a>
         </div>
+
+        <ul class="hero-trust-strip mono" aria-label="Track record and guarantees">
+          {heroContent.trustStrip.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
       </div>
     </div>
 
@@ -222,6 +228,29 @@ import { heroContent, siteMeta } from '../data/site-content';
   .social-btn {
     gap: 0.42rem;
     padding-inline: 1rem;
+  }
+
+  .hero-trust-strip {
+    list-style: none;
+    margin: 1.45rem 0 0;
+    padding: 1.05rem 0 0;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.35rem;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  .hero-trust-strip li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+  }
+
+  .hero-trust-strip li::before {
+    content: '▸';
+    color: var(--accent);
   }
 
   .hero-pillars {

@@ -23,6 +23,12 @@ import { contactContent, siteMeta } from '../data/site-content';
           ))}
         </dl>
 
+        <ul class="guarantee-strip mono" aria-label="Working guarantees">
+          {contactContent.guarantees.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+
         <div class="direct-contact">
           <div class="direct-contact-item">
             <span class="direct-label mono">Direct Email</span>
@@ -386,6 +392,9 @@ import { contactContent, siteMeta } from '../data/site-content';
               <button type="submit" id="inquiry-submit" class="btn btn-primary">
                 Send Message
               </button>
+              <p class="booking-trust mono">
+                100% code ownership · No SaaS lock-in · Reply within 1 business day
+              </p>
               <div id="inquiry-status" class="form-status" aria-live="polite"></div>
             </div>
           </form>
@@ -455,6 +464,33 @@ import { contactContent, siteMeta } from '../data/site-content';
     font-size: 0.87rem;
     line-height: 1.48;
     color: var(--text-primary);
+  }
+
+  .guarantee-strip {
+    list-style: none;
+    margin: 0;
+    padding: 0.8rem 0.9rem;
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-left: 2px solid var(--border-accent);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+  }
+
+  .guarantee-strip li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+
+  .guarantee-strip li::before {
+    content: '✓';
+    color: var(--live-dot);
+    flex-shrink: 0;
   }
 
   .direct-contact {
@@ -1838,6 +1874,15 @@ import { contactContent, siteMeta } from '../data/site-content';
         }
       }
     });
+
+    // Honor deep-link query params from service pages (/?tier=...&mode=book#contact)
+    try {
+      const q = new URLSearchParams(window.location.search);
+      const qTier = q.get('tier');
+      const qMode = q.get('mode');
+      if (qTier) selectTopic(qTier);
+      if (qMode === 'book' || qMode === 'message') setMode(qMode);
+    } catch (_) {}
 
     // Load live slots on init
     loadSlots();

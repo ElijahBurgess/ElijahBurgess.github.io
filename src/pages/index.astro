@@ -1,16 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
-import ProjectsGrid from '../components/ProjectsGrid.astro';
 import ServicesLedger from '../components/ServicesLedger.astro';
+import ProjectsGrid from '../components/ProjectsGrid.astro';
 import BioSection from '../components/BioSection.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
 import IntakeSection from '../components/IntakeSection.astro';
+import { faqContent } from '../data/site-content';
 ---
 
-<BaseLayout canonicalPath="/">
+<BaseLayout canonicalPath="/" faqItems={faqContent.items}>
   <Hero />
-  <ProjectsGrid />
   <ServicesLedger />
+  <ProjectsGrid />
   <BioSection />
+  <FaqAccordion
+    id="faq"
+    sectionLabel={faqContent.sectionLabel}
+    heading={faqContent.heading}
+    items={faqContent.items}
+  />
   <IntakeSection />
 </BaseLayout>

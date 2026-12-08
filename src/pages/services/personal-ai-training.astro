@@ -1,0 +1,149 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import type { FaqItem } from '../../data/site-content';
+
+const trainingFaq: FaqItem[] = [
+  {
+    question: 'How is 1-on-1 AI training different from watching YouTube tutorials or taking a generic course?',
+    answer:
+      'Instead of abstract prompt lists, we share screens and build directly around your real files, inbox, research papers, or business workflows. You walk away from every session with working tools, templates, and habits tailored to your actual job.',
+  },
+  {
+    question: 'Do I need to know how to code for Personal AI Setup & Training?',
+    answer:
+      'No. I work with both non-technical founders, leaders, and researchers as well as technical builders. We match the tooling to your comfort level—from clean Claude/Gemini project workspaces up to custom scripts, MCP servers, or local-first dashboards.',
+  },
+  {
+    question: 'How are sessions scheduled and structured?',
+    answer:
+      'Start with a free 30-minute intro call to clarify your goals. Personal AI Setup can run as a focused single pair-building session or a short multi-session pack, while 1-on-1 Execution Coaching follows structured 8- or 16-session weekly or bi-weekly roadmaps.',
+  },
+  {
+    question: 'What makes your 1-on-1 Execution Coaching approach effective?',
+    answer:
+      'Over 7+ years and 150+ clients across 15+ countries, I have combined Motivational Interviewing with practical workflow and systems design—helping professionals, builders, and leaders clear mental friction, establish sustainable focus routines, and build long-term self-reliance.',
+  },
+  {
+    question: 'Can we set up private or local AI workflows for sensitive work?',
+    answer:
+      'Yes. We can configure zero-data-retention settings, clear data hygiene rules, or fully local-first tools and retrieval workflows so you get modern AI leverage without exposing confidential client or research materials.',
+  },
+];
+---
+
+<ServiceLayout
+  title="1-on-1 Personal AI Training & Execution Coaching — Eli Burgess"
+  description="Hands-on 1-on-1 AI setup and pair-building (Claude, Gemini, agentic & private workflows) plus Motivational Interviewing execution coaching for founders, researchers, and professionals."
+  canonicalPath="/services/personal-ai-training/"
+  eyebrow="For Individuals, Founders & Researchers · Remote & Madison, WI"
+  headline="1-on-1 personal AI setup, workflow training, and execution coaching."
+  summary="Skip generic prompt courses. Sit down 1-on-1 to build practical Claude, Gemini, and private agentic workflows directly around your daily tasks—or pair workflow systems with structured execution coaching backed by 7+ years and 150+ clients."
+  scopeTags={[
+    'Free 30-min intro call',
+    'Single pair-build or multi-session training',
+    '8- or 16-session coaching roadmaps',
+    '7+ years · 150+ clients across 15+ countries',
+  ]}
+  bookingTier="Individual AI Training"
+  primaryCtaLabel="Book a Free 30-Min Intro Call →"
+  secondaryHref="/services/workflow-automation/"
+  secondaryLabel="Looking for Business Automation?"
+  faqHeading="1-on-1 training & coaching FAQ"
+  faqItems={trainingFaq}
+>
+  <section class="section-block" aria-labelledby="tracks-heading">
+    <div class="section-head">
+      <span class="section-index">01 / Two Complementary Tracks</span>
+      <h2 id="tracks-heading" class="section-title">Choose focused AI pair-building, execution coaching, or both</h2>
+    </div>
+
+    <div class="spec-grid-2">
+      <article class="spec-cell spec-cell-elevated" id="ai-setup">
+        <span class="spec-label">Track A · Personal AI Setup &amp; Training</span>
+        <h3 class="spec-title">Live Pair-Building on Your Real Daily Work</h3>
+        <p class="spec-text">
+          Designed for founders, researchers, solo consultants, and knowledge workers who want modern AI tools
+          working reliably on real deliverables—without wasting weeks chasing hype or broken plugins.
+        </p>
+        <ul class="bullet-list">
+          <li>Configure Claude, Gemini, coding/research agents, and reusable context kits</li>
+          <li>Build custom personal dashboards, document QA checklists, or private search</li>
+          <li>Establish safe privacy &amp; human-verification habits for high-stakes work</li>
+          <li>Flexible single pair-build sessions or targeted multi-session packs</li>
+        </ul>
+        <a href="/?tier=Individual%20AI%20Training&mode=book#contact" class="cell-link">
+          Book Personal AI Training Call →
+        </a>
+      </article>
+
+      <article class="spec-cell spec-cell-elevated" id="execution-coaching">
+        <span class="spec-label">Track B · 1-on-1 Execution Coaching</span>
+        <h3 class="spec-title">Motivational Interviewing + Structured Workflow Systems</h3>
+        <p class="spec-text">
+          Tools alone do not fix overwhelm or inconsistent follow-through. Grounded in Motivational Interviewing,
+          ADKAR change adoption, and seven years coaching 150+ clients across 15+ countries, we align your daily
+          environment with how you actually work best.
+        </p>
+        <ul class="bullet-list">
+          <li>Structured 8- or 16-session roadmaps (weekly or bi-weekly cadence)</li>
+          <li>Clear planning, prioritization, and deep-work execution habits</li>
+          <li>Practical review rituals designed for long-term self-reliance</li>
+          <li>Ideal for professionals, technical builders, graduate researchers, and leaders</li>
+        </ul>
+        <a href="/?tier=1-on-1%20Coaching&mode=book#contact" class="cell-link">
+          Book 1-on-1 Coaching Intro Call →
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="examples-heading">
+    <div class="section-head">
+      <span class="section-index">02 / What We Build Together</span>
+      <h2 id="examples-heading" class="section-title">Typical outcomes from 1-on-1 sessions</h2>
+    </div>
+
+    <div class="spec-grid">
+      <article class="spec-cell">
+        <span class="spec-label">Founders &amp; Solo Operators</span>
+        <h3 class="spec-title">Admin &amp; Proposal Leverage</h3>
+        <p class="spec-text">
+          Turn messy meeting notes, client intake details, and recurring operational chores into structured,
+          repeatable workflows you run in minutes rather than hours.
+        </p>
+      </article>
+
+      <article class="spec-cell">
+        <span class="spec-label">Researchers &amp; Analysts</span>
+        <h3 class="spec-title">Literature, Code &amp; QA Systems</h3>
+        <p class="spec-text">
+          Set up structured citation/document workflows, reproducible Python scripts, and local-first search
+          patterns that speed up synthesis while keeping verification rigorous.
+        </p>
+      </article>
+
+      <article class="spec-cell">
+        <span class="spec-label">Professionals &amp; Builders</span>
+        <h3 class="spec-title">Sustained Focus &amp; Follow-Through</h3>
+        <p class="spec-text">
+          Cut tool sprawl, build a lightweight personal command system you actually open every morning, and
+          sustain momentum on multi-month projects without burnout.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="background-heading">
+    <div class="prose-block">
+      <span class="spec-label">03 / Background</span>
+      <h2 id="background-heading">A rare mix of coaching craft and hands-on engineering</h2>
+      <p>
+        Most AI trainers have never built production software, and most software engineers do not specialize in
+        behavior change or adult learning. I bring both: seven years of 1-on-1 coaching (150+ clients across 15+
+        countries), an M.S. in Management &amp; Leadership (WGU), and daily hands-on engineering in Python,
+        TypeScript, Rust, and local-first AI agents—so every session balances technical leverage with habits
+        that genuinely stick.
+      </p>
+    </div>
+  </section>
+</ServiceLayout>

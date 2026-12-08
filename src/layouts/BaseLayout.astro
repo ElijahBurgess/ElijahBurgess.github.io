@@ -2,7 +2,13 @@
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/tokens.css';
-import { navItems, servicesContent, siteMeta } from '../data/site-content';
+import {
+  footerServiceLinks,
+  navItems,
+  servicesContent,
+  siteMeta,
+  type FaqItem,
+} from '../data/site-content';
 
 export interface Props {
   title?: string;
@@ -11,6 +17,7 @@ export interface Props {
   ogImage?: string;
   ogType?: string;
   noindex?: boolean;
+  faqItems?: FaqItem[];
 }
 
 const {
@@ -20,6 +27,7 @@ const {
   ogImage = `${siteMeta.siteUrl}/images/Eliheadshot.jpg`,
   ogType = 'website',
   noindex = false,
+  faqItems = [],
 } = Astro.props;
 
 const currentPath = canonicalPath || Astro.url.pathname;
@@ -152,7 +160,7 @@ const structuredData = {
         name: 'AI Consulting, Workflow Automation & Coaching Services',
         itemListElement: servicesContent.items.map((service) => ({
           '@type': 'Offer',
-          url: `${siteMeta.siteUrl}/#services`,
+          url: new URL(service.detailHref, siteMeta.siteUrl).href,
           itemOffered: {
             '@type': 'Service',
             name: service.title,
@@ -193,6 +201,23 @@ const structuredData = {
         '@id': `${siteMeta.siteUrl}/#service`,
       },
     },
+    ...(faqItems.length > 0
+      ? [
+          {
+            '@type': 'FAQPage',
+            '@id': `${canonicalUrl}#faq`,
+            url: canonicalUrl,
+            mainEntity: faqItems.map((item) => ({
+              '@type': 'Question',
+              name: item.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: item.answer,
+              },
+            })),
+          },
+        ]
+      : []),
   ],
 };
 ---
@@ -320,14 +345,25 @@ const structuredData = {
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <p class="footer-copy">
-          © {new Date().getFullYear()} {siteMeta.name} · Burgess Meditation LLC · Madison, WI
-        </p>
-        <div class="footer-links">
-          <a href={`mailto:${siteMeta.email}`} class="footer-link">{siteMeta.email}</a>
-          <a href={siteMeta.linkedin} target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn ↗</a>
-          <a href={siteMeta.github} target="_blank" rel="noopener noreferrer" class="footer-link">GitHub ↗</a>
+      <div class="container footer-stack">
+        <div class="footer-guides" aria-label="Service guides">
+          <span class="footer-guides-label mono">Service Guides</span>
+          <div class="footer-links">
+            {footerServiceLinks.map((item) => (
+              <a href={item.href} class="footer-link">{item.label}</a>
+            ))}
+            <a href="/#faq" class="footer-link">FAQ</a>
+          </div>
+        </div>
+        <div class="footer-inner">
+          <p class="footer-copy">
+            © {new Date().getFullYear()} {siteMeta.name} · Burgess Meditation LLC · Madison, WI
+          </p>
+          <div class="footer-links">
+            <a href={`mailto:${siteMeta.email}`} class="footer-link">{siteMeta.email}</a>
+            <a href={siteMeta.linkedin} target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn ↗</a>
+            <a href={siteMeta.github} target="_blank" rel="noopener noreferrer" class="footer-link">GitHub ↗</a>
+          </div>
         </div>
       </div>
     </footer>
@@ -391,6 +427,30 @@ const structuredData = {
     border-top: 1px solid var(--border-hairline);
     padding-block: 2rem;
     margin-top: auto;
+  }
+
+  .footer-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .footer-guides {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1.25rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.84rem;
+  }
+
+  .footer-guides-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
   }
 
   .footer-inner {

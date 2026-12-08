@@ -25,15 +25,22 @@ const isExternal = (url?: string) => Boolean(url && /^https?:\/\//.test(url));
                   <span class="stack-pill mono">{tag}</span>
                 ))}
               </div>
-              {project.statusEndpoint && (
+              {project.statusEndpoint ? (
                 <span
                   class="live-metric mono"
                   data-live-metric={project.slug}
                   data-status-endpoint={project.statusEndpoint}
                 >
                   <span class="live-dot" aria-hidden="true"></span>
-                  <span class="live-metric-text">Interactive Demo</span>
+                  <span class="live-metric-text">{project.statusDefaultLabel || 'Interactive Demo'}</span>
                 </span>
+              ) : (
+                project.statusDefaultLabel && (
+                  <span class="live-metric is-live mono">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <span class="live-metric-text">{project.statusDefaultLabel}</span>
+                  </span>
+                )
               )}
             </div>
 
@@ -52,7 +59,7 @@ const isExternal = (url?: string) => Boolean(url && /^https?:\/\//.test(url));
                 </a>
               )}
               <a href={project.href} class="text-link">
-                Architecture →
+                Case Study →
               </a>
             </div>
           </article>
@@ -78,7 +85,7 @@ const isExternal = (url?: string) => Boolean(url && /^https?:\/\//.test(url));
                   data-status-endpoint={project.statusEndpoint}
                 >
                   <span class="live-dot" aria-hidden="true"></span>
-                  <span class="live-metric-text">MCP Server</span>
+                  <span class="live-metric-text">{project.statusDefaultLabel || 'Live Demo'}</span>
                 </span>
               )}
             </div>

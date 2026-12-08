@@ -4,11 +4,11 @@
 
 Eli Burgess (Elijah Burgess, operating through Burgess Meditation LLC) is an independent AI & workflow consultant, software systems builder, and coach with 7+ years of client practice (150+ clients trained and coached across 15+ countries) and an M.S. in Management & Leadership (WGU). Every build prioritizes reliability, human-in-the-loop guardrails, clear documentation, and 100% client code ownership with no recurring SaaS lock-in.
 
-## Core Services
+## Core Services & Buyer Guides
 
-- [Business AI & Workflow Automation](https://www.eliburgessconsulting.com/#services): Hands-on workflow audits followed by custom Python, FastAPI, SQLite, API, and governed LLM pipelines for small businesses, nonprofits, and research teams—covering billing reconciliation, scheduling sync, document extraction, Maker-Checker QA auditing, and private retrieval systems with full code, SOPs, and team handoff.
-- [Personal AI Setup & 1-on-1 Training](https://www.eliburgessconsulting.com/#services): Live 1-on-1 pair-building for founders, researchers, and individual professionals to configure Claude, Gemini, local/private AI workflows, custom dashboards, and agentic tools around real daily work.
-- [1-on-1 Execution Coaching](https://www.eliburgessconsulting.com/#services): Structured 8- or 16-session roadmaps combining Motivational Interviewing with practical workflow design to remove operational bottlenecks and build durable focus and execution habits.
+- [AI Consulting in Madison, WI](https://www.eliburgessconsulting.com/ai-consulting-madison-wi/): Dedicated guide for Madison & Dane County small businesses, Wisconsin nonprofits, and UW–Madison research teams seeking local in-person or hybrid AI workflow consulting, fixed-scope audits, and 1–2 week build sprints.
+- [Custom AI & Workflow Automation Consulting](https://www.eliburgessconsulting.com/services/workflow-automation/): Hands-on workflow audits and custom Python, FastAPI, SQLite, API, and governed LLM pipelines—covering billing/calendar sync, Maker-Checker document QA auditing, and private local-first MCP retrieval systems with 100% code, SOPs, and team handoff.
+- [1-on-1 Personal AI Training & Execution Coaching](https://www.eliburgessconsulting.com/services/personal-ai-training/): Live 1-on-1 pair-building for founders, researchers, and professionals to configure Claude, Gemini, private/local AI workflows, and custom dashboards, alongside structured 8- or 16-session Motivational Interviewing execution coaching roadmaps.
 
 ## Featured Case Studies & Shipped Systems
 
@@ -28,6 +28,7 @@ Eli Burgess (Elijah Burgess, operating through Burgess Meditation LLC) is an ind
 ## Booking & Contact
 
 - [Book a Free 30-Minute Intro Consult (Google Meet)](https://www.eliburgessconsulting.com/#contact): Pick a live calendar slot directly on the site (automatic Google Meet invite + 1-click self-serve reschedule/cancel) or send a project inquiry.
+- **FAQ:** https://www.eliburgessconsulting.com/#faq
 - **Email:** elib@eliburgessconsulting.com
 - **Location:** Madison, Wisconsin (in-person locally in Madison / Dane County & remote nationwide/global)
 - **LinkedIn:** https://www.linkedin.com/in/elijah-burgess

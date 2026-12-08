@@ -1,0 +1,191 @@
+---
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import type { FaqItem } from '../data/site-content';
+
+const madisonFaq: FaqItem[] = [
+  {
+    question: 'Do you work in person in Madison, WI or remotely?',
+    answer:
+      'Both. I am based in Madison, Wisconsin and meet locally with small businesses, nonprofits, and UW–Madison research teams across Dane County—as well as serving clients remotely across Wisconsin and the United States via Google Meet.',
+  },
+  {
+    question: 'What types of Madison organizations do you typically help?',
+    answer:
+      'Small and midsize businesses drowning in spreadsheet or billing admin, local nonprofits that need dependable automation on lean budgets (I also serve as Board Co-Treasurer for a Madison nonprofit), academic and research labs around UW–Madison, and independent founders.',
+  },
+  {
+    question: 'How does an AI consulting project usually start?',
+    answer:
+      'We start with a free 30-minute intro call to map your workflow bottlenecks. From there, most clients begin with a fixed-scope workflow audit or a focused 1–2 week build sprint targeting one high-ROI process—such as billing reconciliation, document verification, or private knowledge search.',
+  },
+  {
+    question: 'Can you keep confidential business, donor, or research data completely private?',
+    answer:
+      'Yes. I build local-first systems, private FastMCP retrieval servers, self-hosted SQLite/FastAPI pipelines, and human-in-the-loop approval gates so sensitive client records, donor data, or unpublished research never leak into public model training.',
+  },
+  {
+    question: 'Will our team be stuck paying recurring SaaS or agency retainer fees?',
+    answer:
+      'No. You receive 100% ownership of the code, workflows, and plain-English SOPs, plus hands-on team training so your staff can run and extend the system independently without vendor lock-in.',
+  },
+];
+---
+
+<ServiceLayout
+  title="AI Consulting in Madison, WI — Workflow Automation & Training"
+  description="Independent AI consulting, custom workflow automation, and 1-on-1 AI training in Madison, Wisconsin for small businesses, nonprofits, and research teams."
+  canonicalPath="/ai-consulting-madison-wi/"
+  eyebrow="Local & Remote · Madison, Wisconsin"
+  headline="Practical AI consulting and workflow automation in Madison, WI."
+  summary="I work directly with Madison small businesses, Wisconsin nonprofits, and UW–Madison research teams to eliminate manual spreadsheet, billing, and document bottlenecks—building governed AI and Python pipelines you own outright."
+  scopeTags={[
+    'Madison & Dane County in-person or remote',
+    'Free 30-min intro call',
+    'Fixed-scope workflow audits & 1–2 week sprints',
+    '100% code & SOP ownership',
+  ]}
+  bookingTier="Business AI Consulting"
+  primaryCtaLabel="Book a Free 30-Min Madison Consult →"
+  secondaryHref="/services/workflow-automation/"
+  secondaryLabel="Explore Workflow Automation"
+  faqHeading="Madison AI consulting FAQ"
+  faqItems={madisonFaq}
+>
+  <section class="section-block" aria-labelledby="who-heading">
+    <div class="prose-block">
+      <span class="spec-label">01 / Who I Serve in Madison &amp; Wisconsin</span>
+      <h2 id="who-heading">Built for lean teams that need reliable execution—not AI hype</h2>
+      <p>
+        Most organizations around Madison do not need a six-figure enterprise AI transformation. They need
+        someone who sits down with the people doing the actual work, identifies the 3–5 repetitive bottlenecks
+        burning hours every week, and ships clean, auditable tools that fit cleanly alongside existing calendars,
+        spreadsheets, billing systems, and databases.
+      </p>
+    </div>
+
+    <div class="spec-grid">
+      <article class="spec-cell spec-cell-elevated">
+        <span class="spec-label">Small &amp; Midsize Businesses</span>
+        <h3 class="spec-title">Operations, Billing &amp; Admin Sync</h3>
+        <p class="spec-text">
+          Connect calendars, Square/Stripe invoicing, intake forms, and reporting into reliable Python/FastAPI
+          workflows with human review gates—removing copy-paste work without fragile SaaS zaps.
+        </p>
+      </article>
+
+      <article class="spec-cell spec-cell-elevated">
+        <span class="spec-label">Nonprofits &amp; Community Orgs</span>
+        <h3 class="spec-title">Budget-Conscious Automation &amp; Governance</h3>
+        <p class="spec-text">
+          Grounded in real nonprofit stewardship (I serve as Board Co-Treasurer for a Madison nonprofit) and
+          ADKAR change adoption—prioritizing low-cost self-hosted tools and straightforward staff training.
+        </p>
+      </article>
+
+      <article class="spec-cell spec-cell-elevated">
+        <span class="spec-label">UW–Madison &amp; Research Labs</span>
+        <h3 class="spec-title">Private Retrieval, QA &amp; Lab Tooling</h3>
+        <p class="spec-text">
+          From automated viral genomics QA and PCRDash tooling built for a UW–Madison researcher to private
+          local FastMCP servers indexing literature and lab scripts with zero cloud leakage.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="proof-heading">
+    <div class="section-head">
+      <span class="section-index">02 / Local &amp; Real-World Proof</span>
+      <h2 id="proof-heading" class="section-title">Concrete systems built in Madison</h2>
+    </div>
+
+    <div class="spec-grid-2">
+      <article class="spec-cell">
+        <span class="spec-label">Case Study · Operations Automation</span>
+        <h3 class="spec-title">Google Calendar → Square Human-Verified Billing</h3>
+        <p class="spec-text">
+          Replaced ~45 minutes of weekly manual session reconciliation with a self-hosted Python and SQLite
+          state machine feeding a 1-click LAN approval dashboard before creating Square invoices—cutting review
+          to under one minute with zero monthly SaaS fees.
+        </p>
+        <a href="/projects/coaching-payment-tracker/" class="cell-link">
+          Read Case Study &amp; Try Staging Demo →
+        </a>
+      </article>
+
+      <article class="spec-cell">
+        <span class="spec-label">Case Study · Private Knowledge &amp; Research</span>
+        <h3 class="spec-title">Local-First AI Research &amp; Bioinformatics Hub</h3>
+        <p class="spec-text">
+          Private FastMCP retrieval server unifying sub-10ms Zoekt code search across 59 repositories with 80K+
+          DuckDB BM25 arXiv papers, offline DevDocs/Kiwix archives, and NCBI BLAST+ viral genomics indexes.
+        </p>
+        <a href="/projects/research-hub/" class="cell-link">
+          Inspect Architecture &amp; Live Telemetry →
+        </a>
+      </article>
+
+      <article class="spec-cell">
+        <span class="spec-label">Financial &amp; Compliance Governance</span>
+        <h3 class="spec-title">FinDash &amp; Maker-Checker AI Auditing</h3>
+        <p class="spec-text">
+          Built an 8-endpoint Plaid financial analytics suite paired with segregated Maker-Checker AI
+          verification to cross-check contract terms and fee-waiver conditions—preventing single-model
+          hallucinations on high-stakes documents.
+        </p>
+        <a href="/services/workflow-automation/" class="cell-link">
+          See Workflow Automation Architecture →
+        </a>
+      </article>
+
+      <article class="spec-cell">
+        <span class="spec-label">Track Record &amp; Leadership</span>
+        <h3 class="spec-title">7+ Years · 150+ Clients · M.S. Management &amp; Leadership</h3>
+        <p class="spec-text">
+          Combining hands-on software engineering (Python, TypeScript, React, Rust, SQL, Linux) with an M.S.
+          in Management &amp; Leadership (WGU) and seven years of 1-on-1 training across 15+ countries so your
+          team actually adopts what gets built.
+        </p>
+        <a href="/services/personal-ai-training/" class="cell-link">
+          Explore 1-on-1 AI Training &amp; Coaching →
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="process-heading">
+    <div class="section-head">
+      <span class="section-index">03 / How Local Engagements Work</span>
+      <h2 id="process-heading" class="section-title">Three straightforward steps from bottleneck to handoff</h2>
+    </div>
+
+    <div class="spec-grid">
+      <article class="spec-cell">
+        <span class="spec-label">Step 01</span>
+        <h3 class="spec-title">Free 30-Min Intro Call</h3>
+        <p class="spec-text">
+          Meet over Google Meet (or coffee in Madison for local organizations) to walk through your current
+          workflow, data privacy constraints, and highest-leverage time sinks.
+        </p>
+      </article>
+
+      <article class="spec-cell">
+        <span class="spec-label">Step 02</span>
+        <h3 class="spec-title">Fixed-Scope Audit or Build Sprint</h3>
+        <p class="spec-text">
+          Agree upfront on exact deliverables—either an actionable AI Workflow Audit &amp; Roadmap or a focused
+          1–2 week build sprint shipping a governed production tool.
+        </p>
+      </article>
+
+      <article class="spec-cell">
+        <span class="spec-label">Step 03</span>
+        <h3 class="spec-title">Clean Handoff &amp; Staff Training</h3>
+        <p class="spec-text">
+          You keep 100% of the repository, documentation, and SOPs, backed by live walkthrough sessions so your
+          team owns the workflow long-term without vendor dependency.
+        </p>
+      </article>
+    </div>
+  </section>
+</ServiceLayout>

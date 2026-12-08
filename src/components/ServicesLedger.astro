@@ -25,17 +25,31 @@ import { servicesContent } from '../data/site-content';
             ))}
           </ul>
 
+          <p class="service-scope mono">{item.scopeAnchor}</p>
+
           <div class="service-footer">
             <a
               href="#contact"
-              class="service-select-link text-link"
+              class="service-book-link mono"
               data-select-tier={item.tierValue}
+              data-contact-mode="book"
             >
-              Inquire →
+              Book a Call →
+            </a>
+            <a href={item.detailHref} class="text-link service-guide-link">
+              {item.detailLabel}
             </a>
           </div>
         </article>
       ))}
+    </div>
+
+    <div class="local-guide-bar">
+      <span class="local-guide-badge mono">{servicesContent.localGuideLabel}</span>
+      <a href={servicesContent.localGuideHref} class="local-guide-link">
+        <span>{servicesContent.localGuideText}</span>
+        <span class="mono" aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 </section>
@@ -59,13 +73,15 @@ import { servicesContent } from '../data/site-content';
     min-width: 0;
     background-color: var(--bg-panel);
     border: 1px solid var(--border-hairline);
+    border-top: 2px solid var(--border-accent);
     border-radius: var(--radius-md);
     padding: 1.45rem;
-    transition: border-color 150ms ease;
+    transition: border-color 150ms ease, background-color 150ms ease;
   }
 
   .service-box:hover {
     border-color: var(--border-strong);
+    background-color: var(--bg-elevated);
   }
 
   .service-head {
@@ -95,7 +111,7 @@ import { servicesContent } from '../data/site-content';
   .service-outcomes {
     list-style: none;
     padding: 0;
-    margin: 1.15rem 0 1.35rem;
+    margin: 1.1rem 0 1.15rem;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -117,18 +133,78 @@ import { servicesContent } from '../data/site-content';
     flex-shrink: 0;
   }
 
-  .service-footer {
+  .service-scope {
     margin-top: auto;
-    padding-top: 0.95rem;
+    margin-bottom: 1rem;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+  }
+
+  .service-footer {
+    padding-top: 0.9rem;
     border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
   }
 
-  .service-select-link {
-    font-size: 0.86rem;
+  .service-book-link {
+    font-size: 0.82rem;
+    font-weight: 620;
+    color: var(--accent);
+    transition: color 140ms ease;
+  }
+
+  .service-book-link:hover {
+    color: var(--accent-hover);
+  }
+
+  .service-guide-link {
+    font-size: 0.84rem;
+  }
+
+  .local-guide-bar {
+    margin-top: 1.15rem;
+    padding: 0.9rem 1.15rem;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+  }
+
+  .local-guide-badge {
+    font-size: 0.71rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--border-accent);
+    border-radius: 4px;
+    padding: 0.2rem 0.5rem;
+    white-space: nowrap;
+  }
+
+  .local-guide-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    font-weight: 540;
     color: var(--text-primary);
+    transition: color 140ms ease;
   }
 
-  .service-select-link:hover {
+  .local-guide-link:hover {
     color: var(--accent);
   }
 </style>

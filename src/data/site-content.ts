@@ -19,6 +19,7 @@ export interface ProjectEntry {
   liveLabel?: string;
   featured: boolean;
   statusEndpoint?: string;
+  statusDefaultLabel?: string;
 }
 
 export interface ServiceEntry {
@@ -26,8 +27,11 @@ export interface ServiceEntry {
   tierValue: string;
   title: string;
   audience: string;
+  scopeAnchor: string;
   summary: string;
   outcomes: string[];
+  detailHref: string;
+  detailLabel: string;
 }
 
 export interface BioFact {
@@ -38,6 +42,11 @@ export interface BioFact {
 export interface BioAchievement {
   title: string;
   detail: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
 }
 
 export const siteMeta = {
@@ -55,9 +64,15 @@ export const siteMeta = {
 };
 
 export const navItems: NavItem[] = [
-  { label: 'Projects', href: '/#projects' },
   { label: 'Services', href: '/#services' },
+  { label: 'Projects', href: '/#projects' },
   { label: 'Bio', href: '/#bio' },
+];
+
+export const footerServiceLinks: NavItem[] = [
+  { label: 'Madison AI Consulting', href: '/ai-consulting-madison-wi/' },
+  { label: 'Workflow Automation', href: '/services/workflow-automation/' },
+  { label: 'Personal AI Training', href: '/services/personal-ai-training/' },
 ];
 
 export const heroContent: {
@@ -68,6 +83,7 @@ export const heroContent: {
   subhead: string;
   primaryCta: { label: string; href: string; tier: string };
   secondaryCta: { label: string; href: string };
+  trustStrip: string[];
   pillars: HeroPillar[];
 } = {
   roleTitle: 'AI & Workflow Consultant · Systems Builder',
@@ -78,11 +94,16 @@ export const heroContent: {
   subhead:
     'I partner with businesses, teams, and individuals to pinpoint where manual workflows break down—then build governed AI tools, clean automations, and durable habits that save hours every week without SaaS bloat.',
   primaryCta: {
-    label: 'Book a Consult',
+    label: 'Book a Free 30-Min Call',
     href: '#contact',
     tier: 'Business AI Consulting',
   },
-  secondaryCta: { label: 'Explore Live AI Projects', href: '#projects' },
+  secondaryCta: { label: 'Explore Services', href: '#services' },
+  trustStrip: [
+    '7+ years · 150+ clients across 15+ countries',
+    '100% code & workflow ownership',
+    'No recurring SaaS lock-in',
+  ],
   pillars: [
     {
       label: 'For Businesses & Teams',
@@ -105,56 +126,130 @@ export const heroContent: {
   ],
 };
 
+export const servicesContent: {
+  sectionLabel: string;
+  heading: string;
+  localGuideLabel: string;
+  localGuideText: string;
+  localGuideHref: string;
+  items: ServiceEntry[];
+} = {
+  sectionLabel: '01 / Services',
+  heading: 'AI consulting & coaching for businesses and individuals',
+  localGuideLabel: 'Madison & Dane County',
+  localGuideText:
+    'Looking for local in-person or hybrid AI consulting in Wisconsin? Read the Madison, WI AI Consulting guide',
+  localGuideHref: '/ai-consulting-madison-wi/',
+  items: [
+    {
+      id: 'consulting',
+      tierValue: 'Business AI Consulting',
+      title: 'Business AI & Automation',
+      audience: 'For small businesses, nonprofits & teams',
+      scopeAnchor: 'Free 30-min call · Fixed-scope audit or 1–2 week sprint',
+      summary:
+        'Hands-on workflow audits followed by custom automations, API integrations, and governed AI tools that cut hours of manual admin.',
+      outcomes: [
+        'Billing, scheduling & document automation',
+        'Governed AI extraction & Maker-Checker QA',
+        'Full code, SOPs & team training handoff',
+      ],
+      detailHref: '/services/workflow-automation/',
+      detailLabel: 'Service Guide →',
+    },
+    {
+      id: 'advisory',
+      tierValue: 'Individual AI Training',
+      title: 'Personal AI Setup & Training',
+      audience: 'For individuals, founders & researchers',
+      scopeAnchor: 'Free 30-min call · Single pair-build or multi-session pack',
+      summary:
+        '1-on-1 pair-building to set up modern AI agents, custom dashboards, and private local or cloud workflows tailored to your daily work.',
+      outcomes: [
+        'Live pair-building on your actual tasks',
+        'Claude, Gemini & agentic workflow setup',
+        'Practical tools you own without bloat',
+      ],
+      detailHref: '/services/personal-ai-training/',
+      detailLabel: 'Training Guide →',
+    },
+    {
+      id: 'coaching',
+      tierValue: '1-on-1 Coaching',
+      title: '1-on-1 Execution Coaching',
+      audience: 'For professionals, builders & leaders',
+      scopeAnchor: 'Free 30-min call · 8- or 16-session roadmap',
+      summary:
+        'Focused 1-on-1 coaching combining Motivational Interviewing with structured workflow design to clear bottlenecks and sustain momentum.',
+      outcomes: [
+        'Structured 8- or 16-session roadmaps',
+        'Durable focus, planning & execution habits',
+        'Tools designed for long-term self-reliance',
+      ],
+      detailHref: '/services/personal-ai-training/#execution-coaching',
+      detailLabel: 'Coaching Guide →',
+    },
+  ],
+};
+
 export const projectsContent: {
   sectionLabel: string;
   heading: string;
   items: ProjectEntry[];
 } = {
-  sectionLabel: '01 / AI Projects',
-  heading: 'Live systems & shipped software',
+  sectionLabel: '02 / Proven Systems',
+  heading: 'Shipped client workflows & live software',
   items: [
     {
-      slug: 'boredgamer-arena',
-      title: 'BoredGamer Arena (RL + Rust)',
+      slug: 'coaching-payment-tracker',
+      title: 'Operations & Billing Sync',
       summary:
-        'Multiplayer strategy arena powered by zero-copy Rust game engines, self-play reinforcement learning, IS-MCTS search, and ONNX neural bots over WebSockets.',
-      stack: ['Rust · PyO3', 'ONNX RL', 'WebSockets'],
-      href: '/projects/boredgamer-arena',
-      liveUrl: 'https://arena.eliburgessconsulting.com',
-      liveLabel: 'Play Live Demo',
+        'Self-hosted operations pipeline reconciling Google Calendar sessions into Square invoices behind a 1-click LAN approval gate—cutting weekly billing admin from ~45 min to under 1 min.',
+      stack: ['Python', 'Calendar API', 'Square API'],
+      href: '/projects/coaching-payment-tracker',
+      liveUrl: '/projects/coaching-payment-tracker#staging-demo',
+      liveLabel: 'Try Staging Demo',
       featured: true,
-      statusEndpoint: '/api/arena/status',
-    },
-    {
-      slug: 'deal-hunter',
-      title: 'eBay Hardware Deal Hunter',
-      summary:
-        'Live OAuth 2.0 eBay hardware feed with listing photos, grouped category valuation, and rolling P20 price ceilings in SQLite WAL.',
-      stack: ['Python', 'SQLite WAL', 'FastAPI'],
-      href: '/projects/deal-hunter',
-      liveUrl: '/projects/deal-hunter#explorer',
-      liveLabel: 'Browse Live eBay Listings',
-      featured: true,
-      statusEndpoint: '/api/deal-hunter/summary',
+      statusDefaultLabel: '1-Click Review Gate',
     },
     {
       slug: 'research-hub',
       title: 'Local-First AI Research Hub',
       summary:
-        'Private FastMCP retrieval server unifying sub-10ms Zoekt code search across 59 repos with 80K+ DuckDB BM25 arXiv papers and BLAST+ genomics.',
+        'Private FastMCP retrieval server unifying sub-10ms Zoekt code search across 59 repos with 80K+ DuckDB BM25 arXiv papers and BLAST+ genomics—zero cloud data leakage.',
       stack: ['FastMCP', 'DuckDB BM25', 'Zoekt'],
       href: '/projects/research-hub',
-      featured: false,
+      liveUrl: '/projects/research-hub#telemetry',
+      liveLabel: 'View Index Telemetry',
+      featured: true,
       statusEndpoint: '/api/research/status',
+      statusDefaultLabel: 'Private MCP Server',
     },
     {
-      slug: 'coaching-payment-tracker',
-      title: 'Operations & Billing Sync',
+      slug: 'deal-hunter',
+      title: 'eBay Hardware Deal Hunter',
       summary:
-        'Automated business operations daemon syncing Google Calendar client sessions directly to Square invoices, webhook reconciliation, and live ledgers.',
-      stack: ['Python', 'Square API', 'Webhooks'],
-      href: '/projects/coaching-payment-tracker',
+        'Live OAuth 2.0 eBay valuation feed with listing photos, grouped hardware tiers, and rolling P20 price ceilings in SQLite WAL.',
+      stack: ['Python', 'SQLite WAL', 'FastAPI'],
+      href: '/projects/deal-hunter',
+      liveUrl: '/projects/deal-hunter#explorer',
+      liveLabel: 'Live Listings',
       featured: false,
+      statusEndpoint: '/api/deal-hunter/summary',
+      statusDefaultLabel: 'Live Feed',
+    },
+    {
+      slug: 'boredgamer-arena',
+      title: 'BoredGamer Arena (RL + Rust)',
+      summary:
+        'Multiplayer strategy arena powered by zero-copy Rust engines, self-play RL, IS-MCTS search, and ONNX bots over WebSockets.',
+      stack: ['Rust · PyO3', 'ONNX RL', 'WebSockets'],
+      href: '/projects/boredgamer-arena',
+      liveUrl: 'https://arena.eliburgessconsulting.com',
+      liveLabel: 'Play Live',
+      featured: false,
+      statusEndpoint: '/api/arena/status',
+      statusDefaultLabel: 'Interactive Demo',
     },
     {
       slug: 'toddler-touch-screen-lock',
@@ -167,56 +262,6 @@ export const projectsContent: {
         'https://play.google.com/store/apps/details?id=com.burgessmeditation.touchguard',
       liveLabel: 'Google Play',
       featured: false,
-    },
-  ],
-};
-
-export const servicesContent: {
-  sectionLabel: string;
-  heading: string;
-  items: ServiceEntry[];
-} = {
-  sectionLabel: '02 / Services',
-  heading: 'AI consulting & coaching for businesses and individuals',
-  items: [
-    {
-      id: 'consulting',
-      tierValue: 'Business AI Consulting',
-      title: 'Business AI & Automation',
-      audience: 'For small businesses, nonprofits & teams',
-      summary:
-        'Hands-on workflow audits followed by custom automations, API integrations, and governed AI tools that cut hours of manual admin.',
-      outcomes: [
-        'Billing, scheduling & document automation',
-        'Governed AI extraction & QA pipelines',
-        'Full code, SOPs & team training handoff',
-      ],
-    },
-    {
-      id: 'advisory',
-      tierValue: 'Individual AI Training',
-      title: 'Personal AI Setup & Training',
-      audience: 'For individuals, founders & researchers',
-      summary:
-        '1-on-1 pair-building to set up modern AI agents, custom dashboards, and private local or cloud workflows tailored to your daily work.',
-      outcomes: [
-        'Live pair-building on your actual tasks',
-        'Claude, Gemini & agentic workflow setup',
-        'Practical tools you own without bloat',
-      ],
-    },
-    {
-      id: 'coaching',
-      tierValue: '1-on-1 Coaching',
-      title: '1-on-1 Execution Coaching',
-      audience: 'For professionals, builders & leaders',
-      summary:
-        'Focused 1-on-1 coaching combining Motivational Interviewing with structured workflow design to clear bottlenecks and sustain momentum.',
-      outcomes: [
-        'Structured 8- or 16-session roadmaps',
-        'Durable focus, planning & execution habits',
-        'Tools designed for long-term self-reliance',
-      ],
     },
   ],
 };
@@ -287,8 +332,44 @@ export const bioContent: {
   ],
 };
 
+export const faqContent: {
+  sectionLabel: string;
+  heading: string;
+  items: FaqItem[];
+} = {
+  sectionLabel: '04 / FAQ',
+  heading: 'Common questions before booking',
+  items: [
+    {
+      question: 'How are engagements scoped and priced?',
+      answer:
+        'Every engagement starts with a free 30-minute intro call so we agree on concrete deliverables upfront. Business automation work is scoped as a fixed-fee workflow audit or a targeted 1–2 week build sprint, while 1-on-1 AI training and execution coaching run per session or as 8- and 16-session roadmaps—no surprise hourly overruns.',
+    },
+    {
+      question: 'Can we use AI automation without exposing private business or research data?',
+      answer:
+        'Yes. I specialize in local-first and governed architectures—including private FastMCP retrieval servers, self-hosted SQLite/FastAPI tools, zero-retention API settings, and Maker-Checker human approval gates—so confidential documents and client data stay under your control.',
+    },
+    {
+      question: 'Do we own the code, or are there recurring license fees?',
+      answer:
+        'You own 100% of the code, scripts, databases, and SOP documentation. There are no proprietary license fees or mandatory retainers; lightweight pipelines are built to run cleanly on hardware or cloud accounts you already control.',
+    },
+    {
+      question: 'Do I need a technical background to work together?',
+      answer:
+        'No. Workflow audits, custom builds, and 1-on-1 training are designed around your actual daily work in plain language—whether you run a small business, manage a nonprofit, lead academic research, or want practical personal AI habits.',
+    },
+    {
+      question: 'What happens on the free 30-minute intro call?',
+      answer:
+        'It is a practical, zero-pressure Google Meet conversation. We walk through the bottleneck or goal you want to solve, separate what is genuinely worth automating from what should stay simple, and map out a clear next step you can use right away.',
+    },
+  ],
+};
+
 export const contactContent = {
-  sectionLabel: '04 / Contact',
+  sectionLabel: '05 / Contact',
   heading: 'Book a free 30-min call or send a note',
   subhead:
     'Pick a live Google Meet slot directly from my calendar or drop a short message—I read every note personally and reply within one business day.',
@@ -299,8 +380,13 @@ export const contactContent = {
     },
     {
       label: 'Engagement Formats',
-      value: 'Custom Workflow Builds · AI Readiness Audits · 1-on-1 Training & Coaching',
+      value: 'Fixed-Scope Audits · 1–2 Week Build Sprints · 1-on-1 Training & Coaching',
     },
+  ],
+  guarantees: [
+    '100% code & workflow ownership',
+    'No recurring SaaS or retainer lock-in',
+    'Personal reply within 1 business day',
   ],
   topics: [
     'Business AI Consulting',
