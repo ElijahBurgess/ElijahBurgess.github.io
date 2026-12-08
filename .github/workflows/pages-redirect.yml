@@ -1,0 +1,116 @@
+name: Deploy GitHub Pages Redirect
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/pages-redirect.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build static redirect site
+        run: |
+          mkdir -p _site/toddler-touch-screen-lock-privacy
+
+          cat <<'EOF' > _site/index.html
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="utf-8" />
+              <title>Redirecting to Eli Burgess Consulting…</title>
+              <link rel="canonical" href="https://www.eliburgessconsulting.com/" />
+              <meta http-equiv="refresh" content="0; url=https://www.eliburgessconsulting.com/" />
+              <script>
+                window.location.replace(
+                  'https://www.eliburgessconsulting.com/' + window.location.search + window.location.hash
+                );
+              </script>
+            </head>
+            <body>
+              <p>
+                Redirecting to
+                <a href="https://www.eliburgessconsulting.com/">https://www.eliburgessconsulting.com/</a>…
+              </p>
+            </body>
+          </html>
+          EOF
+
+          cat <<'EOF' > _site/toddler-touch-screen-lock-privacy/index.html
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="utf-8" />
+              <title>Redirecting to Privacy Policy…</title>
+              <link rel="canonical" href="https://www.eliburgessconsulting.com/toddler-touch-screen-lock-privacy/" />
+              <meta http-equiv="refresh" content="0; url=https://www.eliburgessconsulting.com/toddler-touch-screen-lock-privacy/" />
+              <script>
+                window.location.replace(
+                  'https://www.eliburgessconsulting.com/toddler-touch-screen-lock-privacy/' +
+                    window.location.search +
+                    window.location.hash
+                );
+              </script>
+            </head>
+            <body>
+              <p>
+                Redirecting to
+                <a href="https://www.eliburgessconsulting.com/toddler-touch-screen-lock-privacy/">
+                  https://www.eliburgessconsulting.com/toddler-touch-screen-lock-privacy/
+                </a>…
+              </p>
+            </body>
+          </html>
+          EOF
+
+          cat <<'EOF' > _site/404.html
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="utf-8" />
+              <title>Redirecting to Eli Burgess Consulting…</title>
+              <meta http-equiv="refresh" content="0; url=https://www.eliburgessconsulting.com/" />
+              <script>
+                (function () {
+                  var path = window.location.pathname.replace(/^\/+/, '/');
+                  window.location.replace(
+                    'https://www.eliburgessconsulting.com' + path + window.location.search + window.location.hash
+                  );
+                })();
+              </script>
+            </head>
+            <body>
+              <p>
+                Redirecting to
+                <a href="https://www.eliburgessconsulting.com/">https://www.eliburgessconsulting.com/</a>…
+              </p>
+            </body>
+          </html>
+          EOF
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
