@@ -428,6 +428,10 @@ import { contactContent, siteMeta } from '../data/site-content';
     .intake-grid {
       grid-template-columns: minmax(0, 1fr);
     }
+
+    .intake-panel-wrapper {
+      order: -1;
+    }
   }
 
   .intake-editorial {
@@ -546,6 +550,7 @@ import { contactContent, siteMeta } from '../data/site-content';
   .inquiry-panel {
     height: 100%;
     min-width: 0;
+    scroll-margin-top: 80px;
     background-color: var(--bg-elevated);
     border: 1px solid var(--border-hairline);
     border-radius: var(--radius-md);
@@ -1377,16 +1382,37 @@ import { contactContent, siteMeta } from '../data/site-content';
       });
     });
 
-    // Global CTA triggers ([data-select-tier], [data-contact-mode])
+    function scrollToBookingPanel(behavior: ScrollBehavior = 'smooth') {
+      if (!panel) return;
+      const prefersReduced =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      panel.scrollIntoView({
+        behavior: prefersReduced ? 'auto' : behavior,
+        block: 'start',
+      });
+    }
+
+    // Global CTA triggers ([data-select-tier], [data-contact-mode]) and #contact links
     document.addEventListener('click', (e) => {
       const target = e.target as HTMLElement | null;
-      const trigger = target?.closest('[data-select-tier], [data-contact-mode]');
+      const trigger = target?.closest(
+        '[data-select-tier], [data-contact-mode], a[href="#contact"], a[href="/#contact"]'
+      );
       if (!trigger) return;
       const tierVal = trigger.getAttribute('data-select-tier');
       if (tierVal) selectTopic(tierVal);
       const modeVal = trigger.getAttribute('data-contact-mode');
       if (modeVal === 'book' || modeVal === 'message') {
         setMode(modeVal);
+      }
+      const href = trigger.getAttribute('href');
+      if (href === '#contact' || href === '/#contact') {
+        e.preventDefault();
+        try {
+          window.history.replaceState(null, '', '#contact');
+        } catch (_) {}
+        scrollToBookingPanel('smooth');
       }
     });
 
@@ -1875,14 +1901,10 @@ import { contactContent, siteMeta } from '../data/site-content';
       }
     });
 
-    // Honor deep-link query params from service pages (/?tier=...&mode=book#contact)
-    try {
-      const q = new URLSearchParams(window.location.search);
-      const qTier = q.get('tier');
-      const qMode = q.get('mode');
-      if (qTier) selectTopic(qTier);
-      if (qMode === 'book' || qMode === 'message') setMode(qMode);
-    } catch (_) {}
+    // Honor deep-link hash from other pages (/#contact or /?tier=...&mode=book#contact)
+    if (window.location.hash === '#contact') {
+      requestAnimationFrame(() => scrollToBookingPanel('auto'));
+    }
 
     // Load live slots on init
     loadSlots();

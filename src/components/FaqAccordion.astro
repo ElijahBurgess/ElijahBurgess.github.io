@@ -8,6 +8,12 @@ export interface Props {
   subheading?: string;
   items: FaqItem[];
   framed?: boolean;
+  bottomCta?: {
+    prompt: string;
+    buttonLabel: string;
+    href: string;
+    tier: string;
+  };
 }
 
 const {
@@ -17,6 +23,7 @@ const {
   subheading,
   items,
   framed = true,
+  bottomCta,
 } = Astro.props;
 
 const headingId = `${id}-heading`;
@@ -48,6 +55,20 @@ const headingId = `${id}-heading`;
         </details>
       ))}
     </div>
+
+    {bottomCta && (
+      <div class="faq-cta-bar">
+        <p class="faq-cta-prompt">{bottomCta.prompt}</p>
+        <a
+          href={bottomCta.href}
+          class="btn btn-sm faq-cta-btn"
+          data-select-tier={bottomCta.tier}
+          data-contact-mode="book"
+        >
+          {bottomCta.buttonLabel}
+        </a>
+      </div>
+    )}
   </div>
 </section>
 
@@ -144,5 +165,36 @@ const headingId = `${id}-heading`;
     .faq-answer {
       padding: 0 1rem 1rem 1rem;
     }
+  }
+
+  .faq-cta-bar {
+    margin-top: 1.4rem;
+    padding: 0.95rem 1.25rem;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .faq-cta-prompt {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  .faq-cta-btn {
+    background-color: var(--accent-soft);
+    border-color: var(--border-accent);
+    color: var(--text-primary);
+  }
+
+  .faq-cta-btn:hover {
+    background-color: rgba(56, 189, 248, 0.18);
+    border-color: var(--accent);
+    color: #ffffff;
   }
 </style>

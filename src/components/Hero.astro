@@ -53,6 +53,9 @@ import { heroContent, siteMeta } from '../data/site-content';
           <a href={heroContent.secondaryCta.href} class="btn btn-ghost">
             {heroContent.secondaryCta.label}
           </a>
+          <a href={heroContent.projectsCta.href} class="btn btn-ghost">
+            {heroContent.projectsCta.label}
+          </a>
           <a
             href={siteMeta.linkedin}
             target="_blank"
@@ -312,9 +315,12 @@ import { heroContent, siteMeta } from '../data/site-content';
       width: 100%;
     }
 
-    .hero-actions .btn:first-child,
-    .hero-actions .btn:nth-child(2) {
+    .hero-actions .btn:first-child {
       grid-column: 1 / -1;
+    }
+
+    .hero-actions .btn {
+      padding-inline: 0.85rem;
     }
   }
 </style>

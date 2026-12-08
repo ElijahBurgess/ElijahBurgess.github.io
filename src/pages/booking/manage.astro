@@ -175,14 +175,14 @@ import { siteMeta } from '../../data/site-content';
   }
 
   .manage-container {
-    max-width: 720px;
+    max-width: 760px;
     display: flex;
     flex-direction: column;
-    gap: 1.15rem;
+    gap: 1.25rem;
   }
 
   .back-link {
-    font-size: 0.8rem;
+    font-size: 0.88rem;
     color: var(--text-muted);
     width: fit-content;
   }
@@ -223,10 +223,10 @@ import { siteMeta } from '../../data/site-content';
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    font-size: 0.75rem;
+    font-size: 0.82rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    padding: 0.36rem 0.75rem;
+    padding: 0.4rem 0.82rem;
     border-radius: 999px;
     background-color: var(--live-soft);
     border: 1px solid var(--live-border);
@@ -257,33 +257,33 @@ import { siteMeta } from '../../data/site-content';
     color: var(--text-secondary);
     border: 1px solid var(--border-hairline);
     border-radius: var(--radius-sm);
-    font-size: 0.74rem;
-    padding: 0.36rem 0.58rem;
+    font-size: 0.86rem;
+    padding: 0.46rem 0.72rem;
     cursor: pointer;
-    max-width: 220px;
+    max-width: 245px;
   }
 
   .manage-title {
-    font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
   }
 
   .manage-time {
-    margin-top: 0.45rem;
-    font-size: 1.05rem;
+    margin-top: 0.5rem;
+    font-size: 1.15rem;
     font-weight: 640;
     color: var(--accent-hover);
   }
 
   .manage-time-sub {
-    margin-top: 0.2rem;
-    font-size: 0.78rem;
+    margin-top: 0.25rem;
+    font-size: 0.88rem;
     color: var(--text-muted);
   }
 
   .manage-sub {
-    font-size: 0.92rem;
+    font-size: 0.98rem;
     color: var(--text-secondary);
-    line-height: 1.55;
+    line-height: 1.58;
   }
 
   .detail-grid {
@@ -318,7 +318,7 @@ import { siteMeta } from '../../data/site-content';
   }
 
   .detail-label {
-    font-size: 0.7rem;
+    font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--text-muted);
@@ -326,7 +326,7 @@ import { siteMeta } from '../../data/site-content';
 
   .detail-val {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.98rem;
     color: var(--text-primary);
     word-break: break-word;
   }
@@ -336,7 +336,17 @@ import { siteMeta } from '../../data/site-content';
   .drawer-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem;
+    gap: 0.75rem;
+  }
+
+  .manage-card .btn-sm {
+    font-size: 0.94rem;
+    padding: 0.68rem 1.12rem;
+  }
+
+  .manage-card .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   .manage-controls {
@@ -373,10 +383,10 @@ import { siteMeta } from '../../data/site-content';
     background-color: var(--bg-canvas);
     border: 1px solid var(--border-hairline);
     border-radius: var(--radius-md);
-    padding: 1.1rem;
+    padding: 1.35rem;
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 1.05rem;
   }
 
   .drawer-danger {
@@ -391,116 +401,136 @@ import { siteMeta } from '../../data/site-content';
   }
 
   .drawer-title {
-    font-size: 1rem;
+    font-size: 1.18rem;
   }
 
   .close-btn {
     background: none;
     border: none;
-    padding: 0;
+    padding: 0.2rem 0.35rem;
     cursor: pointer;
-    font-size: 0.78rem;
+    font-size: 0.9rem;
   }
 
   .reschedule-picker {
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
+    gap: 1rem;
   }
 
   .day-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
-    gap: 0.45rem;
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    gap: 0.6rem;
   }
 
-  :global(.day-pill) {
+  @media (max-width: 520px) {
+    .drawer-box {
+      padding: 1rem;
+    }
+
+    .day-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .reschedule-picker :global(.day-pill) {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.14rem;
+    gap: 0.24rem;
     background-color: var(--bg-panel);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
-    padding: 0.5rem 0.65rem;
+    padding: 0.72rem 0.88rem;
     color: var(--text-secondary);
     cursor: pointer;
     text-align: left;
     font-family: var(--font-sans);
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
   }
 
-  :global(.day-pill.active) {
+  .reschedule-picker :global(.day-pill:hover) {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .reschedule-picker :global(.day-pill.active) {
     background-color: var(--accent-soft);
     border-color: var(--accent);
     color: var(--text-primary);
   }
 
-  :global(.day-pill-wk) {
+  .reschedule-picker :global(.day-pill-wk) {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.8rem;
     text-transform: uppercase;
+    letter-spacing: 0.05em;
     color: var(--text-muted);
   }
 
-  :global(.day-pill.active .day-pill-wk) {
+  .reschedule-picker :global(.day-pill.active .day-pill-wk) {
     color: var(--accent);
   }
 
-  :global(.day-pill-date) {
-    font-size: 0.87rem;
-    font-weight: 640;
+  .reschedule-picker :global(.day-pill-date) {
+    font-size: 1.05rem;
+    font-weight: 650;
     color: var(--text-primary);
+    line-height: 1.25;
   }
 
-  :global(.day-pill-count) {
+  .reschedule-picker :global(.day-pill-count) {
     font-family: var(--font-mono);
-    font-size: 0.67rem;
+    font-size: 0.8rem;
     color: var(--live-dot);
   }
 
   .slot-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-    gap: 0.42rem;
+    grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+    gap: 0.55rem;
   }
 
-  :global(.slot-btn) {
+  .reschedule-picker :global(.slot-btn) {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.95rem;
     font-weight: 560;
     color: var(--text-primary);
     background-color: var(--bg-panel);
     border: 1px solid var(--border-hairline);
     border-radius: var(--radius-sm);
-    padding: 0.5rem 0.45rem;
+    padding: 0.66rem 0.75rem;
     cursor: pointer;
     text-align: center;
+    transition: border-color 120ms ease, background-color 120ms ease;
   }
 
-  :global(.slot-btn:hover:not(:disabled)) {
+  .reschedule-picker :global(.slot-btn:hover:not(:disabled)) {
     border-color: var(--accent);
+    background-color: rgba(56, 189, 248, 0.08);
   }
 
-  :global(.slot-btn.active),
-  :global(.slot-btn.active:hover) {
+  .reschedule-picker :global(.slot-btn.active),
+  .reschedule-picker :global(.slot-btn.active:hover) {
     background-color: var(--accent);
     border-color: var(--accent);
     color: #080b10;
     font-weight: 700;
   }
 
-  :global(.slot-btn:disabled) {
+  .reschedule-picker :global(.slot-btn:disabled) {
     opacity: 0.45;
     cursor: not-allowed;
   }
 
   .selected-summary {
-    font-size: 0.76rem;
+    font-size: 0.9rem;
     color: var(--accent-hover);
     background-color: var(--accent-soft);
     border: 1px solid var(--border-accent);
     border-radius: var(--radius-sm);
-    padding: 0.48rem 0.7rem;
+    padding: 0.62rem 0.85rem;
   }
 
   .selected-summary[hidden] {
@@ -514,8 +544,8 @@ import { siteMeta } from '../../data/site-content';
     border-radius: var(--radius-sm);
     color: var(--text-primary);
     font-family: var(--font-sans);
-    font-size: 0.9rem;
-    padding: 0.62rem 0.8rem;
+    font-size: 0.96rem;
+    padding: 0.7rem 0.88rem;
   }
 
   .form-input:focus {
@@ -524,7 +554,7 @@ import { siteMeta } from '../../data/site-content';
   }
 
   .form-status {
-    font-size: 0.87rem;
+    font-size: 0.94rem;
     line-height: 1.5;
   }
 

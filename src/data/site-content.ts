@@ -84,6 +84,7 @@ export const heroContent: {
   subhead: string;
   primaryCta: { label: string; href: string; tier: string };
   secondaryCta: { label: string; href: string };
+  projectsCta: { label: string; href: string };
   trustStrip: string[];
   pillars: HeroPillar[];
 } = {
@@ -100,6 +101,7 @@ export const heroContent: {
     tier: 'Business AI Consulting',
   },
   secondaryCta: { label: 'Explore Services', href: '#services' },
+  projectsCta: { label: 'View Projects', href: '#projects' },
   trustStrip: [
     '7+ years · 150+ clients across 15+ countries',
     '100% code & workflow ownership',
@@ -278,7 +280,7 @@ export const bioContent: {
   achievementsTitle: string;
   achievements: BioAchievement[];
 } = {
-  sectionLabel: '03 / Bio & Track Record',
+  sectionLabel: '04 / Bio & Track Record',
   heading: 'Software delivery grounded in real-world operations',
   bioBoxLabel: 'About Eli',
   bioBoxTitle: 'AI builder, operator & coach',
@@ -336,10 +338,22 @@ export const bioContent: {
 export const faqContent: {
   sectionLabel: string;
   heading: string;
+  bottomCta: {
+    prompt: string;
+    buttonLabel: string;
+    href: string;
+    tier: string;
+  };
   items: FaqItem[];
 } = {
-  sectionLabel: '04 / FAQ',
+  sectionLabel: '05 / FAQ',
   heading: 'Common questions before booking',
+  bottomCta: {
+    prompt: 'Still have a question or workflow in mind?',
+    buttonLabel: 'Book a Free 30-Min Call →',
+    href: '#contact',
+    tier: 'Business AI Consulting',
+  },
   items: [
     {
       question: 'How are engagements scoped and priced?',
@@ -370,7 +384,7 @@ export const faqContent: {
 };
 
 export const contactContent = {
-  sectionLabel: '05 / Contact',
+  sectionLabel: '03 / Contact',
   heading: 'Book a free 30-min call or send a note',
   subhead:
     'Pick a live Google Meet slot directly from my calendar or drop a short message—I read every note personally and reply within one business day.',

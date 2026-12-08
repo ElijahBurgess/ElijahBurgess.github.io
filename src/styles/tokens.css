@@ -120,6 +120,10 @@ p {
   padding-block: var(--section-py);
 }
 
+section[id] {
+  scroll-margin-top: 72px;
+}
+
 .section-head {
   display: flex;
   flex-direction: column;
