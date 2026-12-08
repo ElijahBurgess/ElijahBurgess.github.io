@@ -23,6 +23,7 @@ from booking import (
     _subtract_interval,
     compute_available_days,
     create_booking_router,
+    load_booking_config,
 )
 
 
@@ -173,6 +174,7 @@ def test_full_booking_lifecycle_api(tmp_path: Path):
             load_fanout_endpoints=lambda: (None, None),
             build_reply_mailto=lambda n, e, t, m, ts: f"mailto:{e}",
             calendar_client=fake_gcal,
+            config_path=tmp_path / "missing_config.json",
         )
     )
     client = TestClient(app)
@@ -307,3 +309,82 @@ def test_main_app_mounts_booking_and_inquiry_attribution(tmp_path: Path, monkeyp
             ("lead@example.com",),
         ).fetchone()
         assert row == ("chatgpt.com", "https://chatgpt.com/", "/")
+
+
+def test_date_overrides_custom_thursday_and_friday_slots():
+    # Monday Dec 7, 2026 15:00 UTC (9:00 AM CST)
+    now_utc = datetime(2026, 12, 7, 15, 0, tzinfo=timezone.utc)
+    # Simulate all-afternoon external calendar block on Thu Dec 10 (12:30 PM - 5:00 PM CST)
+    # and morning/early-afternoon meetings on Fri Dec 11 ending at 2:30 PM CST (20:30 UTC).
+    calendar_busy = [
+        (
+            datetime(2026, 12, 10, 18, 30, tzinfo=timezone.utc),
+            datetime(2026, 12, 10, 23, 0, tzinfo=timezone.utc),
+        ),
+        (
+            datetime(2026, 12, 11, 16, 45, tzinfo=timezone.utc),
+            datetime(2026, 12, 11, 20, 30, tzinfo=timezone.utc),
+        ),
+    ]
+    cfg = load_booking_config(BACKEND_DIR / "booking_config.json")
+    days = compute_available_days(
+        now_utc=now_utc,
+        busy_intervals=calendar_busy,
+        booked_intervals=[],
+        confirmed_dates_count={},
+        cfg=cfg,
+    )
+    by_date = {d["date"]: [s["start"] for s in d["slots"]] for d in days}
+
+    # Thu Dec 10 custom 3:00, 3:30, 4:00 PM CST slots override external freeBusy block
+    assert by_date["2026-12-10"] == [
+        "2026-12-10T21:00:00Z",
+        "2026-12-10T21:30:00Z",
+        "2026-12-10T22:00:00Z",
+    ]
+    # Fri Dec 11 custom 3:00, 3:30, 4:00 PM CST slots added on normally closed Friday
+    assert by_date["2026-12-11"] == [
+        "2026-12-11T21:00:00Z",
+        "2026-12-11T21:30:00Z",
+        "2026-12-11T22:00:00Z",
+    ]
+
+    # Once a website booking is confirmed at 3:00 PM CST on Thu Dec 10, 3:00 & 3:30 (15m buffer)
+    # are blocked even with override_busy=True, while 4:00 PM CST remains open.
+    days_after_book = compute_available_days(
+        now_utc=now_utc,
+        busy_intervals=calendar_busy,
+        booked_intervals=[
+            (
+                datetime(2026, 12, 10, 21, 0, tzinfo=timezone.utc),
+                datetime(2026, 12, 10, 21, 30, tzinfo=timezone.utc),
+            )
+        ],
+        confirmed_dates_count={"2026-12-10": 1},
+        cfg=cfg,
+    )
+    by_date_after = {d["date"]: [s["start"] for s in d["slots"]] for d in days_after_book}
+    assert by_date_after["2026-12-10"] == ["2026-12-10T22:00:00Z"]
+
+
+def test_date_overrides_single_time_shorthand_and_blackout_day():
+    now_utc = datetime(2026, 12, 7, 15, 0, tzinfo=timezone.utc)
+    cfg = {
+        **DEFAULT_BOOKING_CONFIG,
+        "date_overrides": {
+            "2026-12-08": [],  # Black out Tuesday Dec 8 completely
+            "2026-12-09": ["15:00", {"time": "16:00"}],  # Explicit single-slot times on Wednesday
+        },
+    }
+    days = compute_available_days(
+        now_utc=now_utc,
+        busy_intervals=[],
+        confirmed_dates_count={},
+        cfg=cfg,
+    )
+    by_date = {d["date"]: [s["start"] for s in d["slots"]] for d in days}
+    assert "2026-12-08" not in by_date
+    assert by_date["2026-12-09"] == [
+        "2026-12-09T21:00:00Z",
+        "2026-12-09T22:00:00Z",
+    ]

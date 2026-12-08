@@ -52,23 +52,36 @@ DEFAULT_BOOKING_CONFIG: Dict[str, Any] = {
         "1": [{"start": "13:00", "end": "16:30"}],  # Tuesday
         "3": [{"start": "13:00", "end": "16:30"}],  # Thursday
     },
+    "date_overrides": {},
 }
 
 
 def load_booking_config(config_path: Optional[Path] = None) -> Dict[str, Any]:
     """
     Loads booking settings with defaults, optionally overridden by JSON config file
-    (e.g., /opt/apps/website-api/booking_config.json) and environment variables.
+    (e.g., /opt/apps/website-api/booking_config.json or backend/booking_config.json)
+    and environment variables.
     """
     cfg = json.loads(json.dumps(DEFAULT_BOOKING_CONFIG))
-    path = config_path or Path(
-        os.environ.get("BOOKING_CONFIG_FILE", "/opt/apps/website-api/booking_config.json")
-    )
+    if config_path is not None:
+        path = config_path
+    elif os.environ.get("BOOKING_CONFIG_FILE"):
+        path = Path(os.environ["BOOKING_CONFIG_FILE"])
+    else:
+        prod_path = Path("/opt/apps/website-api/booking_config.json")
+        local_path = Path(__file__).resolve().parent / "booking_config.json"
+        path = prod_path if prod_path.is_file() else local_path
+
     if path.is_file():
         try:
             overrides = json.loads(path.read_text(encoding="utf-8"))
             if isinstance(overrides, dict):
+                date_ov = overrides.get("date_overrides")
                 cfg.update(overrides)
+                if isinstance(date_ov, dict):
+                    merged_dates = dict(DEFAULT_BOOKING_CONFIG.get("date_overrides", {}))
+                    merged_dates.update(date_ov)
+                    cfg["date_overrides"] = merged_dates
         except Exception as exc:
             logger.warning("Failed reading booking_config.json: %s", type(exc).__name__)
 
@@ -162,9 +175,11 @@ def compute_available_days(
     busy_intervals: List[Tuple[datetime, datetime]],
     confirmed_dates_count: Dict[str, int],
     cfg: Dict[str, Any],
+    booked_intervals: Optional[List[Tuple[datetime, datetime]]] = None,
 ) -> List[Dict[str, Any]]:
     """
     Pure slot-generation engine (DST-safe, buffer-aware, notice-aware, daily-cap-aware).
+    Supports date-specific custom windows/times via cfg["date_overrides"]["YYYY-MM-DD"].
     Returns list of day dicts: [{"date": "YYYY-MM-DD", "weekday": "Tue", "slots": [...]}].
     """
     host_tz = ZoneInfo(cfg["host_timezone"])
@@ -175,27 +190,67 @@ def compute_available_days(
     horizon_days = int(cfg["horizon_days"])
     max_per_day = int(cfg["max_per_day"])
     weekly_schedule = cfg.get("weekly_schedule", {})
+    date_overrides = cfg.get("date_overrides") or {}
 
-    padded_busy: List[Tuple[datetime, datetime]] = [
+    padded_calendar_busy: List[Tuple[datetime, datetime]] = [
         (b_start - buffer_td, b_end + buffer_td) for b_start, b_end in busy_intervals
     ]
+    padded_booked: List[Tuple[datetime, datetime]] = [
+        (b_start - buffer_td, b_end + buffer_td) for b_start, b_end in (booked_intervals or [])
+    ]
+    padded_all_busy: List[Tuple[datetime, datetime]] = padded_calendar_busy + padded_booked
 
     today_local = now_utc.astimezone(host_tz).date()
     days_out: List[Dict[str, Any]] = []
 
     for offset in range(horizon_days + 1):
         d: date = today_local + timedelta(days=offset)
-        day_key = str(d.weekday())
-        windows = weekly_schedule.get(day_key) or []
+        date_str = d.isoformat()
+        if isinstance(date_overrides, dict) and date_str in date_overrides:
+            windows = date_overrides.get(date_str) or []
+        else:
+            day_key = str(d.weekday())
+            windows = weekly_schedule.get(day_key) or []
         if not windows:
             continue
 
-        date_str = d.isoformat()
         if confirmed_dates_count.get(date_str, 0) >= max_per_day:
             continue
 
-        day_slots: List[Dict[str, str]] = []
-        for win in windows:
+        slots_by_start: Dict[str, Dict[str, str]] = {}
+        for raw_win in windows:
+            win: Dict[str, Any]
+            if isinstance(raw_win, str):
+                win = {"time": raw_win}
+            elif isinstance(raw_win, dict):
+                win = raw_win
+            else:
+                continue
+
+            override_busy = bool(win.get("override_busy", False))
+            active_busy = padded_booked if override_busy else padded_all_busy
+
+            if "time" in win and "end" not in win:
+                try:
+                    sh, sm = (int(x) for x in str(win["time"]).split(":"))
+                except Exception:
+                    continue
+                slot_start_local = datetime.combine(d, dt_time(sh, sm), tzinfo=host_tz)
+                slot_start_utc = slot_start_local.astimezone(timezone.utc)
+                slot_end_utc = slot_start_utc + duration
+                if slot_start_utc >= earliest_utc:
+                    conflict = any(
+                        slot_start_utc < pb_end and slot_end_utc > pb_start
+                        for pb_start, pb_end in active_busy
+                    )
+                    if not conflict:
+                        start_key = _format_iso_utc(slot_start_utc)
+                        slots_by_start[start_key] = {
+                            "start": start_key,
+                            "end": _format_iso_utc(slot_end_utc),
+                        }
+                continue
+
             try:
                 sh, sm = (int(x) for x in str(win["start"]).split(":"))
                 eh, em = (int(x) for x in str(win["end"]).split(":"))
@@ -216,15 +271,14 @@ def compute_available_days(
                 if slot_start_utc >= earliest_utc:
                     conflict = any(
                         slot_start_utc < pb_end and slot_end_utc > pb_start
-                        for pb_start, pb_end in padded_busy
+                        for pb_start, pb_end in active_busy
                     )
                     if not conflict:
-                        day_slots.append(
-                            {
-                                "start": _format_iso_utc(slot_start_utc),
-                                "end": _format_iso_utc(slot_end_utc),
-                            }
-                        )
+                        start_key = _format_iso_utc(slot_start_utc)
+                        slots_by_start[start_key] = {
+                            "start": start_key,
+                            "end": _format_iso_utc(slot_end_utc),
+                        }
 
                 cursor_local = (
                     datetime.combine(
@@ -234,7 +288,8 @@ def compute_available_days(
                     + step
                 ).replace(tzinfo=host_tz)
 
-        if day_slots:
+        if slots_by_start:
+            day_slots = [slots_by_start[k] for k in sorted(slots_by_start)]
             days_out.append(
                 {
                     "date": date_str,
@@ -793,11 +848,11 @@ def create_booking_router(
                 pass
 
         local_intervals, date_counts = _load_local_confirmed_bookings(exclude_id, host_tz)
-        all_busy = busy_intervals + local_intervals
 
         return compute_available_days(
             now_utc=now_utc,
-            busy_intervals=all_busy,
+            busy_intervals=busy_intervals,
+            booked_intervals=local_intervals,
             confirmed_dates_count=date_counts,
             cfg=cfg,
         )
