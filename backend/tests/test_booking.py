@@ -317,16 +317,39 @@ def test_main_app_mounts_booking_and_inquiry_attribution(tmp_path: Path, monkeyp
 def test_date_overrides_custom_thursday_and_friday_slots():
     # Monday Dec 7, 2026 15:00 UTC (9:00 AM CST)
     now_utc = datetime(2026, 12, 7, 15, 0, tzinfo=timezone.utc)
-    # Simulate all-afternoon external calendar block on Thu Dec 10 (12:30 PM - 5:00 PM CST)
-    # and morning/early-afternoon meetings on Fri Dec 11 ending at 2:30 PM CST (20:30 UTC).
+    # Simulate external calendar busy blocks matching live schedule:
+    # - Thu Dec 10: 10:15-11:15 AM & 12:30-5:00 PM CST
+    # - Fri Dec 11: 9:00-10:00 AM & 10:45 AM-2:30 PM CST
+    # - Mon Dec 14: 9:00-11:30 AM & 12:00-5:00 PM CST
+    # - Wed Dec 16: 11:00 AM-12:00 PM CST (real coaching session)
     calendar_busy = [
+        (
+            datetime(2026, 12, 10, 16, 15, tzinfo=timezone.utc),
+            datetime(2026, 12, 10, 17, 15, tzinfo=timezone.utc),
+        ),
         (
             datetime(2026, 12, 10, 18, 30, tzinfo=timezone.utc),
             datetime(2026, 12, 10, 23, 0, tzinfo=timezone.utc),
         ),
         (
+            datetime(2026, 12, 11, 15, 0, tzinfo=timezone.utc),
+            datetime(2026, 12, 11, 16, 0, tzinfo=timezone.utc),
+        ),
+        (
             datetime(2026, 12, 11, 16, 45, tzinfo=timezone.utc),
             datetime(2026, 12, 11, 20, 30, tzinfo=timezone.utc),
+        ),
+        (
+            datetime(2026, 12, 14, 15, 0, tzinfo=timezone.utc),
+            datetime(2026, 12, 14, 17, 30, tzinfo=timezone.utc),
+        ),
+        (
+            datetime(2026, 12, 14, 18, 0, tzinfo=timezone.utc),
+            datetime(2026, 12, 14, 23, 0, tzinfo=timezone.utc),
+        ),
+        (
+            datetime(2026, 12, 16, 17, 0, tzinfo=timezone.utc),
+            datetime(2026, 12, 16, 18, 0, tzinfo=timezone.utc),
         ),
     ]
     cfg = load_booking_config(BACKEND_DIR / "booking_config.json")
@@ -339,40 +362,77 @@ def test_date_overrides_custom_thursday_and_friday_slots():
     )
     by_date = {d["date"]: [s["start"] for s in d["slots"]] for d in days}
 
-    # Thu Dec 10 custom 3:00, 3:30, 4:00 PM CST slots override external freeBusy block
+    # Thu Dec 10: 8:00, 8:30, 9:00 AM, 12:00, 12:30 PM, 3:30, 4:00 PM CST
     assert by_date["2026-12-10"] == [
-        "2026-12-10T21:00:00Z",
+        "2026-12-10T14:00:00Z",
+        "2026-12-10T14:30:00Z",
+        "2026-12-10T15:00:00Z",
+        "2026-12-10T18:00:00Z",
+        "2026-12-10T18:30:00Z",
         "2026-12-10T21:30:00Z",
         "2026-12-10T22:00:00Z",
     ]
-    # Fri Dec 11 custom 3:00, 3:30, 4:00 PM CST slots added on normally closed Friday
+    # Fri Dec 11: 8:00 AM, 3:00, 3:30, 4:00 PM CST
     assert by_date["2026-12-11"] == [
+        "2026-12-11T14:00:00Z",
         "2026-12-11T21:00:00Z",
         "2026-12-11T21:30:00Z",
         "2026-12-11T22:00:00Z",
     ]
-    # Tue Dec 15 trimmed to 1:00 & 1:30 PM CST only (2:00-4:00 PM afternoon slots removed for flight)
+    # Mon Dec 14: 8:00 AM and 12:00-4:00 PM CST (every 30m)
+    assert by_date["2026-12-14"] == [
+        "2026-12-14T14:00:00Z",
+        "2026-12-14T18:00:00Z",
+        "2026-12-14T18:30:00Z",
+        "2026-12-14T19:00:00Z",
+        "2026-12-14T19:30:00Z",
+        "2026-12-14T20:00:00Z",
+        "2026-12-14T20:30:00Z",
+        "2026-12-14T21:00:00Z",
+        "2026-12-14T21:30:00Z",
+        "2026-12-14T22:00:00Z",
+    ]
+    # Tue Dec 15: 8:00 AM - 12:00 PM CST (slots 8:00..11:30 AM)
     assert by_date["2026-12-15"] == [
-        "2026-12-15T19:00:00Z",
-        "2026-12-15T19:30:00Z",
+        "2026-12-15T14:00:00Z",
+        "2026-12-15T14:30:00Z",
+        "2026-12-15T15:00:00Z",
+        "2026-12-15T15:30:00Z",
+        "2026-12-15T16:00:00Z",
+        "2026-12-15T16:30:00Z",
+        "2026-12-15T17:00:00Z",
+        "2026-12-15T17:30:00Z",
+    ]
+    # Wed Dec 16: 9:00 AM - 1:00 PM CST minus 11:00-12:00 busy (+15m buffer) => 9:00, 9:30, 10:00, 12:30
+    assert by_date["2026-12-16"] == [
+        "2026-12-16T15:00:00Z",
+        "2026-12-16T15:30:00Z",
+        "2026-12-16T16:00:00Z",
+        "2026-12-16T18:30:00Z",
     ]
 
-    # Once a website booking is confirmed at 3:00 PM CST on Thu Dec 10, 3:00 & 3:30 (15m buffer)
-    # are blocked even with override_busy=True, while 4:00 PM CST remains open.
+    # Once a website booking is confirmed at 3:30 PM CST on Thu Dec 10, 3:30 & 4:00 (15m buffer)
+    # are blocked even with override_busy=True, while earlier slots remain open.
     days_after_book = compute_available_days(
         now_utc=now_utc,
         busy_intervals=calendar_busy,
         booked_intervals=[
             (
-                datetime(2026, 12, 10, 21, 0, tzinfo=timezone.utc),
                 datetime(2026, 12, 10, 21, 30, tzinfo=timezone.utc),
+                datetime(2026, 12, 10, 22, 0, tzinfo=timezone.utc),
             )
         ],
         confirmed_dates_count={"2026-12-10": 1},
         cfg=cfg,
     )
     by_date_after = {d["date"]: [s["start"] for s in d["slots"]] for d in days_after_book}
-    assert by_date_after["2026-12-10"] == ["2026-12-10T22:00:00Z"]
+    assert by_date_after["2026-12-10"] == [
+        "2026-12-10T14:00:00Z",
+        "2026-12-10T14:30:00Z",
+        "2026-12-10T15:00:00Z",
+        "2026-12-10T18:00:00Z",
+        "2026-12-10T18:30:00Z",
+    ]
 
 
 def test_date_overrides_single_time_shorthand_and_blackout_day():
