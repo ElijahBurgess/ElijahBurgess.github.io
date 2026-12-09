@@ -17,16 +17,16 @@
   --text-secondary: #bcc7d8;
   --text-muted: #909eb5;
 
-  /* Restrained Studio Accents + Dedicated Dark Amber-Orange Booking CTA */
+  /* Restrained Studio Accents + Dedicated Warm Dark-Amber Booking CTA */
   --accent: #38bdf8;
   --accent-hover: #7dd3fc;
   --accent-soft: rgba(56, 189, 248, 0.1);
-  --cta: #b45309;
-  --cta-hover: #c95d0b;
-  --cta-text: #f09446;
-  --cta-text-hover: #f7b572;
-  --cta-soft: rgba(180, 83, 9, 0.18);
-  --cta-border: rgba(217, 119, 6, 0.5);
+  --cta: #d97706;
+  --cta-hover: #ea8c14;
+  --cta-text: #f29d35;
+  --cta-text-hover: #f8be68;
+  --cta-soft: rgba(217, 119, 6, 0.14);
+  --cta-border: rgba(217, 119, 6, 0.48);
   --live-dot: #34d399;
   --live-soft: rgba(52, 211, 153, 0.1);
   --live-border: rgba(52, 211, 153, 0.32);
@@ -192,17 +192,17 @@ section[id] {
 
 .btn-cta {
   background-color: var(--cta);
-  border-color: rgba(242, 157, 75, 0.34);
-  color: #ffffff;
-  font-weight: 650;
-  box-shadow: 0 2px 14px rgba(180, 83, 9, 0.3);
+  border-color: var(--cta);
+  color: #080b10;
+  font-weight: 680;
+  box-shadow: 0 2px 14px rgba(217, 119, 6, 0.26);
 }
 
 .btn-cta:hover {
   background-color: var(--cta-hover);
-  border-color: rgba(247, 181, 114, 0.48);
-  color: #ffffff;
-  box-shadow: 0 4px 18px rgba(201, 93, 11, 0.4);
+  border-color: var(--cta-hover);
+  color: #080b10;
+  box-shadow: 0 4px 18px rgba(234, 140, 20, 0.36);
 }
 
 .btn-ghost {
