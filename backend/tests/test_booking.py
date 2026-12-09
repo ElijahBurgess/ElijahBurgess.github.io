@@ -410,6 +410,8 @@ def test_date_overrides_custom_thursday_and_friday_slots():
         "2026-12-16T16:00:00Z",
         "2026-12-16T18:30:00Z",
     ]
+    # Thu Dec 17: blacked out completely
+    assert "2026-12-17" not in by_date
 
     # Once a website booking is confirmed at 3:30 PM CST on Thu Dec 10, 3:30 & 4:00 (15m buffer)
     # are blocked even with override_busy=True, while earlier slots remain open.
