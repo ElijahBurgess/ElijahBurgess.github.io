@@ -94,7 +94,7 @@ DB_PATH = Path(os.environ.get("WEBSITE_DB_PATH", "/opt/apps/website-api/inquirie
 DEAL_HUNTER_DB = Path(os.environ.get("DEAL_HUNTER_DB_PATH", "/opt/apps/deal-hunter-data/deal_hunter.db"))
 GMAIL_TOKEN_PATH = Path(os.environ.get("GMAIL_TOKEN_FILE", "/opt/apps/website-api/gmail_token.json"))
 CALENDAR_TOKEN_PATH = Path(os.environ.get("CALENDAR_TOKEN_FILE", "/opt/apps/website-api/calendar_token.json"))
-WEBSITE_INBOX_ADDRESS = os.environ.get("WEBSITE_INBOX_ADDRESS", "elib@eliburgessconsulting.com")
+WEBSITE_INBOX_ADDRESS = os.environ.get("WEBSITE_INBOX_ADDRESS", "eli@eliburgessconsulting.com")
 INQUIRY_TZ = ZoneInfo("America/Chicago")
 _EMAIL_RE = re.compile(r"^[^@\s\r\n<>]+@[^@\s\r\n<>]+\.[^@\s\r\n<>]+$")
 

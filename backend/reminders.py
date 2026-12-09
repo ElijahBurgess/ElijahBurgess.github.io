@@ -5,7 +5,7 @@ Mounted into FastAPI lifespan on CT 104 (/opt/apps/website-api).
 Design:
 - SQLite-backed `booking_reminders` queue (idempotent per booking_id + channel + offset + scheduled_for)
 - Sends 24-hour and 1-hour reminder emails via Gmail REST API (`users.messages.send`)
-  using the existing burgessmeditation@gmail.com OAuth token, sending as elib@eliburgessconsulting.com
+  using the existing burgessmeditation@gmail.com OAuth token, sending as eli@eliburgessconsulting.com
 - Clean channel dispatcher ready for future optional SMS providers (Twilio / Telnyx)
   with opt-in phone storage already supported in the `bookings` table.
 """
@@ -315,7 +315,7 @@ def build_reminder_email_message(
 ) -> EmailMessage:
     """Builds a clean multipart (plain text + HTML) reminder email for the visitor."""
     host_name = str(cfg.get("host_name") or "Eli Burgess")
-    from_email = str(cfg.get("from_email") or "elib@eliburgessconsulting.com").strip()
+    from_email = str(cfg.get("from_email") or "eli@eliburgessconsulting.com").strip()
     host_tz = str(cfg.get("host_timezone") or "America/Chicago")
     site_url = str(cfg.get("site_url") or "https://www.eliburgessconsulting.com").rstrip("/")
 

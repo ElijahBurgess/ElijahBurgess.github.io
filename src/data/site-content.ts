@@ -55,7 +55,7 @@ export const siteMeta = {
   shortName: 'Eli Burgess',
   brand: 'Eli Burgess Consulting',
   siteUrl: 'https://www.eliburgessconsulting.com',
-  email: 'elib@eliburgessconsulting.com',
+  email: 'eli@eliburgessconsulting.com',
   linkedin: 'https://www.linkedin.com/in/elijah-burgess',
   github: 'https://github.com/ElijahBurgess',
   location: 'Madison, WI · Remote Nationwide',

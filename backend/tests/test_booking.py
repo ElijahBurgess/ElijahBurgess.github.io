@@ -168,7 +168,7 @@ def test_full_booking_lifecycle_api(tmp_path: Path):
         create_booking_router(
             db_path=db_path,
             calendar_token_path=tmp_path / "missing_token.json",
-            website_inbox_address="elib@eliburgessconsulting.com",
+            website_inbox_address="eli@eliburgessconsulting.com",
             get_gmail_access_token=_no_gmail,
             load_pushover_creds=lambda: (None, None),
             load_fanout_endpoints=lambda: (None, None),
@@ -508,7 +508,7 @@ def test_reminders_lifecycle_email_format_and_worker(tmp_path: Path):
         create_booking_router(
             db_path=db_path,
             calendar_token_path=tmp_path / "missing_token.json",
-            website_inbox_address="elib@eliburgessconsulting.com",
+            website_inbox_address="eli@eliburgessconsulting.com",
             get_gmail_access_token=_no_gmail,
             load_pushover_creds=lambda: (None, None),
             load_fanout_endpoints=lambda: (None, None),
@@ -577,8 +577,8 @@ def test_reminders_lifecycle_email_format_and_worker(tmp_path: Path):
     assert stats1["sent"] == 1
     assert len(fake_email.sent) == 1
     sent_msg = fake_email.sent[0]
-    assert sent_msg["From"] == "Eli Burgess <elib@eliburgessconsulting.com>"
-    assert sent_msg["Reply-To"] == "Eli Burgess <elib@eliburgessconsulting.com>"
+    assert sent_msg["From"] == "Eli Burgess <eli@eliburgessconsulting.com>"
+    assert sent_msg["Reply-To"] == "Eli Burgess <eli@eliburgessconsulting.com>"
     assert "jordan@example.com" in sent_msg["To"]
     assert "Tomorrow" in sent_msg["Subject"]
     plain_part = sent_msg.get_body(preferencelist=("plain",)).get_content()

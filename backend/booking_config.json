@@ -1,5 +1,5 @@
 {
-  "from_email": "elib@eliburgessconsulting.com",
+  "from_email": "eli@eliburgessconsulting.com",
   "reminders": {
     "enabled": true,
     "poll_interval_sec": 60,

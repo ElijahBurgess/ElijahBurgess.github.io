@@ -46,7 +46,7 @@ _TOKEN_RE = re.compile(r"^[A-Za-z0-9_-]{24,128}$")
 DEFAULT_BOOKING_CONFIG: Dict[str, Any] = {
     "host_name": "Eli Burgess",
     "host_email": "elijahpb@gmail.com",
-    "from_email": "elib@eliburgessconsulting.com",
+    "from_email": "eli@eliburgessconsulting.com",
     "host_timezone": "America/Chicago",
     "site_url": "https://www.eliburgessconsulting.com",
     "primary_calendar_id": "primary",
