@@ -29,6 +29,14 @@ import httpx
 from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import BaseModel, field_validator
 
+from reminders import (
+    DEFAULT_REMINDER_CONFIG,
+    cancel_reminders_for_booking,
+    init_reminders_db,
+    normalize_phone_e164,
+    schedule_reminders_for_booking,
+)
+
 logger = logging.getLogger("website-api.booking")
 
 _EMAIL_RE = re.compile(r"^[^@\s\r\n<>]+@[^@\s\r\n<>]+\.[^@\s\r\n<>]+$")
@@ -38,6 +46,7 @@ _TOKEN_RE = re.compile(r"^[A-Za-z0-9_-]{24,128}$")
 DEFAULT_BOOKING_CONFIG: Dict[str, Any] = {
     "host_name": "Eli Burgess",
     "host_email": "elijahpb@gmail.com",
+    "from_email": "elib@eliburgessconsulting.com",
     "host_timezone": "America/Chicago",
     "site_url": "https://www.eliburgessconsulting.com",
     "primary_calendar_id": "primary",
@@ -53,6 +62,7 @@ DEFAULT_BOOKING_CONFIG: Dict[str, Any] = {
         "3": [{"start": "13:00", "end": "16:30"}],  # Thursday
     },
     "date_overrides": {},
+    "reminders": dict(DEFAULT_REMINDER_CONFIG),
 }
 
 
@@ -77,16 +87,23 @@ def load_booking_config(config_path: Optional[Path] = None) -> Dict[str, Any]:
             overrides = json.loads(path.read_text(encoding="utf-8"))
             if isinstance(overrides, dict):
                 date_ov = overrides.get("date_overrides")
+                rem_ov = overrides.get("reminders")
                 cfg.update(overrides)
                 if isinstance(date_ov, dict):
                     merged_dates = dict(DEFAULT_BOOKING_CONFIG.get("date_overrides", {}))
                     merged_dates.update(date_ov)
                     cfg["date_overrides"] = merged_dates
+                if isinstance(rem_ov, dict):
+                    merged_rem = dict(DEFAULT_REMINDER_CONFIG)
+                    merged_rem.update(rem_ov)
+                    cfg["reminders"] = merged_rem
         except Exception as exc:
             logger.warning("Failed reading booking_config.json: %s", type(exc).__name__)
 
     if os.environ.get("BOOKING_HOST_EMAIL"):
         cfg["host_email"] = os.environ["BOOKING_HOST_EMAIL"].strip()
+    if os.environ.get("BOOKING_FROM_EMAIL"):
+        cfg["from_email"] = os.environ["BOOKING_FROM_EMAIL"].strip()
     if os.environ.get("BOOKING_SITE_URL"):
         cfg["site_url"] = os.environ["BOOKING_SITE_URL"].strip().rstrip("/")
     if os.environ.get("BOOKING_CALENDAR_ID"):
@@ -339,6 +356,7 @@ def init_booking_db(db_path: Path) -> None:
             )
     except Exception as exc:
         logger.warning("init_booking_db skipped: %s", type(exc).__name__)
+    init_reminders_db(db_path)
 
 
 class BookingCreateRequest(BaseModel):
@@ -348,6 +366,8 @@ class BookingCreateRequest(BaseModel):
     start_iso: str
     visitor_tz: Optional[str] = ""
     notes: Optional[str] = ""
+    phone: Optional[str] = ""
+    sms_opt_in: bool = False
     website_url: Optional[str] = ""
     utm_source: Optional[str] = ""
     utm_medium: Optional[str] = ""
@@ -1175,6 +1195,9 @@ def create_booking_router(
                 )
 
             now_ts = time.time()
+            clean_phone = normalize_phone_e164(req.phone)
+            sms_opted_in = bool(req.sms_opt_in and clean_phone)
+            sms_opt_in_at = now_ts if sms_opted_in else None
             with sqlite3.connect(db_path) as conn:
                 conn.execute("PRAGMA journal_mode=WAL;")
                 conn.execute("PRAGMA busy_timeout=5000;")
@@ -1184,8 +1207,9 @@ def create_booking_router(
                         created_at, updated_at, manage_token, status,
                         google_event_id, meet_url, start_iso, end_iso, duration_min,
                         visitor_tz, name, email, service_tier, notes,
-                        utm_source, utm_medium, utm_campaign, referrer, landing_page
-                    ) VALUES (?, ?, ?, 'confirmed', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        utm_source, utm_medium, utm_campaign, referrer, landing_page,
+                        phone, sms_opt_in, sms_opt_in_at
+                    ) VALUES (?, ?, ?, 'confirmed', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         now_ts,
@@ -1206,9 +1230,21 @@ def create_booking_router(
                         utm_campaign,
                         referrer,
                         landing_page,
+                        clean_phone,
+                        1 if sms_opted_in else 0,
+                        sms_opt_in_at,
                     ),
                 )
                 booking_id = int(cur.lastrowid or 0)
+                schedule_reminders_for_booking(
+                    conn,
+                    booking_id=booking_id,
+                    start_dt_utc=start_dt_utc,
+                    now_ts=now_ts,
+                    cfg=cfg,
+                    sms_opt_in=sms_opted_in,
+                    phone=clean_phone,
+                )
 
             gcal.invalidate_cache()
 
@@ -1398,6 +1434,15 @@ def create_booking_router(
                     """,
                     (req.new_start_iso, new_end_iso, now_ts, effective_tz, meet_url, row["id"]),
                 )
+                schedule_reminders_for_booking(
+                    conn,
+                    booking_id=int(row["id"]),
+                    start_dt_utc=new_start_dt,
+                    now_ts=now_ts,
+                    cfg=cfg,
+                    sms_opt_in=bool(row["sms_opt_in"]) if "sms_opt_in" in row.keys() else False,
+                    phone=str(row["phone"] or "") if "phone" in row.keys() else "",
+                )
 
             gcal.invalidate_cache()
 
@@ -1484,6 +1529,11 @@ def create_booking_router(
                 conn.execute(
                     "UPDATE bookings SET status = 'cancelled', updated_at = ? WHERE id = ?",
                     (now_ts, row["id"]),
+                )
+                cancel_reminders_for_booking(
+                    conn,
+                    booking_id=int(row["id"]),
+                    now_ts=now_ts,
                 )
 
             gcal.invalidate_cache()

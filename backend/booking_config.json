@@ -1,4 +1,14 @@
 {
+  "from_email": "elib@eliburgessconsulting.com",
+  "reminders": {
+    "enabled": true,
+    "poll_interval_sec": 60,
+    "email_offsets_min": [
+      1440,
+      60
+    ],
+    "sms_offsets_min": []
+  },
   "date_overrides": {
     "2026-12-10": [
       {

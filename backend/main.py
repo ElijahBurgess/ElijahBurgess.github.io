@@ -12,6 +12,7 @@ import sqlite3
 import time
 import urllib.parse
 from collections import defaultdict
+from contextlib import asynccontextmanager
 from datetime import datetime
 from email.message import EmailMessage
 from email.utils import formataddr, format_datetime, make_msgid
@@ -24,13 +25,50 @@ from fastapi import FastAPI, HTTPException, Request, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, field_validator
 
-from booking import create_booking_router
+from booking import create_booking_router, load_booking_config
+from reminders import (
+    BookingReminderWorker,
+    GmailApiEmailSender,
+    backfill_missing_reminders,
+    get_reminder_config,
+)
 
 logger = logging.getLogger("website-api")
 
+
+@asynccontextmanager
+async def _app_lifespan(_app: FastAPI):
+    stop_event = asyncio.Event()
+    worker_task: Optional[asyncio.Task] = None
+    if os.environ.get("BOOKING_DISABLE_REMINDER_WORKER") != "1":
+        try:
+            cfg = load_booking_config()
+            backfill_missing_reminders(DB_PATH, cfg)
+            worker = BookingReminderWorker(
+                db_path=DB_PATH,
+                load_config=load_booking_config,
+                email_sender=GmailApiEmailSender(_get_gmail_access_token),
+                load_pushover_creds=_load_pushover_creds,
+            )
+            worker_task = asyncio.create_task(worker.run_forever(stop_event))
+        except Exception as exc:
+            logger.warning("Booking reminder worker startup skipped: %s", type(exc).__name__)
+    try:
+        yield
+    finally:
+        stop_event.set()
+        if worker_task is not None:
+            worker_task.cancel()
+            try:
+                await worker_task
+            except asyncio.CancelledError:
+                pass
+
+
 app = FastAPI(
     title="Eli Burgess Consulting — Portfolio & Booking API",
-    version="1.2.0",
+    version="1.3.0",
+    lifespan=_app_lifespan,
 )
 
 # Hardened CORS policy: specific public origins + regex for local dev & tailscale
@@ -427,11 +465,13 @@ class InquiryRequest(BaseModel):
 @app.get("/api/health")
 async def health():
     """Sanitized health check endpoint returning no internal IP or port information."""
+    rcfg = get_reminder_config(load_booking_config())
     return {
         "status": "online",
         "service": "website-api",
         "cluster": "proxmox-homelab",
         "booking_configured": CALENDAR_TOKEN_PATH.is_file(),
+        "reminders_enabled": bool(rcfg.get("enabled", True) and GMAIL_TOKEN_PATH.is_file()),
         "timestamp": time.time(),
     }
 

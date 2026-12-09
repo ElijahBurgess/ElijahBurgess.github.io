@@ -458,3 +458,265 @@ def test_date_overrides_single_time_shorthand_and_blackout_day():
         "2026-12-09T21:00:00Z",
         "2026-12-09T22:00:00Z",
     ]
+
+
+class FakeReminderEmailSender:
+    def __init__(self, fail_times: int = 0):
+        self.sent = []
+        self.fail_times = fail_times
+        self.calls = 0
+
+    async def send_email(self, msg) -> str:
+        self.calls += 1
+        if self.calls <= self.fail_times:
+            raise RuntimeError("Transient Gmail 503")
+        self.sent.append(msg)
+        return f"gmail-msg-{len(self.sent)}"
+
+
+class FakeReminderSmsSender:
+    def __init__(self):
+        self.sent = []
+
+    async def send_sms(self, *, to_phone: str, body: str) -> str:
+        self.sent.append((to_phone, body))
+        return f"sms-msg-{len(self.sent)}"
+
+
+def test_reminders_lifecycle_email_format_and_worker(tmp_path: Path):
+    import asyncio
+    from reminders import (
+        BookingReminderWorker,
+        backfill_missing_reminders,
+        init_reminders_db,
+        normalize_phone_e164,
+        schedule_reminders_for_booking,
+    )
+
+    assert normalize_phone_e164("(608) 555-1234") == "+16085551234"
+    assert normalize_phone_e164("+44 20 7946 0958") == "+442079460958"
+    assert normalize_phone_e164("123") == ""
+
+    db_path = tmp_path / "rem_test.db"
+    fake_gcal = FakeGoogleCalendarClient()
+
+    async def _no_gmail(client, force_refresh=False):
+        return None
+
+    app = FastAPI()
+    app.include_router(
+        create_booking_router(
+            db_path=db_path,
+            calendar_token_path=tmp_path / "missing_token.json",
+            website_inbox_address="elib@eliburgessconsulting.com",
+            get_gmail_access_token=_no_gmail,
+            load_pushover_creds=lambda: (None, None),
+            load_fanout_endpoints=lambda: (None, None),
+            build_reply_mailto=lambda n, e, t, m, ts: f"mailto:{e}",
+            calendar_client=fake_gcal,
+            config_path=tmp_path / "missing_config.json",
+        )
+    )
+    client = TestClient(app)
+
+    # Pick a slot at least 48 hours out so both 24h and 1h reminders are pending
+    slots_data = client.get("/api/booking/slots").json()
+    now_utc = datetime.now(timezone.utc)
+    chosen = None
+    second_choice = None
+    for day in slots_data["days"]:
+        for s in day["slots"]:
+            if _parse_iso_utc(s["start"]) > now_utc + timedelta(hours=36):
+                if chosen is None:
+                    chosen = s
+                elif second_choice is None:
+                    second_choice = s
+                    break
+        if chosen and second_choice:
+            break
+    assert chosen is not None and second_choice is not None
+
+    r_book = client.post(
+        "/api/booking/book",
+        json={
+            "name": "Jordan Client",
+            "email": "jordan@example.com",
+            "service_tier": "Business AI Consulting",
+            "start_iso": chosen["start"],
+            "visitor_tz": "America/New_York",
+            "phone": "608-555-0199",
+            "sms_opt_in": True,
+        },
+    )
+    assert r_book.status_code == 200, r_book.text
+    token = r_book.json()["booking"]["manage_url"].split("token=")[1]
+
+    with sqlite3.connect(db_path) as conn:
+        rows = conn.execute(
+            "SELECT channel, offset_minutes, status, scheduled_for_ts FROM booking_reminders ORDER BY offset_minutes DESC"
+        ).fetchall()
+        booking_row = conn.execute("SELECT id, phone, sms_opt_in FROM bookings").fetchone()
+
+    assert booking_row[1] == "+16085550199"
+    assert booking_row[2] == 1
+    assert [(r[0], r[1], r[2]) for r in rows] == [
+        ("email", 1440, "pending"),
+        ("email", 60, "pending"),
+    ]
+    sched_24h_ts = rows[0][3]
+    sched_1h_ts = rows[1][3]
+
+    # Worker sends the 24h email right when due (idempotent on second poll)
+    fake_email = FakeReminderEmailSender()
+    worker = BookingReminderWorker(
+        db_path=db_path,
+        load_config=lambda: dict(DEFAULT_BOOKING_CONFIG),
+        email_sender=fake_email,
+    )
+    stats1 = asyncio.run(worker.process_due_reminders(now_ts=sched_24h_ts + 5))
+    assert stats1["sent"] == 1
+    assert len(fake_email.sent) == 1
+    sent_msg = fake_email.sent[0]
+    assert sent_msg["From"] == "Eli Burgess <elib@eliburgessconsulting.com>"
+    assert sent_msg["Reply-To"] == "Eli Burgess <elib@eliburgessconsulting.com>"
+    assert "jordan@example.com" in sent_msg["To"]
+    assert "Tomorrow" in sent_msg["Subject"]
+    plain_part = sent_msg.get_body(preferencelist=("plain",)).get_content()
+    html_part = sent_msg.get_body(preferencelist=("html",)).get_content()
+    assert "https://meet.google.com/" in plain_part
+    assert f"/booking/manage/?token={token}" in plain_part
+    assert "Join Google Meet" in html_part
+
+    # Second poll at same timestamp does not duplicate
+    stats_dup = asyncio.run(worker.process_due_reminders(now_ts=sched_24h_ts + 10))
+    assert stats_dup["sent"] == 0
+    assert len(fake_email.sent) == 1
+
+    # Reschedule cancels old pending 1h reminder and inserts fresh pending 24h + 1h rows
+    r_resched = client.post(
+        "/api/booking/reschedule",
+        json={"token": token, "new_start_iso": second_choice["start"]},
+    )
+    assert r_resched.status_code == 200, r_resched.text
+    with sqlite3.connect(db_path) as conn:
+        pending_after_resched = conn.execute(
+            "SELECT offset_minutes FROM booking_reminders WHERE status = 'pending' ORDER BY offset_minutes DESC"
+        ).fetchall()
+        cancelled_after_resched = conn.execute(
+            "SELECT offset_minutes FROM booking_reminders WHERE status = 'cancelled'"
+        ).fetchall()
+    assert [r[0] for r in pending_after_resched] == [1440, 60]
+    assert [r[0] for r in cancelled_after_resched] == [60]
+
+    # Cancel booking cancels all pending reminders
+    r_cancel = client.post("/api/booking/cancel", json={"token": token})
+    assert r_cancel.status_code == 200
+    with sqlite3.connect(db_path) as conn:
+        pending_after_cancel = conn.execute(
+            "SELECT COUNT(*) FROM booking_reminders WHERE status = 'pending'"
+        ).fetchone()[0]
+    assert pending_after_cancel == 0
+
+    # Short-notice booking + stale grace window + retry/backoff + SMS opt-in + backfill
+    db2 = tmp_path / "edge_cases.db"
+    from booking import init_booking_db
+    init_booking_db(db2)
+    init_reminders_db(db2)
+    now_edge = datetime(2026, 12, 10, 12, 0, tzinfo=timezone.utc)
+    start_16h = now_edge + timedelta(hours=16)  # inside 24h window -> 24h skipped, 1h pending
+    cfg_sms = {
+        **DEFAULT_BOOKING_CONFIG,
+        "reminders": {
+            **DEFAULT_BOOKING_CONFIG["reminders"],
+            "email_offsets_min": [1440, 60],
+            "sms_offsets_min": [60],
+        },
+    }
+    with sqlite3.connect(db2) as conn:
+        cur = conn.execute(
+            """
+            INSERT INTO bookings (
+                created_at, updated_at, manage_token, status, google_event_id, meet_url,
+                start_iso, end_iso, duration_min, visitor_tz, name, email, service_tier,
+                phone, sms_opt_in, sms_opt_in_at
+            ) VALUES (?, ?, 'tok_123456789012345678901234', 'confirmed', 'ev1', 'https://meet.google.com/xyz-abcd-efg',
+                      ?, ?, 30, 'America/Chicago', 'Sam Tester', 'sam@example.com', '1-on-1 Coaching',
+                      '+16085550100', 1, ?)
+            """,
+            (
+                now_edge.timestamp(),
+                now_edge.timestamp(),
+                start_16h.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                (start_16h + timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                now_edge.timestamp(),
+            ),
+        )
+        bid = int(cur.lastrowid)
+
+    # Backfill creates rows idempotently (24h skipped, 1h email + 1h sms pending)
+    n_created = backfill_missing_reminders(db2, cfg_sms, now_ts=now_edge.timestamp())
+    assert n_created == 2
+    assert backfill_missing_reminders(db2, cfg_sms, now_ts=now_edge.timestamp()) == 0
+
+    with sqlite3.connect(db2) as conn:
+        statuses = conn.execute(
+            "SELECT channel, offset_minutes, status FROM booking_reminders WHERE booking_id = ? ORDER BY channel, offset_minutes",
+            (bid,),
+        ).fetchall()
+    assert statuses == [
+        ("email", 60, "pending"),
+        ("email", 1440, "skipped"),
+        ("sms", 60, "pending"),
+    ]
+
+    # Test transient email failure -> retry -> succeed, plus SMS dispatch
+    flaky_email = FakeReminderEmailSender(fail_times=1)
+    fake_sms = FakeReminderSmsSender()
+    worker2 = BookingReminderWorker(
+        db_path=db2,
+        load_config=lambda: cfg_sms,
+        email_sender=flaky_email,
+        sms_sender=fake_sms,
+    )
+    due_1h = (start_16h - timedelta(minutes=60)).timestamp()
+    s1 = asyncio.run(worker2.process_due_reminders(now_ts=due_1h + 1))
+    assert s1["retried"] == 1
+    assert s1["sent"] == 1  # SMS succeeded immediately
+    assert len(fake_sms.sent) == 1
+    assert fake_sms.sent[0][0] == "+16085550100"
+    assert "Reply STOP to opt out." in fake_sms.sent[0][1]
+
+    # Retry succeeds 2+ minutes later
+    s2 = asyncio.run(worker2.process_due_reminders(now_ts=due_1h + 130))
+    assert s2["sent"] == 1
+    assert len(flaky_email.sent) == 1
+
+    # Stale reminder past grace window (e.g. 2 hours late) is skipped instead of sent
+    with sqlite3.connect(db2) as conn:
+        start_late = now_edge + timedelta(hours=30)
+        cur = conn.execute(
+            """
+            INSERT INTO bookings (
+                created_at, updated_at, manage_token, status, google_event_id, meet_url,
+                start_iso, end_iso, duration_min, visitor_tz, name, email, service_tier
+            ) VALUES (?, ?, 'tok_stale_1234567890123456789', 'confirmed', 'ev2', 'https://meet.google.com/aaa-bbbb-ccc',
+                      ?, ?, 30, 'America/Chicago', 'Stale Case', 'stale@example.com', '1-on-1 Coaching')
+            """,
+            (
+                now_edge.timestamp(),
+                now_edge.timestamp(),
+                start_late.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                (start_late + timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            ),
+        )
+        schedule_reminders_for_booking(
+            conn,
+            booking_id=int(cur.lastrowid),
+            start_dt_utc=start_late,
+            now_ts=now_edge.timestamp(),
+            cfg=DEFAULT_BOOKING_CONFIG,
+        )
+    due_24h_stale = (start_late - timedelta(hours=24)).timestamp()
+    s_stale = asyncio.run(worker2.process_due_reminders(now_ts=due_24h_stale + 3600))
+    assert s_stale["skipped"] == 1
+    assert s_stale["sent"] == 0
