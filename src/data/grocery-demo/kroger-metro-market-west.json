@@ -2,8 +2,8 @@
   "schema_version": 2,
   "store_slug": "kroger-metro-market-west",
   "chain_slug": "kroger",
-  "name": "Metro Market \u2014 Madison (Kroger)",
-  "short_name": "Metro Market",
+  "name": "Metro Market \u2014 Cottage Grove Rd (Kroger)",
+  "short_name": "Metro Market East",
   "address": "6010 Cottage Grove Rd., Madison, WI 53718",
   "lat": 43.0846,
   "lon": -89.2775,
@@ -3471,5 +3471,5 @@
       "weight": 91.1
     }
   ],
-  "pack_hash": "sha256:8a036d686d452fed"
+  "pack_hash": "sha256:79aa33fe0cfca2a1"
 }

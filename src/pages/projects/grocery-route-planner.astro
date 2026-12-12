@@ -1,10 +1,12 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import krogerPack from '../../data/grocery-demo/kroger-metro-market-west.json';
+import krogerUnivPack from '../../data/grocery-demo/kroger-metro-market-university.json';
 import woodmansPack from '../../data/grocery-demo/woodmans-madison-west.json';
 import aldiPack from '../../data/grocery-demo/aldi-madison-west.json';
 
 const demoPacks = {
+  'kroger-metro-market-university': krogerUnivPack,
   'kroger-metro-market-west': krogerPack,
   'woodmans-madison-west': woodmansPack,
   'aldi-madison-west': aldiPack,
@@ -45,8 +47,11 @@ const demoPacks = {
       <div class="control-group" role="group" aria-label="Select Store">
         <span class="control-label mono">Store</span>
         <div class="seg-buttons" id="store-switcher">
-          <button type="button" class="seg-btn is-active" data-store="kroger-metro-market-west">
-            Metro Market (Kroger)
+          <button type="button" class="seg-btn is-active" data-store="kroger-metro-market-university">
+            Metro Market Univ (Hilldale)
+          </button>
+          <button type="button" class="seg-btn" data-store="kroger-metro-market-west">
+            Metro Market (Cottage Grove)
           </button>
           <button type="button" class="seg-btn" data-store="woodmans-madison-west">
             Woodman's West
@@ -224,6 +229,18 @@ const demoPacks = {
     };
 
     var SAMPLE_ITEMS = {
+      'kroger-metro-market-university': [
+        { id: 'ku1', name: 'Organic Honeycrisp Apples', qty: 3, aisle: 'PRODUCE', bay: '', dept: 'Produce', order: 'A', source: 'Kroger API · Produce' },
+        { id: 'ku2', name: 'Artisan Sourdough Loaf', qty: 1, aisle: 'BAKERY', bay: '', dept: 'Bakery', order: 'A', source: 'Kroger API · Bakery' },
+        { id: 'ku3', name: 'De Cecco Penne Rigate', qty: 1, aisle: '5', bay: 'L05', dept: 'Dry Grocery', order: 'A', source: 'Kroger API · Aisle 5 • Left • Bay 5 • Shelf 2' },
+        { id: 'ku4', name: 'Rao\'s Homemade Marinara', qty: 1, aisle: '5', bay: 'R08', dept: 'Dry Grocery', order: 'B', source: 'Kroger API · Aisle 5 • Right • Bay 8 • Shelf 3' },
+        { id: 'ku5', name: 'LaCroix Sparkling Water 12-Pack', qty: 2, aisle: '11', bay: 'L03', dept: 'Beverages', order: 'C', source: 'Kroger API · Aisle 11 • Left • Bay 3' },
+        { id: 'ku6', name: 'Fresh Atlantic Salmon Fillet', qty: 1, aisle: 'MEAT', bay: '', dept: 'Seafood', order: 'A', source: 'Kroger API · Meat & Seafood' },
+        { id: 'ku7', name: 'Organic Valley Whole Milk', qty: 1, aisle: 'DAIRY', bay: '', dept: 'Dairy', order: 'B', source: 'Kroger API · Dairy Wall' },
+        { id: 'ku8', name: 'Sartori Bellavitano Cheese', qty: 1, aisle: 'DAIRY', bay: '', dept: 'Dairy', order: 'C', source: 'Kroger API · Cheese / Dairy' },
+        { id: 'ku9', name: 'Frozen Organic Raspberries', qty: 1, aisle: '17', bay: 'R04', dept: 'Frozen', order: 'B', source: 'Kroger API · Aisle 17 • Frozen' },
+        { id: 'ku10', name: 'Jeni\'s Ice Cream Pint', qty: 1, aisle: '18', bay: 'L06', dept: 'Frozen', order: 'C', source: 'Kroger API · Aisle 18 • Ice Cream' },
+      ],
       'kroger-metro-market-west': [
         { id: 'k1', name: 'Organic Bananas (2 lb)', qty: 2, aisle: 'PRODUCE', bay: '', dept: 'Produce', order: 'A', source: 'Kroger API · Produce' },
         { id: 'k2', name: 'Barilla Penne Pasta', qty: 1, aisle: '6', bay: 'L04', dept: 'Dry Grocery', order: 'A', source: 'Kroger API · Aisle 6 • Left • Bay 4 • Shelf 2' },
@@ -258,6 +275,11 @@ const demoPacks = {
     };
 
     var EXTRA_ITEMS = {
+      'kroger-metro-market-university': [
+        { name: 'Colectivo Whole Bean Coffee', qty: 1, aisle: '3', bay: 'L07', dept: 'Dry Grocery', order: 'B', source: 'Kroger API · Aisle 3 • Left • Bay 7' },
+        { name: 'Spotted Cow 12-Pack', qty: 1, aisle: 'LIQUOR', bay: '', dept: 'Liquor', order: 'C', source: 'Kroger API · Liquor Dept' },
+        { name: 'Advil Liquid-Gels', qty: 1, aisle: 'PHARMACY', bay: '', dept: 'Pharmacy', order: 'A', source: 'Kroger API · Pharmacy' },
+      ],
       'kroger-metro-market-west': [
         { name: 'Folgers Ground Coffee', qty: 1, aisle: '4', bay: 'L08', dept: 'Dry Grocery', order: 'B', source: 'Kroger API · Aisle 4 • Left • Bay 8' },
         { name: 'Dawn Dish Soap', qty: 1, aisle: '16', bay: 'R05', dept: 'Household', order: 'A', source: 'Kroger API · Aisle 16 • Right • Bay 5' },
@@ -275,7 +297,7 @@ const demoPacks = {
     };
 
     var state = {
-      storeSlug: 'kroger-metro-market-west',
+      storeSlug: 'kroger-metro-market-university',
       entranceId: 'main',
       mode: 'batch',
       orderFilter: 'ALL',
@@ -817,7 +839,7 @@ const demoPacks = {
       if (listHeading) listHeading.textContent = state.mode === 'batch' ? 'Unified A/B/C Batch Route' : 'Single-Trip Cold-Chain Route';
 
       if (apiCallout) {
-        if (state.storeSlug === 'kroger-metro-market-west') {
+        if (state.storeSlug.indexOf('kroger-') === 0) {
           apiCallout.innerHTML = 'Live Kroger Public API (<code>product.compact</code>) maps <code>aisleLocations[]</code> (aisle, L/R side, bay, shelf) with ≤15 min in-memory cache.';
         } else if (state.storeSlug === 'aldi-madison-west') {
           apiCallout.innerHTML = 'ALDI parametric template models Aisle 3 (<strong>ALDI Finds</strong>) as a high-volatility rotating zone (<code>half_life_days: 21</code>).';
