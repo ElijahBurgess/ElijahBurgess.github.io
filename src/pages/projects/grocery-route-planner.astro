@@ -1,0 +1,1284 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import krogerPack from '../../data/grocery-demo/kroger-metro-market-west.json';
+import woodmansPack from '../../data/grocery-demo/woodmans-madison-west.json';
+import aldiPack from '../../data/grocery-demo/aldi-madison-west.json';
+
+const demoPacks = {
+  'kroger-metro-market-west': krogerPack,
+  'woodmans-madison-west': woodmansPack,
+  'aldi-madison-west': aldiPack,
+};
+---
+
+<ProjectLayout
+  title="Madison Grocery Route Planner"
+  description="Offline-first multi-store grocery shopping list optimizer and in-store aisle pathfinder with cold-chain 2D TSP routing, StorePack v2 floorplans, stacked order batching, and on-demand Kroger Public API lookups."
+  canonicalPath="/projects/grocery-route-planner"
+  category="Mobile PWA & Spatial Routing · Personal / Student Project"
+  summary="An offline-first grocery shopping companion and in-store pathfinder built for Madison, WI stores. Resolves shopping lists into exact aisle, side, and bay coordinates, computes cold-chain-aware 2D walking routes (Dry → Dairy/Meat → Frozen last), and merges stacked multi-order trips into a single store pass."
+  stack={[
+    'TypeScript',
+    'React PWA',
+    'FastAPI',
+    'Dijkstra + Cold-Chain TSP',
+    'Kroger Public API',
+    'Android WebView',
+  ]}
+>
+  <!-- Interactive Multi-Store In-Store Pathfinder Demo -->
+  <section class="studio-panel demo-panel" aria-labelledby="demo-heading">
+    <div class="panel-top">
+      <div>
+        <span class="spec-label">Interactive Client-Side Simulator · Real StorePack v2 Graphs</span>
+        <h2 id="demo-heading" class="panel-title">Multi-Store Cold-Chain Route Pathfinder</h2>
+      </div>
+      <div class="metrics-strip mono" aria-live="polite">
+        <span class="metric-pill" id="metric-distance">Walk: —</span>
+        <span class="metric-pill" id="metric-stops">Stops: —</span>
+        <span class="metric-pill is-accent" id="metric-fidelity">Fidelity: —</span>
+      </div>
+    </div>
+
+    <!-- Store & Mode Controls -->
+    <div class="controls-bar">
+      <div class="control-group" role="group" aria-label="Select Store">
+        <span class="control-label mono">Store</span>
+        <div class="seg-buttons" id="store-switcher">
+          <button type="button" class="seg-btn is-active" data-store="kroger-metro-market-west">
+            Metro Market (Kroger)
+          </button>
+          <button type="button" class="seg-btn" data-store="woodmans-madison-west">
+            Woodman's West
+          </button>
+          <button type="button" class="seg-btn" data-store="aldi-madison-west">
+            ALDI Madison West
+          </button>
+        </div>
+      </div>
+
+      <div class="control-group" role="group" aria-label="Select Entrance">
+        <span class="control-label mono">Entrance</span>
+        <div class="seg-buttons" id="entrance-switcher"></div>
+      </div>
+
+      <div class="control-group" role="group" aria-label="Trip Mode">
+        <span class="control-label mono">Mode</span>
+        <div class="seg-buttons" id="mode-switcher">
+          <button type="button" class="seg-btn is-active" data-mode="batch">
+            Stacked Batch (A/B/C)
+          </button>
+          <button type="button" class="seg-btn" data-mode="single">
+            Single List
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map + Routed Checklist Split -->
+    <div class="demo-grid">
+      <!-- Live SVG Store Map -->
+      <div class="map-card">
+        <div class="map-card-head mono">
+          <span id="map-store-title">Metro Market — Madison (Kroger)</span>
+          <span id="map-legend-inline">
+            <span class="dot dot-dry"></span>Dry
+            <span class="dot dot-cold"></span>Dairy/Meat
+            <span class="dot dot-frozen"></span>Frozen
+          </span>
+        </div>
+        <div class="map-svg-wrap">
+          <svg
+            id="store-map-svg"
+            viewBox="0 0 1000 720"
+            role="img"
+            aria-label="Interactive grocery store floorplan with optimized walking route"
+          ></svg>
+        </div>
+        <div class="map-card-foot mono">
+          <span id="map-pack-meta">Schema v2 · Connected Graph</span>
+          <span id="map-cold-chain-note">Cold-chain: Dry → Dairy/Meat → Frozen → Checkout</span>
+        </div>
+      </div>
+
+      <!-- Routed Pick List -->
+      <div class="list-card">
+        <div class="list-card-head">
+          <div>
+            <span class="spec-label">Optimized Pick Sequence</span>
+            <h3 class="list-title" id="list-heading">Active Route</h3>
+          </div>
+          <div class="list-actions">
+            <button type="button" id="btn-add-item" class="btn btn-ghost btn-xs mono">
+              + Sample Item
+            </button>
+            <button type="button" id="btn-reset-demo" class="btn btn-ghost btn-xs mono">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="batch-tabs mono" id="batch-filter-tabs" role="tablist" aria-label="Filter by order"></div>
+
+        <ol class="stop-list" id="route-stop-list" aria-live="polite"></ol>
+
+        <div class="list-card-foot mono" id="api-source-callout">
+          Kroger mode projects live <code>aisleLocations[]</code> (aisle, L/R side, bay, shelf) onto the floorplan using a ≤15 min in-memory cache.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture & Kroger Public API Compliance -->
+  <section aria-labelledby="arch-heading" class="section-stack">
+    <div class="prose-block">
+      <span class="spec-label">System Architecture &amp; Data Stewardship</span>
+      <h2 id="arch-heading">How Product Locations Coordinate With Store Floorplans</h2>
+      <p>
+        Standard shopping lists sort items alphabetically or by broad department, leaving shoppers zigzagging across 100,000+ sq ft stores and picking frozen goods too early. Madison Grocery Route Planner solves this with a decoupled two-stage pipeline: chain-specific location adapters normalize every store's location format into a canonical <code>(aisle, side, bay, shelf, cold_tier)</code> coordinate, and a data-driven <strong>StorePack v2</strong> graph projects each item onto the exact side and depth of its aisle before solving a cold-chain-ordered shortest walking tour.
+      </p>
+      <p>
+        For Kroger-banner stores in Madison (<strong>Metro Market</strong> and <strong>Pick 'n Save</strong>), the backend integrates directly with the official <strong>Kroger Public Locations &amp; Product APIs</strong> (<code>OAuth2 client_credentials</code>, <code>product.compact</code> scope). Lookups run strictly on demand for items on an active trip, using only a short-lived, bounded in-memory TTL cache (≤15 minutes, max 256 entries) with <strong>zero bulk catalog mirroring, scraping, or permanent third-party product redistribution</strong>.
+      </p>
+    </div>
+
+    <div class="spec-grid">
+      <div class="spec-cell">
+        <span class="spec-label">01 / Official API Integration</span>
+        <h3 class="spec-title">On-Demand Kroger Public API</h3>
+        <p class="spec-text">
+          Queries <code>/v1/locations</code> and <code>/v1/products</code> live to retrieve exact aisle, <code>L</code>/<code>R</code> side, bay, and shelf positions. Enforces a strict ≤15-minute in-memory TTL cache with zero SQLite catalog dumping.
+        </p>
+      </div>
+
+      <div class="spec-cell">
+        <span class="spec-label">02 / Unified Floorplan Spec</span>
+        <h3 class="spec-title">StorePack v2 Graph Compiler</h3>
+        <p class="spec-text">
+          Compiles surveyed floorplans and parametric store layouts into verified, single-component JSON graphs (~10 KB gzipped/store) with orientation-invariant vector pin placement and strict per-store rule isolation.
+        </p>
+      </div>
+
+      <div class="spec-cell">
+        <span class="spec-label">03 / Cold-Chain Pathfinding</span>
+        <h3 class="spec-title">2D TSP &amp; Stacked Batches</h3>
+        <p class="spec-text">
+          Computes shortest entrance-to-checkout walking routes while keeping Produce/Dry first, Meat/Dairy second, and Frozen last—merging multi-order <code>A</code>/<code>B</code>/<code>C</code> batches into one pass with color-blind-safe cart slots.
+        </p>
+      </div>
+
+      <div class="spec-cell">
+        <span class="spec-label">04 / Offline-First &amp; Compliant</span>
+        <h3 class="spec-title">PWA Cache &amp; OS Share Intake</h3>
+        <p class="spec-text">
+          Caches the active trip and store map in IndexedDB for concrete-aisle cellular dead zones. Uses standard Android <code>ACTION_SEND</code> image sharing + local OCR—zero <code>AccessibilityService</code> overlays or third-party account coupling.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Flow Walkthrough -->
+  <section class="studio-panel flow-panel" aria-labelledby="flow-heading">
+    <div>
+      <span class="spec-label">End-to-End Pipeline</span>
+      <h2 id="flow-heading" class="panel-title">From Shopping List to Optimized Walking Path</h2>
+    </div>
+
+    <div class="flow-steps">
+      <div class="flow-step">
+        <span class="flow-num mono">01</span>
+        <h3>Ingest List</h3>
+        <p>Import a personal checklist, quick-pick from past staples, or share a list screenshot via Android Share Sheet / PWA upload.</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-num mono">02</span>
+        <h3>Resolve Location</h3>
+        <p>Query on-demand store APIs (Kroger <code>aisleLocations[]</code>), official store directories, or user-verified location overrides.</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-num mono">03</span>
+        <h3>Project &amp; Route</h3>
+        <p>Project each item onto its exact aisle side &amp; bay depth, then run Dijkstra + Cold-Chain TSP from the selected entrance to checkout.</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-num mono">04</span>
+        <h3>Shop Offline</h3>
+        <p>Check off items seamlessly inside concrete aisles via IndexedDB, auto-advancing the map pin and tracking <code>A</code>/<code>B</code>/<code>C</code> cart separation.</p>
+      </div>
+    </div>
+  </section>
+</ProjectLayout>
+
+<script id="grocery-demo-packs" type="application/json" set:html={JSON.stringify(demoPacks)}></script>
+
+<script is:inline>
+  (function initGroceryDemo() {
+    var rawEl = document.getElementById('grocery-demo-packs');
+    if (!rawEl) return;
+    var PACKS = JSON.parse(rawEl.textContent || '{}');
+
+    var ORDER_META = {
+      A: { label: 'A', color: '#3b82f6', bg: 'rgba(59, 130, 246, 0.16)', border: 'rgba(59, 130, 246, 0.55)', slot: 'Child Seat' },
+      B: { label: 'B', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.16)', border: 'rgba(245, 158, 11, 0.55)', slot: 'Cart Front' },
+      C: { label: 'C', color: '#a855f7', bg: 'rgba(168, 85, 247, 0.16)', border: 'rgba(168, 85, 247, 0.55)', slot: 'Cart Back' },
+    };
+
+    var SAMPLE_ITEMS = {
+      'kroger-metro-market-west': [
+        { id: 'k1', name: 'Organic Bananas (2 lb)', qty: 2, aisle: 'PRODUCE', bay: '', dept: 'Produce', order: 'A', source: 'Kroger API · Produce' },
+        { id: 'k2', name: 'Barilla Penne Pasta', qty: 1, aisle: '6', bay: 'L04', dept: 'Dry Grocery', order: 'A', source: 'Kroger API · Aisle 6 • Left • Bay 4 • Shelf 2' },
+        { id: 'k3', name: 'Rao\'s Marinara Sauce', qty: 1, aisle: '6', bay: 'R07', dept: 'Dry Grocery', order: 'B', source: 'Kroger API · Aisle 6 • Right • Bay 7 • Shelf 3' },
+        { id: 'k4', name: 'Kettle Brand Sea Salt Chips', qty: 2, aisle: '10', bay: 'L11', dept: 'Snacks', order: 'B', source: 'Kroger API · Aisle 10 • Left • Bay 11' },
+        { id: 'k5', name: 'Sparkling Water 12-Pack', qty: 1, aisle: '12', bay: 'R03', dept: 'Beverages', order: 'C', source: 'Kroger API · Aisle 12 • Right • Bay 3' },
+        { id: 'k6', name: 'Boneless Chicken Breast', qty: 1, aisle: 'MEAT', bay: '', dept: 'Meat', order: 'A', source: 'Kroger API · Meat Dept' },
+        { id: 'k7', name: 'Organic Whole Milk (1 gal)', qty: 1, aisle: 'DAIRY', bay: '', dept: 'Dairy', order: 'B', source: 'Kroger API · Dairy Wall' },
+        { id: 'k8', name: 'Chobani Greek Yogurt', qty: 2, aisle: 'DAIRY', bay: '', dept: 'Dairy', order: 'C', source: 'Kroger API · Dairy Wall' },
+        { id: 'k9', name: 'Frozen Blueberries (3 lb)', qty: 1, aisle: 'FROZEN', bay: '', dept: 'Frozen', order: 'A', source: 'Kroger API · Frozen' },
+        { id: 'k10', name: 'Ben & Jerry\'s Pint', qty: 1, aisle: 'FROZEN', bay: '', dept: 'Frozen', order: 'C', source: 'Kroger API · Frozen' },
+      ],
+      'woodmans-madison-west': [
+        { id: 'w1', name: 'Honeycrisp Apples', qty: 4, aisle: 'PRODUCE', bay: '', dept: 'Produce', order: 'A', source: 'Directory · Produce' },
+        { id: 'w2', name: 'Sourdough Boule', qty: 1, aisle: 'BAKERY', bay: '', dept: 'Bakery', order: 'B', source: 'Directory · Bakery' },
+        { id: 'w3', name: 'Extra Virgin Olive Oil', qty: 1, aisle: '8', bay: 'A06', dept: 'Grocery', order: 'A', source: 'Catalog · Aisle 8 • A06' },
+        { id: 'w4', name: 'Jasmine Rice (5 lb)', qty: 1, aisle: '14', bay: 'B14', dept: 'Grocery', order: 'C', source: 'Catalog · Aisle 14 • B14' },
+        { id: 'w5', name: 'Ginger Beer 4-Pack', qty: 1, aisle: '30', bay: 'B03', dept: 'Soda & Water', order: 'B', source: 'Bay Rule · Aisle 30 • Soda' },
+        { id: 'w6', name: 'Taste Republic Fresh GF Noodles', qty: 1, aisle: 'DAIRY', bay: '', dept: 'Dairy', order: 'A', source: 'Pinned · Refrigerated Dairy' },
+        { id: 'w7', name: 'Wisconsin Sharp Cheddar', qty: 2, aisle: 'DAIRY', bay: '', dept: 'Dairy', order: 'C', source: 'Catalog · Cheese / Dairy' },
+        { id: 'w8', name: 'Frozen Edamame', qty: 1, aisle: 'FROZEN FOODS', bay: '', dept: 'Frozen', order: 'B', source: 'Directory · Frozen Foods' },
+      ],
+      'aldi-madison-west': [
+        { id: 'a1', name: 'Avocados (Bag of 4)', qty: 1, aisle: 'PRODUCE', bay: '', dept: 'Produce', order: 'A', source: 'Parametric · Produce' },
+        { id: 'a2', name: 'Brioche Hamburger Buns', qty: 1, aisle: '1', bay: 'L04', dept: 'Bakery & Bread', order: 'A', source: 'OCR Hint · Aisle 1' },
+        { id: 'a3', name: 'Clancy\'s Tortilla Chips', qty: 2, aisle: '2', bay: 'R06', dept: 'Pantry & Snacks', order: 'B', source: 'OCR Hint · Aisle 2' },
+        { id: 'a4', name: 'Seasonal Ceramic Baking Dish', qty: 1, aisle: '3', bay: 'L05', dept: 'ALDI Finds (Rotating)', order: 'C', source: 'Volatile Zone · Aisle 3' },
+        { id: 'a5', name: 'Grass-Fed Ground Beef', qty: 1, aisle: 'MEAT', bay: '', dept: 'Fresh Meat', order: 'A', source: 'Parametric · Meat' },
+        { id: 'a6', name: 'Friendly Farms Oat Milk', qty: 1, aisle: 'DAIRY', bay: '', dept: 'Dairy', order: 'B', source: 'Parametric · Dairy' },
+        { id: 'a7', name: 'Bremer Frozen Meatballs', qty: 1, aisle: '5', bay: 'R03', dept: 'Frozen', order: 'C', source: 'OCR Hint · Aisle 5 Frozen' },
+      ],
+    };
+
+    var EXTRA_ITEMS = {
+      'kroger-metro-market-west': [
+        { name: 'Folgers Ground Coffee', qty: 1, aisle: '4', bay: 'L08', dept: 'Dry Grocery', order: 'B', source: 'Kroger API · Aisle 4 • Left • Bay 8' },
+        { name: 'Dawn Dish Soap', qty: 1, aisle: '16', bay: 'R05', dept: 'Household', order: 'A', source: 'Kroger API · Aisle 16 • Right • Bay 5' },
+        { name: 'Pinot Noir Reserve', qty: 1, aisle: 'LIQUOR', bay: '', dept: 'Liquor', order: 'C', source: 'Kroger API · Liquor Dept' },
+      ],
+      'woodmans-madison-west': [
+        { name: 'Tortilla Chips Family Size', qty: 1, aisle: 'CHIP WALL', bay: '', dept: 'Snacks', order: 'B', source: 'Directory · Chip Wall' },
+        { name: 'Spotted Cow 12-Pack', qty: 1, aisle: 'LIQUOR', bay: '', dept: 'Liquor', order: 'C', source: 'Directory · Liquor' },
+        { name: 'Canned Black Beans', qty: 2, aisle: '11', bay: 'A09', dept: 'Grocery', order: 'A', source: 'Catalog · Aisle 11 • A09' },
+      ],
+      'aldi-madison-west': [
+        { name: 'Specially Selected Salsa', qty: 1, aisle: '4', bay: 'L03', dept: 'Pantry', order: 'B', source: 'OCR Hint · Aisle 4' },
+        { name: 'Frozen Pepperoni Pizza', qty: 1, aisle: 'FROZEN', bay: '', dept: 'Frozen', order: 'A', source: 'Parametric · Frozen' },
+      ],
+    };
+
+    var state = {
+      storeSlug: 'kroger-metro-market-west',
+      entranceId: 'main',
+      mode: 'batch',
+      orderFilter: 'ALL',
+      checked: {},
+      extraIdx: {},
+      itemsByStore: {},
+    };
+
+    Object.keys(SAMPLE_ITEMS).forEach(function (slug) {
+      state.itemsByStore[slug] = SAMPLE_ITEMS[slug].map(function (it) { return Object.assign({}, it); });
+      state.extraIdx[slug] = 0;
+    });
+
+    function buildAdj(pack) {
+      var adj = {};
+      (pack.nodes || []).forEach(function (n) { adj[n.id] = []; });
+      (pack.edges || []).forEach(function (e) {
+        if (!adj[e.u]) adj[e.u] = [];
+        if (!adj[e.v]) adj[e.v] = [];
+        adj[e.u].push({ to: e.v, w: e.weight || 1 });
+        adj[e.v].push({ to: e.u, w: e.weight || 1 });
+      });
+      return adj;
+    }
+
+    function dijkstra(adj, startId) {
+      var dist = {};
+      var prev = {};
+      var visited = {};
+      dist[startId] = 0;
+      var pq = [{ id: startId, d: 0 }];
+      while (pq.length > 0) {
+        pq.sort(function (a, b) { return a.d - b.d; });
+        var cur = pq.shift();
+        if (visited[cur.id]) continue;
+        visited[cur.id] = true;
+        var nbrs = adj[cur.id] || [];
+        for (var i = 0; i < nbrs.length; i++) {
+          var nb = nbrs[i];
+          var nd = cur.d + nb.w;
+          if (dist[nb.to] === undefined || nd < dist[nb.to]) {
+            dist[nb.to] = nd;
+            prev[nb.to] = cur.id;
+            pq.push({ id: nb.to, d: nd });
+          }
+        }
+      }
+      return { dist: dist, prev: prev };
+    }
+
+    function reconstructPath(prev, startId, endId) {
+      if (startId === endId) return [startId];
+      var path = [];
+      var cur = endId;
+      var guard = 0;
+      while (cur && guard < 400) {
+        path.push(cur);
+        if (cur === startId) break;
+        cur = prev[cur];
+        guard++;
+      }
+      if (path[path.length - 1] !== startId) return [startId, endId];
+      return path.reverse();
+    }
+
+    function parseBay(bayStr) {
+      if (!bayStr) return { side: null, num: null };
+      var m = String(bayStr).toUpperCase().match(/^([ABLR])?(\d+)?$/);
+      if (!m) return { side: null, num: null };
+      return { side: m[1] || null, num: m[2] ? parseInt(m[2], 10) : null };
+    }
+
+    function projectItem(pack, item) {
+      var segs = pack.aisle_segments || {};
+      var aliasMap = pack.alias_map || {};
+      var key = String(item.aisle || '').toUpperCase().trim();
+      var seg = segs[key] || segs[aliasMap[key]] || null;
+
+      if (!seg) {
+        var deptKey = String(item.dept || '');
+        var mapped = (pack.dept_map || {})[deptKey];
+        if (mapped && segs[mapped]) seg = segs[mapped];
+      }
+
+      var nodeMap = {};
+      (pack.nodes || []).forEach(function (n) { nodeMap[n.id] = n; });
+
+      if (!seg) {
+        var fb = nodeMap[pack.fallback_node_id] || (pack.nodes || [])[0];
+        return { x: fb.x, y: fb.y, nodeId: fb.id, coldTier: 0, zoneKey: 'dry' };
+      }
+
+      var parsed = parseBay(item.bay);
+      var maxBay = seg.max_bay || 16;
+      var bayT = 0.5;
+      if (parsed.num !== null) {
+        bayT = Math.max(0.08, Math.min(0.92, (parsed.num - 0.5) / maxBay));
+      }
+      if (seg.bay_direction === 'back_to_front') bayT = 1 - bayT;
+
+      var dx = (seg.x2 || seg.x1) - seg.x1;
+      var dy = (seg.y2 || seg.y1) - seg.y1;
+      var len = Math.hypot(dx, dy) || 1;
+      var nx = -dy / len;
+      var ny = dx / len;
+      var sign = 0;
+      if (parsed.side === 'A' || parsed.side === 'L') sign = -1;
+      if (parsed.side === 'B' || parsed.side === 'R') sign = 1;
+      var sideOff = seg.side_offset || 10;
+
+      var x = seg.x1 + bayT * dx + sign * sideOff * nx;
+      var y = seg.y1 + bayT * dy + sign * sideOff * ny;
+
+      var nodeIds = seg.node_ids || [seg.front_node, seg.mid_node, seg.back_node].filter(Boolean);
+      var bestNode = nodeIds[0] || pack.fallback_node_id;
+      var bestD = Infinity;
+      for (var i = 0; i < nodeIds.length; i++) {
+        var nd = nodeMap[nodeIds[i]];
+        if (!nd) continue;
+        var d = Math.hypot(nd.x - x, nd.y - y);
+        if (d < bestD) { bestD = d; bestNode = nd.id; }
+      }
+
+      var zKey = seg.zone_key || seg.zone || 'dry';
+      var palette = (pack.zone_palette || {})[zKey] || {};
+      var coldTier = typeof palette.cold_tier === 'number' ? palette.cold_tier : 0;
+      if (/frozen|ice cream/i.test(item.dept || '') || /frozen/i.test(key)) coldTier = 2;
+      else if (/dairy|meat|deli/i.test(item.dept || '') || /dairy|meat/i.test(key)) coldTier = Math.max(coldTier, 1);
+
+      return { x: x, y: y, nodeId: bestNode, coldTier: coldTier, zoneKey: zKey };
+    }
+
+    function solveColdChainRoute(pack, entranceId, items) {
+      var adj = buildAdj(pack);
+      var nodeMap = {};
+      (pack.nodes || []).forEach(function (n) { nodeMap[n.id] = n; });
+
+      var entrance = (pack.entrances || []).find(function (e) { return e.id === entranceId; }) || (pack.entrances || [])[0];
+      var checkout = (pack.checkouts || [])[0];
+      var startNode = entrance ? entrance.node_id : pack.fallback_node_id;
+      var endNode = checkout ? checkout.node_id : startNode;
+
+      var projected = items.map(function (it) {
+        var p = projectItem(pack, it);
+        return Object.assign({}, it, p);
+      });
+
+      var tiers = [[], [], []];
+      projected.forEach(function (it) {
+        var t = Math.max(0, Math.min(2, it.coldTier || 0));
+        tiers[t].push(it);
+      });
+
+      var cache = {};
+      function getDist(u) {
+        if (!cache[u]) cache[u] = dijkstra(adj, u);
+        return cache[u];
+      }
+
+      var ordered = [];
+      var curNode = startNode;
+      for (var t = 0; t < tiers.length; t++) {
+        var pool = tiers[t].slice();
+        while (pool.length > 0) {
+          var dMap = getDist(curNode).dist;
+          var bestIdx = 0;
+          var bestDist = Infinity;
+          for (var i = 0; i < pool.length; i++) {
+            var d = dMap[pool[i].nodeId];
+            if (d === undefined) d = 99999;
+            if (d < bestDist) { bestDist = d; bestIdx = i; }
+          }
+          var chosen = pool.splice(bestIdx, 1)[0];
+          ordered.push(chosen);
+          curNode = chosen.nodeId;
+        }
+      }
+
+      // Build walking polyline nodes
+      var routeNodes = [startNode];
+      var totalUnits = 0;
+      var prevN = startNode;
+      for (var j = 0; j < ordered.length; j++) {
+        var targetN = ordered[j].nodeId;
+        var res = getDist(prevN);
+        var segPath = reconstructPath(res.prev, prevN, targetN);
+        totalUnits += (res.dist[targetN] || 0);
+        for (var k = 1; k < segPath.length; k++) routeNodes.push(segPath[k]);
+        prevN = targetN;
+      }
+      var endRes = getDist(prevN);
+      var tailPath = reconstructPath(endRes.prev, prevN, endNode);
+      totalUnits += (endRes.dist[endNode] || 0);
+      for (var m = 1; m < tailPath.length; m++) routeNodes.push(tailPath[m]);
+
+      var polyline = routeNodes.map(function (nid) {
+        var n = nodeMap[nid];
+        return n ? [n.x, n.y] : null;
+      }).filter(Boolean);
+
+      var metersPerUnit = (pack.canvas && pack.canvas.meters_per_unit) || 0.12;
+      return {
+        entrance: entrance,
+        checkout: checkout,
+        ordered: ordered,
+        polyline: polyline,
+        distanceMeters: Math.round(totalUnits * metersPerUnit),
+      };
+    }
+
+    function svgEl(tag, attrs, text) {
+      var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      if (attrs) {
+        Object.keys(attrs).forEach(function (k) {
+          if (attrs[k] !== undefined && attrs[k] !== null) el.setAttribute(k, String(attrs[k]));
+        });
+      }
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    function renderEntranceButtons(pack) {
+      var wrap = document.getElementById('entrance-switcher');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      (pack.entrances || []).forEach(function (ent) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'seg-btn' + (ent.id === state.entranceId ? ' is-active' : '');
+        btn.textContent = ent.short_label || ent.label || ent.id;
+        btn.addEventListener('click', function () {
+          state.entranceId = ent.id;
+          render();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderBatchTabs(allItems) {
+      var wrap = document.getElementById('batch-filter-tabs');
+      if (!wrap) return;
+      if (state.mode !== 'batch') {
+        wrap.hidden = true;
+        return;
+      }
+      wrap.hidden = false;
+      wrap.innerHTML = '';
+      var counts = { ALL: { done: 0, total: 0 }, A: { done: 0, total: 0 }, B: { done: 0, total: 0 }, C: { done: 0, total: 0 } };
+      allItems.forEach(function (it) {
+        var done = !!state.checked[it.id];
+        counts.ALL.total++;
+        if (done) counts.ALL.done++;
+        if (counts[it.order]) {
+          counts[it.order].total++;
+          if (done) counts[it.order].done++;
+        }
+      });
+
+      ['ALL', 'A', 'B', 'C'].forEach(function (key) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'batch-tab' + (state.orderFilter === key ? ' is-active' : '');
+        if (key === 'ALL') {
+          btn.textContent = 'All (' + counts.ALL.done + '/' + counts.ALL.total + ')';
+        } else {
+          var meta = ORDER_META[key];
+          btn.innerHTML =
+            '<span class="ord-dot" style="background:' + meta.color + '"></span>' +
+            key + ' · ' + meta.slot + ' (' + counts[key].done + '/' + counts[key].total + ')';
+        }
+        btn.addEventListener('click', function () {
+          state.orderFilter = key;
+          render();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderMap(pack, route) {
+      var svg = document.getElementById('store-map-svg');
+      if (!svg) return;
+      var w = (pack.canvas && pack.canvas.width) || 1000;
+      var h = (pack.canvas && pack.canvas.height) || 720;
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      svg.innerHTML = '';
+
+      // Footprint
+      var fp = pack.canvas && pack.canvas.footprint;
+      if (Array.isArray(fp) && fp.length >= 3) {
+        var pts = fp.map(function (p) { return p[0] + ',' + p[1]; }).join(' ');
+        svg.appendChild(svgEl('polygon', {
+          points: pts,
+          fill: '#0f1623',
+          stroke: '#2b3952',
+          'stroke-width': 2.5,
+          rx: 12,
+        }));
+      }
+
+      // Concourses
+      (pack.concourse_overlays || []).forEach(function (c) {
+        svg.appendChild(svgEl('rect', {
+          x: c.x, y: c.y, width: c.w, height: c.h,
+          fill: 'rgba(148, 163, 184, 0.08)',
+          rx: 4,
+        }));
+      });
+
+      // Zones
+      var palette = pack.zone_palette || {};
+      (pack.zones || []).forEach(function (z) {
+        var zp = palette[z.zone_key] || {};
+        var fill = zp.fill || '#334155';
+        var isVolatile = !!z.volatile;
+        if (Array.isArray(z.polygon) && z.polygon.length >= 3) {
+          var zpts = z.polygon.map(function (p) { return p[0] + ',' + p[1]; }).join(' ');
+          svg.appendChild(svgEl('polygon', {
+            points: zpts,
+            fill: fill,
+            'fill-opacity': 0.16,
+            stroke: fill,
+            'stroke-opacity': 0.45,
+            'stroke-width': isVolatile ? 2 : 1.2,
+            'stroke-dasharray': isVolatile ? '5 3' : null,
+          }));
+        } else {
+          svg.appendChild(svgEl('rect', {
+            x: z.x, y: z.y, width: z.w, height: z.h, rx: 5,
+            fill: fill,
+            'fill-opacity': isVolatile ? 0.24 : 0.14,
+            stroke: fill,
+            'stroke-opacity': isVolatile ? 0.85 : 0.42,
+            'stroke-width': isVolatile ? 2 : 1.1,
+            'stroke-dasharray': isVolatile ? '5 3' : null,
+          }));
+        }
+        var cx = z.x + z.w / 2;
+        var cy = z.y + z.h / 2;
+        var lbl = String(z.name || '');
+        if (lbl.length > 0 && z.w >= 16 && z.h >= 16) {
+          var shortLbl = lbl.length > 14 ? lbl.slice(0, 12) + '…' : lbl;
+          var fontSize = z.w < 44 ? 9.5 : 11;
+          svg.appendChild(svgEl('text', {
+            x: cx, y: cy + 3.5,
+            'text-anchor': 'middle',
+            fill: isVolatile ? '#fbbf24' : '#cbd5e1',
+            'font-size': fontSize,
+            'font-family': 'JetBrains Mono, monospace',
+            'font-weight': isVolatile ? '700' : '500',
+            'pointer-events': 'none',
+          }, isVolatile ? '↻ ' + shortLbl : shortLbl));
+        }
+      });
+
+      // Route polyline
+      if (route.polyline.length >= 2) {
+        var dAttr = route.polyline.map(function (pt, idx) {
+          return (idx === 0 ? 'M ' : 'L ') + pt[0].toFixed(1) + ' ' + pt[1].toFixed(1);
+        }).join(' ');
+        svg.appendChild(svgEl('path', {
+          d: dAttr,
+          fill: 'none',
+          stroke: '#38bdf8',
+          'stroke-width': 5,
+          'stroke-opacity': 0.22,
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+        }));
+        svg.appendChild(svgEl('path', {
+          d: dAttr,
+          fill: 'none',
+          stroke: '#38bdf8',
+          'stroke-width': 2.6,
+          'stroke-dasharray': '8 6',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          class: 'route-path-anim',
+        }));
+      }
+
+      // Entrances & Checkout badges
+      (pack.entrances || []).forEach(function (ent) {
+        var active = ent.id === state.entranceId;
+        var g = svgEl('g', {});
+        g.appendChild(svgEl('circle', {
+          cx: ent.x, cy: ent.y, r: active ? 13 : 9,
+          fill: active ? '#10b981' : '#1e293b',
+          stroke: active ? '#a7f3d0' : '#64748b',
+          'stroke-width': 2,
+        }));
+        g.appendChild(svgEl('text', {
+          x: ent.x, y: ent.y + 4,
+          'text-anchor': 'middle',
+          fill: active ? '#052e16' : '#cbd5e1',
+          'font-size': 10,
+          'font-weight': '700',
+          'font-family': 'JetBrains Mono, monospace',
+        }, 'IN'));
+        svg.appendChild(g);
+      });
+
+      if (route.checkout) {
+        var co = route.checkout;
+        var gco = svgEl('g', {});
+        gco.appendChild(svgEl('rect', {
+          x: co.x - 36, y: co.y - 12, width: 72, height: 24, rx: 6,
+          fill: '#1e293b', stroke: '#94a3b8', 'stroke-width': 1.5,
+        }));
+        gco.appendChild(svgEl('text', {
+          x: co.x, y: co.y + 4,
+          'text-anchor': 'middle',
+          fill: '#f8fafc',
+          'font-size': 9.5,
+          'font-weight': '700',
+          'font-family': 'JetBrains Mono, monospace',
+        }, 'CHECKOUT'));
+        svg.appendChild(gco);
+      }
+
+      // Item stop pins
+      route.ordered.forEach(function (it, idx) {
+        var done = !!state.checked[it.id];
+        var coldColor = it.coldTier === 2 ? '#38bdf8' : it.coldTier === 1 ? '#f59e0b' : '#22c55e';
+        var fillColor = state.mode === 'batch' && ORDER_META[it.order] ? ORDER_META[it.order].color : coldColor;
+
+        var g = svgEl('g', { style: 'cursor:pointer;' });
+        g.addEventListener('click', function () {
+          state.checked[it.id] = !state.checked[it.id];
+          render();
+        });
+        g.appendChild(svgEl('circle', {
+          cx: it.x, cy: it.y, r: done ? 9 : 13,
+          fill: done ? '#1e293b' : fillColor,
+          stroke: done ? '#475569' : '#0b1120',
+          'stroke-width': 2.2,
+          opacity: done ? 0.55 : 1,
+        }));
+        g.appendChild(svgEl('text', {
+          x: it.x, y: it.y + 4,
+          'text-anchor': 'middle',
+          fill: done ? '#94a3b8' : '#0b1120',
+          'font-size': 10.5,
+          'font-weight': '800',
+          'font-family': 'JetBrains Mono, monospace',
+        }, done ? '✓' : String(idx + 1)));
+        svg.appendChild(g);
+      });
+    }
+
+    function renderList(route) {
+      var listEl = document.getElementById('route-stop-list');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      var visible = route.ordered.filter(function (it) {
+        if (state.mode !== 'batch' || state.orderFilter === 'ALL') return true;
+        return it.order === state.orderFilter;
+      });
+
+      visible.forEach(function (it) {
+        var globalIdx = route.ordered.indexOf(it) + 1;
+        var done = !!state.checked[it.id];
+        var li = document.createElement('li');
+        li.className = 'stop-row' + (done ? ' is-done' : '');
+
+        var tierLabel = it.coldTier === 2 ? 'Frozen' : it.coldTier === 1 ? 'Cold' : 'Dry';
+        var tierClass = it.coldTier === 2 ? 'tier-frozen' : it.coldTier === 1 ? 'tier-cold' : 'tier-dry';
+        var orderPill = '';
+        if (state.mode === 'batch' && ORDER_META[it.order]) {
+          var om = ORDER_META[it.order];
+          orderPill = '<span class="order-pill mono" style="color:' + om.color + ';background:' + om.bg + ';border-color:' + om.border + '">' + om.label + ' · ' + om.slot + '</span>';
+        }
+
+        li.innerHTML =
+          '<button type="button" class="stop-btn" aria-pressed="' + String(done) + '">' +
+            '<span class="stop-num mono">' + (done ? '✓' : globalIdx) + '</span>' +
+            '<span class="stop-main">' +
+              '<span class="stop-top">' +
+                '<strong class="stop-name">' + (it.qty > 1 ? '<span class="qty-badge mono">' + it.qty + '×</span> ' : '') + it.name + '</strong>' +
+                orderPill +
+              '</span>' +
+              '<span class="stop-meta mono">' +
+                '<span>' + it.source + '</span>' +
+                '<span class="tier-tag ' + tierClass + '">' + tierLabel + '</span>' +
+              '</span>' +
+            '</span>' +
+          '</button>';
+
+        li.querySelector('button').addEventListener('click', function () {
+          state.checked[it.id] = !state.checked[it.id];
+          render();
+        });
+        listEl.appendChild(li);
+      });
+    }
+
+    function render() {
+      var pack = PACKS[state.storeSlug];
+      if (!pack) return;
+      var validEnt = (pack.entrances || []).some(function (e) { return e.id === state.entranceId; });
+      if (!validEnt) state.entranceId = pack.default_entrance_id || (pack.entrances[0] && pack.entrances[0].id);
+
+      var items = state.itemsByStore[state.storeSlug] || [];
+      var activeItems = items.filter(function (it) { return !state.checked[it.id]; });
+      var route = solveColdChainRoute(pack, state.entranceId, items);
+      var activeRoute = solveColdChainRoute(pack, state.entranceId, activeItems);
+
+      document.querySelectorAll('#store-switcher .seg-btn').forEach(function (b) {
+        b.classList.toggle('is-active', b.getAttribute('data-store') === state.storeSlug);
+      });
+      document.querySelectorAll('#mode-switcher .seg-btn').forEach(function (b) {
+        b.classList.toggle('is-active', b.getAttribute('data-mode') === state.mode);
+      });
+
+      renderEntranceButtons(pack);
+      renderBatchTabs(items);
+      renderMap(pack, {
+        entrance: route.entrance,
+        checkout: route.checkout,
+        ordered: route.ordered,
+        polyline: activeItems.length > 0 ? activeRoute.polyline : route.polyline,
+        distanceMeters: activeItems.length > 0 ? activeRoute.distanceMeters : 0,
+      });
+      renderList(route);
+
+      var mDist = document.getElementById('metric-distance');
+      var mStops = document.getElementById('metric-stops');
+      var mFid = document.getElementById('metric-fidelity');
+      var mTitle = document.getElementById('map-store-title');
+      var mMeta = document.getElementById('map-pack-meta');
+      var listHeading = document.getElementById('list-heading');
+      var apiCallout = document.getElementById('api-source-callout');
+
+      if (mDist) mDist.textContent = 'Remaining: ' + (activeItems.length > 0 ? activeRoute.distanceMeters : 0) + ' m';
+      if (mStops) mStops.textContent = 'Remaining: ' + activeItems.length + '/' + items.length;
+      if (mFid) mFid.textContent = 'Pack: ' + (pack.map_fidelity || 'parametric');
+      if (mTitle) mTitle.textContent = pack.name + ' · ' + (pack.address || '');
+      if (mMeta) mMeta.textContent = 'StorePack v2 · ' + (pack.zones || []).length + ' zones · ' + (pack.nodes || []).length + ' nodes';
+      if (listHeading) listHeading.textContent = state.mode === 'batch' ? 'Unified A/B/C Batch Route' : 'Single-Trip Cold-Chain Route';
+
+      if (apiCallout) {
+        if (state.storeSlug === 'kroger-metro-market-west') {
+          apiCallout.innerHTML = 'Live Kroger Public API (<code>product.compact</code>) maps <code>aisleLocations[]</code> (aisle, L/R side, bay, shelf) with ≤15 min in-memory cache.';
+        } else if (state.storeSlug === 'aldi-madison-west') {
+          apiCallout.innerHTML = 'ALDI parametric template models Aisle 3 (<strong>ALDI Finds</strong>) as a high-volatility rotating zone (<code>half_life_days: 21</code>).';
+        } else {
+          apiCallout.innerHTML = 'Surveyed Woodman\'s Madison West StorePack v2 preserves 50 zones, 73 aisle segments, and bay-range rules (isolated to this store).';
+        }
+      }
+    }
+
+    document.querySelectorAll('#store-switcher .seg-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.storeSlug = btn.getAttribute('data-store');
+        state.orderFilter = 'ALL';
+        render();
+      });
+    });
+
+    document.querySelectorAll('#mode-switcher .seg-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.mode = btn.getAttribute('data-mode');
+        state.orderFilter = 'ALL';
+        render();
+      });
+    });
+
+    var btnAdd = document.getElementById('btn-add-item');
+    if (btnAdd) {
+      btnAdd.addEventListener('click', function () {
+        var extras = EXTRA_ITEMS[state.storeSlug] || [];
+        var idx = state.extraIdx[state.storeSlug] || 0;
+        if (idx >= extras.length) return;
+        var next = Object.assign({ id: state.storeSlug + '_extra_' + idx }, extras[idx]);
+        state.itemsByStore[state.storeSlug].push(next);
+        state.extraIdx[state.storeSlug] = idx + 1;
+        render();
+      });
+    }
+
+    var btnReset = document.getElementById('btn-reset-demo');
+    if (btnReset) {
+      btnReset.addEventListener('click', function () {
+        state.checked = {};
+        state.orderFilter = 'ALL';
+        Object.keys(SAMPLE_ITEMS).forEach(function (slug) {
+          state.itemsByStore[slug] = SAMPLE_ITEMS[slug].map(function (it) { return Object.assign({}, it); });
+          state.extraIdx[slug] = 0;
+        });
+        render();
+      });
+    }
+
+    render();
+  })();
+</script>
+
+<style>
+  .section-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .demo-panel,
+  .flow-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .panel-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .panel-title {
+    font-size: 1.25rem;
+    margin-top: 0.25rem;
+  }
+
+  .metrics-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .metric-pill {
+    font-size: 0.74rem;
+    padding: 0.32rem 0.65rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+    background: var(--bg-canvas);
+  }
+
+  .metric-pill.is-accent {
+    border-color: var(--border-accent);
+    color: var(--accent);
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .control-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .control-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .seg-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .seg-btn {
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.36rem 0.72rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 140ms ease;
+  }
+
+  .seg-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--border-accent);
+  }
+
+  .seg-btn.is-active {
+    background: var(--accent);
+    color: #08101c;
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+
+  .demo-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+
+  .map-card,
+  .list-card {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .map-card-head,
+  .map-card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .map-card-head {
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .map-card-foot {
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin: 0 4px 0 10px;
+    vertical-align: middle;
+  }
+
+  .dot-dry { background: #22c55e; }
+  .dot-cold { background: #f59e0b; }
+  .dot-frozen { background: #38bdf8; }
+
+  .map-svg-wrap {
+    flex: 1;
+    padding: 0.65rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #090e18;
+    min-height: 360px;
+  }
+
+  #store-map-svg {
+    width: 100%;
+    height: auto;
+    max-height: 470px;
+    display: block;
+  }
+
+  @keyframes dashFlow {
+    to {
+      stroke-dashoffset: -28;
+    }
+  }
+
+  :global(.route-path-anim) {
+    animation: dashFlow 1.4s linear infinite;
+  }
+
+  .list-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 0.95rem 0.65rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .list-title {
+    font-size: 1rem;
+    margin-top: 0.15rem;
+  }
+
+  .list-actions {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .btn-xs {
+    font-size: 0.72rem;
+    padding: 0.3rem 0.6rem;
+  }
+
+  .batch-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid var(--border-hairline);
+    background: rgba(255, 255, 255, 0.015);
+  }
+
+  :global(.batch-tab) {
+    font-size: 0.69rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  :global(.batch-tab.is-active) {
+    border-color: var(--border-accent);
+    color: var(--text-primary);
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  :global(.ord-dot) {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .stop-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.55rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+    max-height: 390px;
+    overflow-y: auto;
+  }
+
+  :global(.stop-row) {
+    margin: 0;
+  }
+
+  :global(.stop-btn) {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-hairline);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: border-color 140ms ease, opacity 140ms ease;
+  }
+
+  :global(.stop-btn:hover) {
+    border-color: var(--border-accent);
+  }
+
+  :global(.stop-row.is-done .stop-btn) {
+    opacity: 0.52;
+  }
+
+  :global(.stop-row.is-done .stop-name) {
+    text-decoration: line-through;
+  }
+
+  :global(.stop-num) {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    border: 1px solid var(--border-accent);
+  }
+
+  :global(.stop-main) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  :global(.stop-top) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  :global(.stop-name) {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  :global(.qty-badge) {
+    font-size: 0.72rem;
+    padding: 0.08rem 0.35rem;
+    border-radius: 4px;
+    background: rgba(148, 163, 184, 0.18);
+    color: var(--text-primary);
+  }
+
+  :global(.order-pill) {
+    font-size: 0.66rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+
+  :global(.stop-meta) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+    font-size: 0.69rem;
+    color: var(--text-muted);
+  }
+
+  :global(.tier-tag) {
+    font-size: 0.64rem;
+    padding: 0.08rem 0.4rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  :global(.tier-dry) { color: #4ade80; background: rgba(34, 197, 94, 0.12); }
+  :global(.tier-cold) { color: #fbbf24; background: rgba(245, 158, 11, 0.12); }
+  :global(.tier-frozen) { color: #38bdf8; background: rgba(56, 189, 248, 0.14); }
+
+  .list-card-foot {
+    padding: 0.65rem 0.9rem;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-hairline);
+    line-height: 1.45;
+  }
+
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .flow-step {
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-canvas);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .flow-num {
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  .flow-step h3 {
+    font-size: 0.98rem;
+  }
+
+  .flow-step p {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 960px) {
+    .demo-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .flow-steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .flow-steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

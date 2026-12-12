@@ -1,0 +1,6994 @@
+{
+  "schema_version": 2,
+  "store_slug": "woodmans-madison-west",
+  "chain_slug": "woodmans",
+  "name": "Woodman's Food Market \u2014 Madison West",
+  "short_name": "Woodman's West",
+  "address": "725 S. Gammon Rd., Madison, WI 53719",
+  "lat": 43.0532,
+  "lon": -89.5037,
+  "map_fidelity": "surveyed",
+  "pack_version": "2.0.0",
+  "default_entrance_id": "produce",
+  "canvas": {
+    "width": 1000,
+    "height": 700,
+    "meters_per_unit": 0.14,
+    "footprint": [
+      [
+        16.0,
+        46.0
+      ],
+      [
+        972.0,
+        46.0
+      ],
+      [
+        972.0,
+        678.0
+      ],
+      [
+        16.0,
+        678.0
+      ]
+    ]
+  },
+  "concourse_overlays": [
+    {
+      "id": "concourse_north",
+      "label": "NORTH CONCOURSE",
+      "x": 26.0,
+      "y": 168.0,
+      "w": 936.0,
+      "h": 14.0
+    },
+    {
+      "id": "concourse_mid",
+      "label": "MID CONCOURSE",
+      "x": 26.0,
+      "y": 464.0,
+      "w": 936.0,
+      "h": 28.0
+    }
+  ],
+  "entrances": [
+    {
+      "id": "produce",
+      "label": "Produce Entrance",
+      "short_label": "Produce",
+      "node_id": "entrance_produce",
+      "x": 844.0,
+      "y": 648.0
+    },
+    {
+      "id": "liquor",
+      "label": "Liquor Entrance",
+      "short_label": "Liquor",
+      "node_id": "entrance_liquor",
+      "x": 73.0,
+      "y": 648.0
+    }
+  ],
+  "checkouts": [
+    {
+      "id": "checkout_center",
+      "label": "Main Checkouts",
+      "node_id": "checkout_center",
+      "x": 580.0,
+      "y": 585.0
+    },
+    {
+      "id": "checkout_east",
+      "label": "East Self-Checkout",
+      "node_id": "checkout_east",
+      "x": 785.0,
+      "y": 585.0
+    },
+    {
+      "id": "checkout_west",
+      "label": "West Self-Checkout",
+      "node_id": "checkout_west",
+      "x": 410.0,
+      "y": 585.0
+    }
+  ],
+  "zone_palette": {
+    "produce": {
+      "label": "Produce",
+      "cold_tier": 0,
+      "fill": "#22c55e",
+      "stroke": "#15803d",
+      "half_life_days": 365
+    },
+    "bakery": {
+      "label": "Bakery",
+      "cold_tier": 0,
+      "fill": "#f59e0b",
+      "stroke": "#b45309",
+      "half_life_days": 365
+    },
+    "dry": {
+      "label": "Dry Grocery",
+      "cold_tier": 0,
+      "fill": "#94a3b8",
+      "stroke": "#475569",
+      "half_life_days": 180
+    },
+    "grocery": {
+      "label": "Grocery",
+      "cold_tier": 0,
+      "fill": "#94a3b8",
+      "stroke": "#475569",
+      "half_life_days": 180
+    },
+    "chips": {
+      "label": "Chips & Snacks",
+      "cold_tier": 0,
+      "fill": "#fb923c",
+      "stroke": "#c2410c",
+      "half_life_days": 180
+    },
+    "haba": {
+      "label": "Health & Beauty",
+      "cold_tier": 0,
+      "fill": "#a855f7",
+      "stroke": "#7e22ce",
+      "half_life_days": 180
+    },
+    "candy": {
+      "label": "Candy",
+      "cold_tier": 0,
+      "fill": "#d946ef",
+      "stroke": "#a21caf",
+      "half_life_days": 180
+    },
+    "pharmacy": {
+      "label": "Pharmacy",
+      "cold_tier": 0,
+      "fill": "#14b8a6",
+      "stroke": "#0f766e",
+      "half_life_days": 365
+    },
+    "dairy": {
+      "label": "Dairy & Cheese",
+      "cold_tier": 1,
+      "fill": "#3b82f6",
+      "stroke": "#1d4ed8",
+      "half_life_days": 365
+    },
+    "meat": {
+      "label": "Meat & Seafood",
+      "cold_tier": 1,
+      "fill": "#f43f5e",
+      "stroke": "#be123c",
+      "half_life_days": 365
+    },
+    "deli": {
+      "label": "Deli",
+      "cold_tier": 1,
+      "fill": "#fb7185",
+      "stroke": "#be123c",
+      "half_life_days": 365
+    },
+    "frozen": {
+      "label": "Frozen",
+      "cold_tier": 2,
+      "fill": "#38bdf8",
+      "stroke": "#0284c7",
+      "half_life_days": 365
+    },
+    "liquor": {
+      "label": "Liquor & Wine",
+      "cold_tier": 0,
+      "fill": "#6366f1",
+      "stroke": "#4338ca",
+      "half_life_days": 365
+    },
+    "soda": {
+      "label": "Soda & Water",
+      "cold_tier": 0,
+      "fill": "#0ea5e9",
+      "stroke": "#0369a1",
+      "half_life_days": 180
+    },
+    "pet": {
+      "label": "Pet Supplies",
+      "cold_tier": 0,
+      "fill": "#eab308",
+      "stroke": "#a16207",
+      "half_life_days": 180
+    },
+    "aldi_finds": {
+      "label": "ALDI Finds",
+      "cold_tier": 0,
+      "fill": "#f97316",
+      "stroke": "#c2410c",
+      "half_life_days": 21
+    },
+    "seasonal": {
+      "label": "Seasonal",
+      "cold_tier": 0,
+      "fill": "#f97316",
+      "stroke": "#c2410c",
+      "half_life_days": 21
+    },
+    "checkout": {
+      "label": "Checkout",
+      "cold_tier": 0,
+      "fill": "#64748b",
+      "stroke": "#334155",
+      "half_life_days": 365
+    },
+    "service": {
+      "label": "Service",
+      "cold_tier": 0,
+      "fill": "#cbd5e1",
+      "stroke": "#64748b",
+      "half_life_days": 365
+    },
+    "entrance": {
+      "label": "Entrance",
+      "cold_tier": 0,
+      "fill": "#16a34a",
+      "stroke": "#15803d",
+      "half_life_days": 365
+    }
+  },
+  "zones": [
+    {
+      "id": "dairy",
+      "name": "DAIRY",
+      "label": "DAIRY",
+      "sublabel": "Milk, Cheese, Yogurt, Eggs",
+      "category": "Dairy",
+      "zone_key": "dairy",
+      "color_key": "dairy",
+      "x": 203.4,
+      "y": 61.9,
+      "w": 348.9,
+      "h": 75.0,
+      "polygon": null,
+      "node_id": "zone_dairy",
+      "pick_target": {
+        "aisle": "DAIRY",
+        "department": "Dairy",
+        "zone_key": "dairy"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "meat",
+      "name": "MEAT",
+      "label": "MEAT",
+      "sublabel": "Meat, Seafood & Deli",
+      "category": "Meat",
+      "zone_key": "meat",
+      "color_key": "meat",
+      "x": 552.1,
+      "y": 61.9,
+      "w": 347.9,
+      "h": 75.0,
+      "polygon": null,
+      "node_id": "zone_meat",
+      "pick_target": {
+        "aisle": "MEAT",
+        "department": "Meat",
+        "zone_key": "meat"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "deli",
+      "name": "DELI",
+      "label": "DELI",
+      "sublabel": "Prepared & Sliced",
+      "category": "Deli",
+      "zone_key": "meat",
+      "color_key": "meat",
+      "x": 825.0,
+      "y": 61.9,
+      "w": 75.0,
+      "h": 75.0,
+      "polygon": null,
+      "node_id": "zone_deli",
+      "pick_target": {
+        "aisle": "DELI",
+        "department": "Deli",
+        "zone_key": "meat"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "chip_wall",
+      "name": "CHIP WALL",
+      "label": "CHIP WALL",
+      "sublabel": "Potato Chips, Pretzels, Tortilla Chips",
+      "category": "Chips",
+      "zone_key": "chips",
+      "color_key": "chips",
+      "x": 330.5,
+      "y": 136.7,
+      "w": 494.3,
+      "h": 30.1,
+      "polygon": null,
+      "node_id": "zone_chip_wall",
+      "pick_target": {
+        "aisle": "CHIP WALL",
+        "department": "Chips",
+        "zone_key": "chips"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180
+    },
+    {
+      "id": "frozen",
+      "name": "FROZEN FOODS",
+      "label": "FROZEN FOODS",
+      "sublabel": "Aisles 21\u201324",
+      "category": "Frozen",
+      "zone_key": "frozen",
+      "color_key": "frozen",
+      "x": 203.4,
+      "y": 136.7,
+      "w": 87.3,
+      "h": 399.0,
+      "polygon": null,
+      "node_id": "zone_frozen",
+      "pick_target": {
+        "aisle": "FROZEN FOOD",
+        "department": "Frozen",
+        "zone_key": "frozen"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "ice_cream",
+      "name": "ICE CREAM",
+      "label": "ICE CREAM",
+      "sublabel": "Aisle 24 & Ice",
+      "category": "Frozen",
+      "zone_key": "frozen",
+      "color_key": "frozen",
+      "x": 203.4,
+      "y": 445.9,
+      "w": 44.9,
+      "h": 30.1,
+      "polygon": null,
+      "node_id": "zone_ice_cream",
+      "pick_target": {
+        "aisle": "ICE CREAM",
+        "department": "Frozen",
+        "zone_key": "frozen"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "produce",
+      "name": "PRODUCE",
+      "label": "PRODUCE",
+      "sublabel": "Fresh Fruits, Veggies & Tofu",
+      "category": "Produce",
+      "zone_key": "produce",
+      "color_key": "produce",
+      "x": 875.9,
+      "y": 166.7,
+      "w": 82.4,
+      "h": 279.4,
+      "polygon": null,
+      "node_id": "zone_produce",
+      "pick_target": {
+        "aisle": "PRODUCE",
+        "department": "Produce",
+        "zone_key": "produce"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "bakery",
+      "name": "BAKERY",
+      "label": "BAKERY",
+      "sublabel": "Bread & Fresh Baked",
+      "category": "Bakery",
+      "zone_key": "bakery",
+      "color_key": "bakery",
+      "x": 875.9,
+      "y": 475.8,
+      "w": 82.4,
+      "h": 75.0,
+      "polygon": null,
+      "node_id": "zone_bakery",
+      "pick_target": {
+        "aisle": "BAKERY",
+        "department": "Bakery",
+        "zone_key": "bakery"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "liquor",
+      "name": "LIQUOR",
+      "label": "LIQUOR",
+      "sublabel": "Aisles 26\u201327, 29 & Wine/Beer",
+      "category": "Liquor & Mixers",
+      "zone_key": "liquor",
+      "color_key": "liquor",
+      "x": 28.1,
+      "y": 445.9,
+      "w": 68.9,
+      "h": 179.7,
+      "polygon": null,
+      "node_id": "zone_liquor",
+      "pick_target": {
+        "aisle": "LIQUOR",
+        "department": "Liquor & Mixers",
+        "zone_key": "liquor"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "pet",
+      "name": "PET FOOD",
+      "label": "PET FOOD",
+      "sublabel": "Pet Supplies",
+      "category": "Pet",
+      "zone_key": "pet",
+      "color_key": "pet",
+      "x": 108.1,
+      "y": 445.9,
+      "w": 80.1,
+      "h": 90.0,
+      "polygon": null,
+      "node_id": "zone_pet",
+      "pick_target": {
+        "aisle": "PET",
+        "department": "Pet Food",
+        "zone_key": "pet"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180
+    },
+    {
+      "id": "charcoal",
+      "name": "CHARCOAL",
+      "label": "CHARCOAL",
+      "category": "Seasonal",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "x": 203.4,
+      "y": 565.6,
+      "w": 22.5,
+      "h": 60.0,
+      "polygon": null,
+      "node_id": "zone_charcoal",
+      "pick_target": {
+        "aisle": "CHARCOAL",
+        "department": "Seasonal",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180
+    },
+    {
+      "id": "soda_water",
+      "name": "SODA & WATER",
+      "label": "SODA & WATER",
+      "sublabel": "Aisles 28, 30 & Drink Mixes",
+      "category": "Beverages",
+      "zone_key": "soda",
+      "color_key": "soda",
+      "x": 225.7,
+      "y": 565.6,
+      "w": 156.9,
+      "h": 60.0,
+      "polygon": null,
+      "node_id": "zone_soda",
+      "pick_target": {
+        "aisle": "SODA",
+        "department": "Soda & Water",
+        "zone_key": "soda"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180
+    },
+    {
+      "id": "haba_west",
+      "name": "HABA (V\u2013Z)",
+      "label": "HABA (V\u2013Z)",
+      "category": "Health, Beauty & Candy",
+      "zone_key": "haba",
+      "color_key": "haba",
+      "x": 302.0,
+      "y": 495.0,
+      "w": 108.0,
+      "h": 55.0,
+      "polygon": null,
+      "node_id": "aisle_V_front",
+      "pick_target": {
+        "aisle": "V",
+        "department": "Health & Beauty",
+        "zone_key": "haba"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180
+    },
+    {
+      "id": "health_beauty",
+      "name": "HEALTH & BEAUTY (F\u2013U)",
+      "label": "HEALTH & BEAUTY (F\u2013U)",
+      "category": "Health, Beauty & Candy",
+      "zone_key": "haba",
+      "color_key": "haba",
+      "x": 412.0,
+      "y": 495.0,
+      "w": 356.0,
+      "h": 55.0,
+      "polygon": null,
+      "node_id": "aisle_F_front",
+      "pick_target": {
+        "aisle": "F",
+        "department": "Health & Beauty",
+        "zone_key": "haba"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180
+    },
+    {
+      "id": "candy",
+      "name": "CANDY (A\u2013E)",
+      "label": "CANDY (A\u2013E)",
+      "category": "Health, Beauty & Candy",
+      "zone_key": "candy",
+      "color_key": "candy",
+      "x": 770.0,
+      "y": 495.0,
+      "w": 104.0,
+      "h": 55.0,
+      "polygon": null,
+      "node_id": "aisle_A_front",
+      "pick_target": {
+        "aisle": "A",
+        "department": "Candy",
+        "zone_key": "candy"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180
+    },
+    {
+      "id": "self_checkouts_pet",
+      "name": "SELF CHECKOUT",
+      "label": "SELF CHECKOUT",
+      "category": "Checkout",
+      "zone_key": "checkout",
+      "color_key": "checkout",
+      "x": 146.0,
+      "y": 565.6,
+      "w": 42.2,
+      "h": 60.0,
+      "polygon": null,
+      "node_id": "checkout_west",
+      "pick_target": null,
+      "pickable": false,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "self_checkouts_west",
+      "name": "SELF CHECKOUT",
+      "label": "SELF CHECKOUT",
+      "category": "Checkout",
+      "zone_key": "checkout",
+      "color_key": "checkout",
+      "x": 391.0,
+      "y": 565.6,
+      "w": 39.0,
+      "h": 60.0,
+      "polygon": null,
+      "node_id": "checkout_west",
+      "pick_target": null,
+      "pickable": false,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "checkouts",
+      "name": "CHECKOUTS",
+      "label": "CHECKOUTS",
+      "category": "Checkout",
+      "zone_key": "checkout",
+      "color_key": "checkout",
+      "x": 430.0,
+      "y": 565.6,
+      "w": 315.0,
+      "h": 34.0,
+      "polygon": null,
+      "node_id": "checkout_center",
+      "pick_target": null,
+      "pickable": false,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "self_checkouts_east",
+      "name": "SELF CHECKOUT",
+      "label": "SELF CHECKOUT",
+      "category": "Checkout",
+      "zone_key": "checkout",
+      "color_key": "checkout",
+      "x": 745.0,
+      "y": 565.6,
+      "w": 79.0,
+      "h": 34.0,
+      "polygon": null,
+      "node_id": "checkout_east",
+      "pick_target": null,
+      "pickable": false,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "customer_service",
+      "name": "CUSTOMER SERVICE",
+      "label": "CUSTOMER SERVICE",
+      "category": "Service",
+      "zone_key": "service",
+      "color_key": "service",
+      "x": 745.0,
+      "y": 610.0,
+      "w": 68.0,
+      "h": 32.0,
+      "polygon": null,
+      "node_id": "zone_customer_service",
+      "pick_target": null,
+      "pickable": false,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "restrooms_sw",
+      "name": "RESTROOMS",
+      "label": "RESTROOMS",
+      "category": "Service",
+      "zone_key": "service",
+      "color_key": "service",
+      "x": 225.7,
+      "y": 625.6,
+      "w": 72.0,
+      "h": 18.0,
+      "polygon": null,
+      "node_id": "front_sw_jct",
+      "pick_target": null,
+      "pickable": false,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "restrooms_east",
+      "name": "RESTROOMS",
+      "label": "RESTROOMS",
+      "category": "Service",
+      "zone_key": "service",
+      "color_key": "service",
+      "x": 875.9,
+      "y": 610.0,
+      "w": 82.4,
+      "h": 34.0,
+      "polygon": null,
+      "node_id": "zone_customer_service",
+      "pick_target": null,
+      "pickable": false,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "entrance_produce",
+      "name": "ENTER (PRODUCE)",
+      "label": "ENTER (PRODUCE)",
+      "category": "Entrance",
+      "zone_key": "entrance",
+      "color_key": "entrance",
+      "x": 815.0,
+      "y": 642.0,
+      "w": 58.0,
+      "h": 24.0,
+      "polygon": null,
+      "node_id": "entrance_produce",
+      "pick_target": null,
+      "pickable": false,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "entrance_liquor",
+      "name": "ENTER (LIQUOR)",
+      "label": "ENTER (LIQUOR)",
+      "category": "Entrance",
+      "zone_key": "entrance",
+      "color_key": "entrance",
+      "x": 44.0,
+      "y": 642.0,
+      "w": 58.0,
+      "h": 24.0,
+      "polygon": null,
+      "node_id": "entrance_liquor",
+      "pick_target": null,
+      "pickable": false,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "entrance_sw",
+      "name": "ENTER (SW)",
+      "label": "ENTER (SW)",
+      "category": "Entrance",
+      "zone_key": "entrance",
+      "color_key": "entrance",
+      "x": 180.0,
+      "y": 642.0,
+      "w": 54.0,
+      "h": 24.0,
+      "polygon": null,
+      "node_id": "entrance_sw",
+      "pick_target": null,
+      "pickable": false,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "entrance_center",
+      "name": "PARCEL PICK-UP",
+      "label": "PARCEL PICK-UP",
+      "category": "Entrance",
+      "zone_key": "entrance",
+      "color_key": "entrance",
+      "x": 488.0,
+      "y": 636.0,
+      "w": 118.0,
+      "h": 28.0,
+      "polygon": null,
+      "node_id": "entrance_center",
+      "pick_target": null,
+      "pickable": false,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "aisle_1",
+      "name": "1",
+      "label": "1",
+      "sublabel": "Baby",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "1",
+      "x": 840.9,
+      "y": 181.0,
+      "w": 19.8,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_1_front",
+      "pick_target": {
+        "aisle": "1",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_2",
+      "name": "2",
+      "label": "2",
+      "sublabel": "Towels & Tissue",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "2",
+      "x": 808.4,
+      "y": 181.0,
+      "w": 20.1,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_2_front",
+      "pick_target": {
+        "aisle": "2",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_3",
+      "name": "3",
+      "label": "3",
+      "sublabel": "Plastic Bags & Wraps",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "3",
+      "x": 773.0,
+      "y": 181.0,
+      "w": 21.5,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_3_front",
+      "pick_target": {
+        "aisle": "3",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_4",
+      "name": "4",
+      "label": "4",
+      "sublabel": "Condiments",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "4",
+      "x": 738.0,
+      "y": 181.0,
+      "w": 20.8,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_4_front",
+      "pick_target": {
+        "aisle": "4",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_5",
+      "name": "5",
+      "label": "5",
+      "sublabel": "Cookies & Snacks",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "5",
+      "x": 704.5,
+      "y": 181.0,
+      "w": 20.8,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_5_front",
+      "pick_target": {
+        "aisle": "5",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_6",
+      "name": "6",
+      "label": "6",
+      "sublabel": "Canned Fruit & Juice",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "6",
+      "x": 674.3,
+      "y": 181.0,
+      "w": 13.9,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_6_front",
+      "pick_target": {
+        "aisle": "6",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_7",
+      "name": "7",
+      "label": "7",
+      "sublabel": "Cereal",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "7",
+      "x": 651.9,
+      "y": 181.0,
+      "w": 13.9,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_7_front",
+      "pick_target": {
+        "aisle": "7",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_8",
+      "name": "8",
+      "label": "8",
+      "sublabel": "Breakfast, Canned Veg & Mac",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "8",
+      "x": 629.5,
+      "y": 181.0,
+      "w": 13.9,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_8_front",
+      "pick_target": {
+        "aisle": "8",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_9",
+      "name": "9",
+      "label": "9",
+      "sublabel": "Pasta, Sauces & Box Dinners",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "9",
+      "x": 607.2,
+      "y": 181.0,
+      "w": 13.8,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_9_front",
+      "pick_target": {
+        "aisle": "9",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_10",
+      "name": "10",
+      "label": "10",
+      "sublabel": "Soup & Canned Meat",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "10",
+      "x": 584.9,
+      "y": 181.0,
+      "w": 13.8,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_10_front",
+      "pick_target": {
+        "aisle": "10",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_11",
+      "name": "11",
+      "label": "11",
+      "sublabel": "Rice & International",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "11",
+      "x": 562.4,
+      "y": 181.0,
+      "w": 13.9,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_11_front",
+      "pick_target": {
+        "aisle": "11",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_12",
+      "name": "12",
+      "label": "12",
+      "sublabel": "International Foods",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "12",
+      "x": 540.0,
+      "y": 181.0,
+      "w": 13.9,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_12_front",
+      "pick_target": {
+        "aisle": "12",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_13",
+      "name": "13",
+      "label": "13",
+      "sublabel": "Baking",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "13",
+      "x": 517.6,
+      "y": 181.0,
+      "w": 13.9,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_13_front",
+      "pick_target": {
+        "aisle": "13",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_14",
+      "name": "14",
+      "label": "14",
+      "sublabel": "Baking & Spices",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "14",
+      "x": 495.3,
+      "y": 181.0,
+      "w": 13.8,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_14_front",
+      "pick_target": {
+        "aisle": "14",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_15",
+      "name": "15",
+      "label": "15",
+      "sublabel": "Coffee & Tea",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "15",
+      "x": 473.0,
+      "y": 181.0,
+      "w": 13.8,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_15_front",
+      "pick_target": {
+        "aisle": "15",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_16",
+      "name": "16",
+      "label": "16",
+      "sublabel": "Cleaning Supplies",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "16",
+      "x": 435.3,
+      "y": 181.0,
+      "w": 21.0,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_16_front",
+      "pick_target": {
+        "aisle": "16",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_17",
+      "name": "17",
+      "label": "17",
+      "sublabel": "Laundry",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "17",
+      "x": 401.4,
+      "y": 181.0,
+      "w": 21.0,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_17_front",
+      "pick_target": {
+        "aisle": "17",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_18",
+      "name": "18",
+      "label": "18",
+      "sublabel": "Natural & Organic",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "18",
+      "x": 367.6,
+      "y": 181.0,
+      "w": 19.7,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_18_front",
+      "pick_target": {
+        "aisle": "18",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_19",
+      "name": "19",
+      "label": "19",
+      "sublabel": "Natural & Diet Foods",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "19",
+      "x": 335.9,
+      "y": 181.0,
+      "w": 19.7,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_19_front",
+      "pick_target": {
+        "aisle": "19",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_20",
+      "name": "20",
+      "label": "20",
+      "sublabel": "Natural & Diet Foods",
+      "category": "Dry Grocery",
+      "zone_key": "dry",
+      "color_key": "dry",
+      "aisle": "20",
+      "x": 303.9,
+      "y": 181.0,
+      "w": 19.8,
+      "h": 281.0,
+      "polygon": null,
+      "node_id": "aisle_20_front",
+      "pick_target": {
+        "aisle": "20",
+        "department": "Dry Grocery",
+        "zone_key": "dry"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 180,
+      "side_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "aisle_21",
+      "name": "21",
+      "label": "21",
+      "sublabel": "Frozen",
+      "category": "Frozen",
+      "zone_key": "frozen",
+      "color_key": "frozen",
+      "aisle": "21",
+      "x": 270.5,
+      "y": 176.0,
+      "w": 17.0,
+      "h": 265.0,
+      "polygon": null,
+      "node_id": "aisle_21_front",
+      "pick_target": {
+        "aisle": "21",
+        "department": "Frozen",
+        "zone_key": "frozen"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "aisle_22",
+      "name": "22",
+      "label": "22",
+      "sublabel": "Frozen",
+      "category": "Frozen",
+      "zone_key": "frozen",
+      "color_key": "frozen",
+      "aisle": "22",
+      "x": 248.5,
+      "y": 176.0,
+      "w": 17.0,
+      "h": 265.0,
+      "polygon": null,
+      "node_id": "aisle_22_front",
+      "pick_target": {
+        "aisle": "22",
+        "department": "Frozen",
+        "zone_key": "frozen"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "aisle_23",
+      "name": "23",
+      "label": "23",
+      "sublabel": "Frozen",
+      "category": "Frozen",
+      "zone_key": "frozen",
+      "color_key": "frozen",
+      "aisle": "23",
+      "x": 226.5,
+      "y": 176.0,
+      "w": 17.0,
+      "h": 265.0,
+      "polygon": null,
+      "node_id": "aisle_23_front",
+      "pick_target": {
+        "aisle": "23",
+        "department": "Frozen",
+        "zone_key": "frozen"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 365
+    },
+    {
+      "id": "aisle_24",
+      "name": "24",
+      "label": "24",
+      "sublabel": "Frozen & Ice Cream",
+      "category": "Frozen",
+      "zone_key": "frozen",
+      "color_key": "frozen",
+      "aisle": "24",
+      "x": 205.5,
+      "y": 176.0,
+      "w": 17.0,
+      "h": 265.0,
+      "polygon": null,
+      "node_id": "aisle_24_front",
+      "pick_target": {
+        "aisle": "24",
+        "department": "Frozen",
+        "zone_key": "frozen"
+      },
+      "pickable": true,
+      "volatile": false,
+      "half_life_days": 365
+    }
+  ],
+  "aisle_segments": {
+    "1": {
+      "label": "Aisle 1 (Baby)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_1_front",
+        "aisle_1_mid",
+        "aisle_1_back"
+      ],
+      "front_node": "aisle_1_front",
+      "back_node": "aisle_1_back",
+      "mid_node": "aisle_1_mid",
+      "x1": 850.8,
+      "y1": 462.0,
+      "x2": 850.8,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "2": {
+      "label": "Aisle 2 (Towels & Tissue)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_2_front",
+        "aisle_2_mid",
+        "aisle_2_back"
+      ],
+      "front_node": "aisle_2_front",
+      "back_node": "aisle_2_back",
+      "mid_node": "aisle_2_mid",
+      "x1": 818.4,
+      "y1": 462.0,
+      "x2": 818.4,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "3": {
+      "label": "Aisle 3 (Plastic Bags & Wraps)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_3_front",
+        "aisle_3_mid",
+        "aisle_3_back"
+      ],
+      "front_node": "aisle_3_front",
+      "back_node": "aisle_3_back",
+      "mid_node": "aisle_3_mid",
+      "x1": 783.7,
+      "y1": 462.0,
+      "x2": 783.7,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "4": {
+      "label": "Aisle 4 (Condiments)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_4_front",
+        "aisle_4_mid",
+        "aisle_4_back"
+      ],
+      "front_node": "aisle_4_front",
+      "back_node": "aisle_4_back",
+      "mid_node": "aisle_4_mid",
+      "x1": 748.4,
+      "y1": 462.0,
+      "x2": 748.4,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "5": {
+      "label": "Aisle 5 (Cookies & Snacks)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_5_front",
+        "aisle_5_mid",
+        "aisle_5_back"
+      ],
+      "front_node": "aisle_5_front",
+      "back_node": "aisle_5_back",
+      "mid_node": "aisle_5_mid",
+      "x1": 714.9,
+      "y1": 462.0,
+      "x2": 714.9,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "6": {
+      "label": "Aisle 6 (Canned Fruit & Juice)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_6_front",
+        "aisle_6_mid",
+        "aisle_6_back"
+      ],
+      "front_node": "aisle_6_front",
+      "back_node": "aisle_6_back",
+      "mid_node": "aisle_6_mid",
+      "x1": 681.3,
+      "y1": 462.0,
+      "x2": 681.3,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "7": {
+      "label": "Aisle 7 (Cereal)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_7_front",
+        "aisle_7_mid",
+        "aisle_7_back"
+      ],
+      "front_node": "aisle_7_front",
+      "back_node": "aisle_7_back",
+      "mid_node": "aisle_7_mid",
+      "x1": 658.9,
+      "y1": 462.0,
+      "x2": 658.9,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "8": {
+      "label": "Aisle 8 (Breakfast, Canned Veg & Mac)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_8_front",
+        "aisle_8_mid",
+        "aisle_8_back"
+      ],
+      "front_node": "aisle_8_front",
+      "back_node": "aisle_8_back",
+      "mid_node": "aisle_8_mid",
+      "x1": 636.5,
+      "y1": 462.0,
+      "x2": 636.5,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "9": {
+      "label": "Aisle 9 (Pasta, Sauces & Box Dinners)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_9_front",
+        "aisle_9_mid",
+        "aisle_9_back"
+      ],
+      "front_node": "aisle_9_front",
+      "back_node": "aisle_9_back",
+      "mid_node": "aisle_9_mid",
+      "x1": 614.1,
+      "y1": 462.0,
+      "x2": 614.1,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "10": {
+      "label": "Aisle 10 (Soup & Canned Meat)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_10_front",
+        "aisle_10_mid",
+        "aisle_10_back"
+      ],
+      "front_node": "aisle_10_front",
+      "back_node": "aisle_10_back",
+      "mid_node": "aisle_10_mid",
+      "x1": 591.8,
+      "y1": 462.0,
+      "x2": 591.8,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "11": {
+      "label": "Aisle 11 (Rice & International)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_11_front",
+        "aisle_11_mid",
+        "aisle_11_back"
+      ],
+      "front_node": "aisle_11_front",
+      "back_node": "aisle_11_back",
+      "mid_node": "aisle_11_mid",
+      "x1": 569.4,
+      "y1": 462.0,
+      "x2": 569.4,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "12": {
+      "label": "Aisle 12 (International Foods)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_12_front",
+        "aisle_12_mid",
+        "aisle_12_back"
+      ],
+      "front_node": "aisle_12_front",
+      "back_node": "aisle_12_back",
+      "mid_node": "aisle_12_mid",
+      "x1": 547.0,
+      "y1": 462.0,
+      "x2": 547.0,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "13": {
+      "label": "Aisle 13 (Baking)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_13_front",
+        "aisle_13_mid",
+        "aisle_13_back"
+      ],
+      "front_node": "aisle_13_front",
+      "back_node": "aisle_13_back",
+      "mid_node": "aisle_13_mid",
+      "x1": 524.6,
+      "y1": 462.0,
+      "x2": 524.6,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "14": {
+      "label": "Aisle 14 (Baking & Spices)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_14_front",
+        "aisle_14_mid",
+        "aisle_14_back"
+      ],
+      "front_node": "aisle_14_front",
+      "back_node": "aisle_14_back",
+      "mid_node": "aisle_14_mid",
+      "x1": 502.2,
+      "y1": 462.0,
+      "x2": 502.2,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "15": {
+      "label": "Aisle 15 (Coffee & Tea)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_15_front",
+        "aisle_15_mid",
+        "aisle_15_back"
+      ],
+      "front_node": "aisle_15_front",
+      "back_node": "aisle_15_back",
+      "mid_node": "aisle_15_mid",
+      "x1": 479.9,
+      "y1": 462.0,
+      "x2": 479.9,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "16": {
+      "label": "Aisle 16 (Cleaning Supplies)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_16_front",
+        "aisle_16_mid",
+        "aisle_16_back"
+      ],
+      "front_node": "aisle_16_front",
+      "back_node": "aisle_16_back",
+      "mid_node": "aisle_16_mid",
+      "x1": 445.8,
+      "y1": 462.0,
+      "x2": 445.8,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "17": {
+      "label": "Aisle 17 (Laundry)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_17_front",
+        "aisle_17_mid",
+        "aisle_17_back"
+      ],
+      "front_node": "aisle_17_front",
+      "back_node": "aisle_17_back",
+      "mid_node": "aisle_17_mid",
+      "x1": 411.9,
+      "y1": 462.0,
+      "x2": 411.9,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "18": {
+      "label": "Aisle 18 (Natural & Organic)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_18_front",
+        "aisle_18_mid",
+        "aisle_18_back"
+      ],
+      "front_node": "aisle_18_front",
+      "back_node": "aisle_18_back",
+      "mid_node": "aisle_18_mid",
+      "x1": 377.5,
+      "y1": 462.0,
+      "x2": 377.5,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "19": {
+      "label": "Aisle 19 (Natural & Diet Foods)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_19_front",
+        "aisle_19_mid",
+        "aisle_19_back"
+      ],
+      "front_node": "aisle_19_front",
+      "back_node": "aisle_19_back",
+      "mid_node": "aisle_19_mid",
+      "x1": 345.8,
+      "y1": 462.0,
+      "x2": 345.8,
+      "y2": 184.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "20": {
+      "label": "Aisle 20 (Natural & Diet Foods)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "aisle_20_front",
+        "aisle_20_mid",
+        "aisle_20_back"
+      ],
+      "front_node": "aisle_20_front",
+      "back_node": "aisle_20_back",
+      "mid_node": "aisle_20_mid",
+      "x1": 313.8,
+      "y1": 462.0,
+      "x2": 313.8,
+      "y2": 184.0,
+      "max_bay": 40,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "21": {
+      "label": "Frozen Aisle 21",
+      "zone_key": "frozen",
+      "zone": "frozen",
+      "node_ids": [
+        "aisle_21_front",
+        "aisle_21_mid",
+        "aisle_21_back"
+      ],
+      "front_node": "aisle_21_front",
+      "back_node": "aisle_21_back",
+      "mid_node": "aisle_21_mid",
+      "x1": 279.0,
+      "y1": 442.0,
+      "x2": 279.0,
+      "y2": 184.0,
+      "max_bay": 60,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 365
+    },
+    "22": {
+      "label": "Frozen Aisle 22",
+      "zone_key": "frozen",
+      "zone": "frozen",
+      "node_ids": [
+        "aisle_22_front",
+        "aisle_22_mid",
+        "aisle_22_back"
+      ],
+      "front_node": "aisle_22_front",
+      "back_node": "aisle_22_back",
+      "mid_node": "aisle_22_mid",
+      "x1": 257.0,
+      "y1": 442.0,
+      "x2": 257.0,
+      "y2": 184.0,
+      "max_bay": 60,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 365
+    },
+    "23": {
+      "label": "Frozen Aisle 23",
+      "zone_key": "frozen",
+      "zone": "frozen",
+      "node_ids": [
+        "aisle_23_front",
+        "aisle_23_mid",
+        "aisle_23_back"
+      ],
+      "front_node": "aisle_23_front",
+      "back_node": "aisle_23_back",
+      "mid_node": "aisle_23_mid",
+      "x1": 235.0,
+      "y1": 442.0,
+      "x2": 235.0,
+      "y2": 184.0,
+      "max_bay": 60,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 365
+    },
+    "24": {
+      "label": "Frozen Aisle 24",
+      "zone_key": "frozen",
+      "zone": "frozen",
+      "node_ids": [
+        "aisle_24_front",
+        "aisle_24_mid",
+        "aisle_24_back"
+      ],
+      "front_node": "aisle_24_front",
+      "back_node": "aisle_24_back",
+      "mid_node": "aisle_24_mid",
+      "x1": 214.0,
+      "y1": 442.0,
+      "x2": 214.0,
+      "y2": 184.0,
+      "max_bay": 60,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 365
+    },
+    "25": {
+      "label": "Frozen Aisle 25",
+      "zone_key": "frozen",
+      "zone": "frozen",
+      "node_ids": [
+        "aisle_24_front",
+        "aisle_24_mid",
+        "aisle_24_back"
+      ],
+      "front_node": "aisle_24_front",
+      "back_node": "aisle_24_back",
+      "mid_node": "aisle_24_mid",
+      "x1": 205.0,
+      "y1": 442.0,
+      "x2": 205.0,
+      "y2": 184.0,
+      "max_bay": 60,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 365
+    },
+    "26": {
+      "label": "Liquor / Mixers Aisle 26",
+      "zone_key": "liquor",
+      "zone": "liquor",
+      "node_ids": [
+        "aisle_26_front",
+        "zone_liquor",
+        "aisle_26_back"
+      ],
+      "front_node": "aisle_26_front",
+      "back_node": "aisle_26_back",
+      "mid_node": "zone_liquor",
+      "x1": 88.0,
+      "y1": 608.0,
+      "x2": 88.0,
+      "y2": 465.0,
+      "max_bay": 20,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 365
+    },
+    "27": {
+      "label": "Liquor / Mixers Aisle 27",
+      "zone_key": "liquor",
+      "zone": "liquor",
+      "node_ids": [
+        "aisle_27_front",
+        "zone_liquor",
+        "aisle_27_back"
+      ],
+      "front_node": "aisle_27_front",
+      "back_node": "aisle_27_back",
+      "mid_node": "zone_liquor",
+      "x1": 75.0,
+      "y1": 608.0,
+      "x2": 75.0,
+      "y2": 465.0,
+      "max_bay": 20,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 365
+    },
+    "28": {
+      "label": "Soda & Water (Aisle 28)",
+      "zone_key": "soda",
+      "zone": "soda",
+      "node_ids": [
+        "zone_soda"
+      ],
+      "front_node": "zone_soda",
+      "back_node": "zone_soda",
+      "mid_node": "zone_soda",
+      "x1": 350.0,
+      "y1": 588.0,
+      "x2": 240.0,
+      "y2": 588.0,
+      "max_bay": 20,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "29": {
+      "label": "Liquor / Mixers Aisle 29",
+      "zone_key": "liquor",
+      "zone": "liquor",
+      "node_ids": [
+        "aisle_29_front",
+        "zone_liquor",
+        "aisle_29_back"
+      ],
+      "front_node": "aisle_29_front",
+      "back_node": "aisle_29_back",
+      "mid_node": "zone_liquor",
+      "x1": 49.0,
+      "y1": 608.0,
+      "x2": 49.0,
+      "y2": 465.0,
+      "max_bay": 20,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 365
+    },
+    "30": {
+      "label": "Soda & Water (Aisle 30)",
+      "zone_key": "soda",
+      "zone": "soda",
+      "node_ids": [
+        "zone_soda"
+      ],
+      "front_node": "zone_soda",
+      "back_node": "zone_soda",
+      "mid_node": "zone_soda",
+      "x1": 350.0,
+      "y1": 588.0,
+      "x2": 240.0,
+      "y2": 588.0,
+      "max_bay": 20,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "A": {
+      "label": "Aisle A",
+      "zone_key": "candy",
+      "zone": "candy",
+      "node_ids": [
+        "aisle_A_front",
+        "aisle_A_back"
+      ],
+      "front_node": "aisle_A_front",
+      "back_node": "aisle_A_back",
+      "x1": 872.0,
+      "y1": 552.0,
+      "x2": 872.0,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "B": {
+      "label": "Aisle B",
+      "zone_key": "candy",
+      "zone": "candy",
+      "node_ids": [
+        "aisle_B_front",
+        "aisle_B_back"
+      ],
+      "front_node": "aisle_B_front",
+      "back_node": "aisle_B_back",
+      "x1": 850.8,
+      "y1": 552.0,
+      "x2": 850.8,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "C": {
+      "label": "Aisle C",
+      "zone_key": "candy",
+      "zone": "candy",
+      "node_ids": [
+        "aisle_C_front",
+        "aisle_C_back"
+      ],
+      "front_node": "aisle_C_front",
+      "back_node": "aisle_C_back",
+      "x1": 829.6,
+      "y1": 552.0,
+      "x2": 829.6,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "D": {
+      "label": "Aisle D",
+      "zone_key": "candy",
+      "zone": "candy",
+      "node_ids": [
+        "aisle_D_front",
+        "aisle_D_back"
+      ],
+      "front_node": "aisle_D_front",
+      "back_node": "aisle_D_back",
+      "x1": 806.8,
+      "y1": 552.0,
+      "x2": 806.8,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "E": {
+      "label": "Aisle E",
+      "zone_key": "candy",
+      "zone": "candy",
+      "node_ids": [
+        "aisle_E_front",
+        "aisle_E_back"
+      ],
+      "front_node": "aisle_E_front",
+      "back_node": "aisle_E_back",
+      "x1": 780.5,
+      "y1": 552.0,
+      "x2": 780.5,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "F": {
+      "label": "Aisle F",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_F_front",
+        "aisle_F_back"
+      ],
+      "front_node": "aisle_F_front",
+      "back_node": "aisle_F_back",
+      "x1": 758.0,
+      "y1": 552.0,
+      "x2": 758.0,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "G": {
+      "label": "Aisle G",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_G_front",
+        "aisle_G_back"
+      ],
+      "front_node": "aisle_G_front",
+      "back_node": "aisle_G_back",
+      "x1": 736.6,
+      "y1": 552.0,
+      "x2": 736.6,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "H": {
+      "label": "Aisle H",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_H_front",
+        "aisle_H_back"
+      ],
+      "front_node": "aisle_H_front",
+      "back_node": "aisle_H_back",
+      "x1": 714.1,
+      "y1": 552.0,
+      "x2": 714.1,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "I": {
+      "label": "Aisle I",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_I_front",
+        "aisle_I_back"
+      ],
+      "front_node": "aisle_I_front",
+      "back_node": "aisle_I_back",
+      "x1": 689.7,
+      "y1": 552.0,
+      "x2": 689.7,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "J": {
+      "label": "Aisle J",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_J_front",
+        "aisle_J_back"
+      ],
+      "front_node": "aisle_J_front",
+      "back_node": "aisle_J_back",
+      "x1": 667.7,
+      "y1": 552.0,
+      "x2": 667.7,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "K": {
+      "label": "Aisle K",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_K_front",
+        "aisle_K_back"
+      ],
+      "front_node": "aisle_K_front",
+      "back_node": "aisle_K_back",
+      "x1": 646.4,
+      "y1": 552.0,
+      "x2": 646.4,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "L": {
+      "label": "Aisle L",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_L_front",
+        "aisle_L_back"
+      ],
+      "front_node": "aisle_L_front",
+      "back_node": "aisle_L_back",
+      "x1": 623.4,
+      "y1": 552.0,
+      "x2": 623.4,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "M": {
+      "label": "Aisle M",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_M_front",
+        "aisle_M_back"
+      ],
+      "front_node": "aisle_M_front",
+      "back_node": "aisle_M_back",
+      "x1": 602.9,
+      "y1": 552.0,
+      "x2": 602.9,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "N": {
+      "label": "Aisle N",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_N_front",
+        "aisle_N_back"
+      ],
+      "front_node": "aisle_N_front",
+      "back_node": "aisle_N_back",
+      "x1": 580.0,
+      "y1": 552.0,
+      "x2": 580.0,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "O": {
+      "label": "Aisle O",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_O_front",
+        "aisle_O_back"
+      ],
+      "front_node": "aisle_O_front",
+      "back_node": "aisle_O_back",
+      "x1": 557.6,
+      "y1": 552.0,
+      "x2": 557.6,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "P": {
+      "label": "Aisle P",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_P_front",
+        "aisle_P_back"
+      ],
+      "front_node": "aisle_P_front",
+      "back_node": "aisle_P_back",
+      "x1": 534.5,
+      "y1": 552.0,
+      "x2": 534.5,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "Q": {
+      "label": "Aisle Q",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_Q_front",
+        "aisle_Q_back"
+      ],
+      "front_node": "aisle_Q_front",
+      "back_node": "aisle_Q_back",
+      "x1": 512.4,
+      "y1": 552.0,
+      "x2": 512.4,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "R": {
+      "label": "Aisle R",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_R_front",
+        "aisle_R_back"
+      ],
+      "front_node": "aisle_R_front",
+      "back_node": "aisle_R_back",
+      "x1": 489.8,
+      "y1": 552.0,
+      "x2": 489.8,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "S": {
+      "label": "Aisle S",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_S_front",
+        "aisle_S_back"
+      ],
+      "front_node": "aisle_S_front",
+      "back_node": "aisle_S_back",
+      "x1": 467.0,
+      "y1": 552.0,
+      "x2": 467.0,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "T": {
+      "label": "Aisle T",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_T_front",
+        "aisle_T_back"
+      ],
+      "front_node": "aisle_T_front",
+      "back_node": "aisle_T_back",
+      "x1": 443.9,
+      "y1": 552.0,
+      "x2": 443.9,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "U": {
+      "label": "Aisle U",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_U_front",
+        "aisle_U_back"
+      ],
+      "front_node": "aisle_U_front",
+      "back_node": "aisle_U_back",
+      "x1": 424.8,
+      "y1": 552.0,
+      "x2": 424.8,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "V": {
+      "label": "Aisle V",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_V_front",
+        "aisle_V_back"
+      ],
+      "front_node": "aisle_V_front",
+      "back_node": "aisle_V_back",
+      "x1": 396.4,
+      "y1": 552.0,
+      "x2": 396.4,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "W": {
+      "label": "Aisle W",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_W_front",
+        "aisle_W_back"
+      ],
+      "front_node": "aisle_W_front",
+      "back_node": "aisle_W_back",
+      "x1": 377.4,
+      "y1": 552.0,
+      "x2": 377.4,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "X": {
+      "label": "Aisle X",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_X_front",
+        "aisle_X_back"
+      ],
+      "front_node": "aisle_X_front",
+      "back_node": "aisle_X_back",
+      "x1": 357.4,
+      "y1": 552.0,
+      "x2": 357.4,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "Y": {
+      "label": "Aisle Y",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_Y_front",
+        "aisle_Y_back"
+      ],
+      "front_node": "aisle_Y_front",
+      "back_node": "aisle_Y_back",
+      "x1": 335.4,
+      "y1": 552.0,
+      "x2": 335.4,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "Z": {
+      "label": "Aisle Z",
+      "zone_key": "haba",
+      "zone": "haba",
+      "node_ids": [
+        "aisle_Z_front",
+        "aisle_Z_back"
+      ],
+      "front_node": "aisle_Z_front",
+      "back_node": "aisle_Z_back",
+      "x1": 313.8,
+      "y1": 552.0,
+      "x2": 313.8,
+      "y2": 495.0,
+      "max_bay": 12,
+      "bay_direction": "front_to_back",
+      "side_offset": 3.0,
+      "side_labels": [
+        "A",
+        "B"
+      ],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "PRODUCE": {
+      "label": "Produce",
+      "zone_key": "produce",
+      "zone": "produce",
+      "node_ids": [
+        "zone_produce_s",
+        "zone_produce",
+        "zone_produce_n"
+      ],
+      "front_node": "zone_produce_s",
+      "back_node": "zone_produce_n",
+      "mid_node": "zone_produce",
+      "x1": 910.0,
+      "y1": 395.0,
+      "x2": 910.0,
+      "y2": 225.0,
+      "max_bay": 40,
+      "bay_direction": "front_to_back",
+      "side_offset": 0.0,
+      "side_labels": [],
+      "volatile": false,
+      "half_life_days": 365
+    },
+    "BAKERY": {
+      "label": "Bakery",
+      "zone_key": "bakery",
+      "zone": "bakery",
+      "node_ids": [
+        "zone_bakery"
+      ],
+      "front_node": "zone_bakery",
+      "back_node": "zone_bakery",
+      "x1": 910.0,
+      "y1": 525.0,
+      "x2": 910.0,
+      "y2": 495.0,
+      "max_bay": 15,
+      "bay_direction": "front_to_back",
+      "side_offset": 0.0,
+      "side_labels": [],
+      "volatile": false,
+      "half_life_days": 365
+    },
+    "DAIRY": {
+      "label": "Dairy & Cheese",
+      "zone_key": "dairy",
+      "zone": "dairy",
+      "node_ids": [
+        "zone_dairy_e",
+        "zone_dairy",
+        "zone_dairy_w"
+      ],
+      "front_node": "zone_dairy_e",
+      "back_node": "zone_dairy_w",
+      "mid_node": "zone_dairy",
+      "x1": 480.0,
+      "y1": 138.0,
+      "x2": 285.0,
+      "y2": 138.0,
+      "max_bay": 40,
+      "bay_direction": "front_to_back",
+      "side_offset": 0.0,
+      "side_labels": [],
+      "volatile": false,
+      "half_life_days": 365
+    },
+    "MEAT": {
+      "label": "Meat & Seafood",
+      "zone_key": "meat",
+      "zone": "meat",
+      "node_ids": [
+        "zone_meat"
+      ],
+      "front_node": "zone_meat",
+      "back_node": "zone_meat",
+      "x1": 800.0,
+      "y1": 138.0,
+      "x2": 580.0,
+      "y2": 138.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 0.0,
+      "side_labels": [],
+      "volatile": false,
+      "half_life_days": 365
+    },
+    "DELI": {
+      "label": "Deli",
+      "zone_key": "meat",
+      "zone": "meat",
+      "node_ids": [
+        "zone_deli"
+      ],
+      "front_node": "zone_deli",
+      "back_node": "zone_deli",
+      "x1": 855.0,
+      "y1": 138.0,
+      "x2": 855.0,
+      "y2": 138.0,
+      "max_bay": 15,
+      "bay_direction": "front_to_back",
+      "side_offset": 0.0,
+      "side_labels": [],
+      "volatile": false,
+      "half_life_days": 365
+    },
+    "CHIP WALL": {
+      "label": "Chip Wall (Back Wall)",
+      "zone_key": "chips",
+      "zone": "chips",
+      "node_ids": [
+        "zone_chip_wall_e",
+        "zone_chip_wall",
+        "zone_chip_wall_w"
+      ],
+      "front_node": "zone_chip_wall_e",
+      "back_node": "zone_chip_wall_w",
+      "mid_node": "zone_chip_wall",
+      "x1": 748.0,
+      "y1": 166.0,
+      "x2": 412.0,
+      "y2": 166.0,
+      "max_bay": 40,
+      "bay_direction": "front_to_back",
+      "side_offset": 0.0,
+      "side_labels": [],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "BACK WALL": {
+      "label": "Chip Wall (Back Wall)",
+      "zone_key": "chips",
+      "zone": "chips",
+      "node_ids": [
+        "zone_chip_wall_e",
+        "zone_chip_wall",
+        "zone_chip_wall_w"
+      ],
+      "front_node": "zone_chip_wall_e",
+      "back_node": "zone_chip_wall_w",
+      "mid_node": "zone_chip_wall",
+      "x1": 748.0,
+      "y1": 166.0,
+      "x2": 412.0,
+      "y2": 166.0,
+      "max_bay": 40,
+      "bay_direction": "front_to_back",
+      "side_offset": 0.0,
+      "side_labels": [],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "BACK OF GROCERY": {
+      "label": "Chip Wall (Back of Grocery)",
+      "zone_key": "chips",
+      "zone": "chips",
+      "node_ids": [
+        "zone_chip_wall_e",
+        "zone_chip_wall",
+        "zone_chip_wall_w"
+      ],
+      "front_node": "zone_chip_wall_e",
+      "back_node": "zone_chip_wall_w",
+      "mid_node": "zone_chip_wall",
+      "x1": 748.0,
+      "y1": 166.0,
+      "x2": 412.0,
+      "y2": 166.0,
+      "max_bay": 40,
+      "bay_direction": "front_to_back",
+      "side_offset": 0.0,
+      "side_labels": [],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "SODA": {
+      "label": "Soda & Water",
+      "zone_key": "soda",
+      "zone": "soda",
+      "node_ids": [
+        "zone_soda"
+      ],
+      "front_node": "zone_soda",
+      "back_node": "zone_soda",
+      "x1": 350.0,
+      "y1": 588.0,
+      "x2": 240.0,
+      "y2": 588.0,
+      "max_bay": 20,
+      "bay_direction": "front_to_back",
+      "side_offset": 0.0,
+      "side_labels": [],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "PET": {
+      "label": "Pet Food & Supplies",
+      "zone_key": "pet",
+      "zone": "pet",
+      "node_ids": [
+        "zone_pet"
+      ],
+      "front_node": "zone_pet",
+      "back_node": "zone_pet",
+      "x1": 148.0,
+      "y1": 520.0,
+      "x2": 148.0,
+      "y2": 465.0,
+      "max_bay": 20,
+      "bay_direction": "front_to_back",
+      "side_offset": 0.0,
+      "side_labels": [],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "BY LIQUOR": {
+      "label": "Pet Food (By Liquor)",
+      "zone_key": "pet",
+      "zone": "pet",
+      "node_ids": [
+        "zone_pet"
+      ],
+      "front_node": "zone_pet",
+      "back_node": "zone_pet",
+      "x1": 148.0,
+      "y1": 520.0,
+      "x2": 148.0,
+      "y2": 465.0,
+      "max_bay": 20,
+      "bay_direction": "front_to_back",
+      "side_offset": 0.0,
+      "side_labels": [],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "LIQUOR": {
+      "label": "Liquor & Wine",
+      "zone_key": "liquor",
+      "zone": "liquor",
+      "node_ids": [
+        "zone_liquor"
+      ],
+      "front_node": "zone_liquor",
+      "back_node": "zone_liquor",
+      "x1": 62.0,
+      "y1": 600.0,
+      "x2": 62.0,
+      "y2": 470.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 0.0,
+      "side_labels": [],
+      "volatile": false,
+      "half_life_days": 365
+    },
+    "FROZEN FOOD": {
+      "label": "Frozen Foods",
+      "zone_key": "frozen",
+      "zone": "frozen",
+      "node_ids": [
+        "aisle_22_front",
+        "zone_frozen",
+        "aisle_22_back"
+      ],
+      "front_node": "aisle_22_front",
+      "back_node": "aisle_22_back",
+      "mid_node": "zone_frozen",
+      "x1": 246.0,
+      "y1": 420.0,
+      "x2": 246.0,
+      "y2": 190.0,
+      "max_bay": 40,
+      "bay_direction": "front_to_back",
+      "side_offset": 0.0,
+      "side_labels": [],
+      "volatile": false,
+      "half_life_days": 365
+    },
+    "NATURAL & ORGANIC FROZEN FOOD": {
+      "label": "Natural & Organic Frozen",
+      "zone_key": "frozen",
+      "zone": "frozen",
+      "node_ids": [
+        "aisle_21_front",
+        "aisle_21_mid",
+        "aisle_21_back"
+      ],
+      "front_node": "aisle_21_front",
+      "back_node": "aisle_21_back",
+      "mid_node": "aisle_21_mid",
+      "x1": 279.0,
+      "y1": 420.0,
+      "x2": 279.0,
+      "y2": 190.0,
+      "max_bay": 40,
+      "bay_direction": "front_to_back",
+      "side_offset": 0.0,
+      "side_labels": [],
+      "volatile": false,
+      "half_life_days": 365
+    },
+    "ICE CREAM": {
+      "label": "Ice Cream & Ice",
+      "zone_key": "frozen",
+      "zone": "frozen",
+      "node_ids": [
+        "zone_ice_cream",
+        "aisle_24_mid"
+      ],
+      "front_node": "zone_ice_cream",
+      "back_node": "aisle_24_mid",
+      "x1": 225.0,
+      "y1": 465.0,
+      "x2": 214.0,
+      "y2": 360.0,
+      "max_bay": 30,
+      "bay_direction": "front_to_back",
+      "side_offset": 0.0,
+      "side_labels": [],
+      "volatile": false,
+      "half_life_days": 365
+    },
+    "CHARCOAL": {
+      "label": "Charcoal & Seasonal",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "zone_charcoal"
+      ],
+      "front_node": "zone_charcoal",
+      "back_node": "zone_charcoal",
+      "x1": 214.0,
+      "y1": 590.0,
+      "x2": 214.0,
+      "y2": 590.0,
+      "max_bay": 10,
+      "bay_direction": "front_to_back",
+      "side_offset": 0.0,
+      "side_labels": [],
+      "volatile": false,
+      "half_life_days": 180
+    },
+    "EAST EXIT": {
+      "label": "Charcoal (PDF East Exit / SW Entrance)",
+      "zone_key": "dry",
+      "zone": "dry",
+      "node_ids": [
+        "zone_charcoal"
+      ],
+      "front_node": "zone_charcoal",
+      "back_node": "zone_charcoal",
+      "x1": 214.0,
+      "y1": 590.0,
+      "x2": 214.0,
+      "y2": 590.0,
+      "max_bay": 10,
+      "bay_direction": "front_to_back",
+      "side_offset": 0.0,
+      "side_labels": [],
+      "volatile": false,
+      "half_life_days": 180
+    }
+  },
+  "alias_map": {
+    "CHEESE": "DAIRY",
+    "CHIP WALL": "CHIP WALL",
+    "CHIPS": "CHIP WALL",
+    "BACK WALL": "CHIP WALL",
+    "BACK OF GROCERY": "CHIP WALL",
+    "SODA & WATER": "SODA",
+    "WATER": "SODA",
+    "BY LIQUOR": "PET",
+    "PET FOOD": "PET",
+    "EAST EXIT": "CHARCOAL",
+    "FROZEN": "FROZEN FOOD",
+    "NATURAL FROZEN": "NATURAL & ORGANIC FROZEN FOOD",
+    "NATURAL & ORGANIC FROZEN": "NATURAL & ORGANIC FROZEN FOOD",
+    "SEAFOOD": "MEAT",
+    "CANDY": "A",
+    "HABA": "F",
+    "HEALTH & BEAUTY": "F",
+    "HEALTH, BEAUTY & CANDY": "F"
+  },
+  "dept_map": {
+    "Produce": "PRODUCE",
+    "Bakery": "BAKERY",
+    "Deli": "DELI",
+    "Meat": "MEAT",
+    "Meat & Seafood": "MEAT",
+    "Seafood": "MEAT",
+    "Dairy": "DAIRY",
+    "Cheese": "DAIRY",
+    "Ice Cream": "ICE CREAM",
+    "Frozen": "FROZEN FOOD",
+    "Chips": "CHIP WALL",
+    "Liquor": "LIQUOR",
+    "Liquor & Mixers": "LIQUOR",
+    "Alcohol": "LIQUOR",
+    "Pet": "PET",
+    "Pet Food": "PET",
+    "Beverages": "SODA",
+    "Soda": "SODA",
+    "Soda & Water": "SODA",
+    "Candy": "A",
+    "Health & Beauty": "F",
+    "Health, Beauty & Candy": "F",
+    "Seasonal": "CHARCOAL"
+  },
+  "aisle_rules": [
+    {
+      "aisle": "20",
+      "side": "B",
+      "bay_min": 31,
+      "bay_max": 60,
+      "department": "Frozen",
+      "target_department": "Frozen",
+      "zone_key": "frozen",
+      "target_zone_key": "frozen",
+      "graph_aisle_key": "NATURAL & ORGANIC FROZEN FOOD",
+      "cold_tier": 2,
+      "source": "seed"
+    },
+    {
+      "aisle": "21",
+      "side": "B",
+      "bay_min": 38,
+      "bay_max": 60,
+      "department": "Dairy",
+      "target_department": "Dairy",
+      "zone_key": "dairy",
+      "target_zone_key": "dairy",
+      "graph_aisle_key": "DAIRY",
+      "cold_tier": 1,
+      "source": "seed"
+    },
+    {
+      "aisle": "22",
+      "side": "A",
+      "bay_min": 1,
+      "bay_max": 12,
+      "department": "Dairy",
+      "target_department": "Dairy",
+      "zone_key": "dairy",
+      "target_zone_key": "dairy",
+      "graph_aisle_key": "DAIRY",
+      "cold_tier": 1,
+      "source": "seed"
+    },
+    {
+      "aisle": "30",
+      "side": null,
+      "bay_min": null,
+      "bay_max": null,
+      "department": "Soda & Water",
+      "target_department": "Soda & Water",
+      "zone_key": "soda",
+      "target_zone_key": "soda",
+      "graph_aisle_key": "SODA",
+      "cold_tier": 0,
+      "source": "seed"
+    },
+    {
+      "aisle": "28",
+      "side": null,
+      "bay_min": null,
+      "bay_max": null,
+      "department": "Soda & Water",
+      "target_department": "Soda & Water",
+      "zone_key": "soda",
+      "target_zone_key": "soda",
+      "graph_aisle_key": "SODA",
+      "cold_tier": 0,
+      "source": "seed"
+    }
+  ],
+  "fallback_node_id": "zone_customer_service",
+  "nodes": [
+    {
+      "id": "aisle_10_back",
+      "x": 591.8,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "10",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_10_front",
+      "x": 591.8,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "10",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_10_mid",
+      "x": 591.8,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "10",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_11_back",
+      "x": 569.4,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "11",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_11_front",
+      "x": 569.4,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "11",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_11_mid",
+      "x": 569.4,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "11",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_12_back",
+      "x": 547.0,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "12",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_12_front",
+      "x": 547.0,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "12",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_12_mid",
+      "x": 547.0,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "12",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_13_back",
+      "x": 524.6,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "13",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_13_front",
+      "x": 524.6,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "13",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_13_mid",
+      "x": 524.6,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "13",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_14_back",
+      "x": 502.2,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "14",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_14_front",
+      "x": 502.2,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "14",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_14_mid",
+      "x": 502.2,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "14",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_15_back",
+      "x": 479.9,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "15",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_15_front",
+      "x": 479.9,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "15",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_15_mid",
+      "x": 479.9,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "15",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_16_back",
+      "x": 445.8,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "16",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_16_front",
+      "x": 445.8,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "16",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_16_mid",
+      "x": 445.8,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "16",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_17_back",
+      "x": 411.9,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "17",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_17_front",
+      "x": 411.9,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "17",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_17_mid",
+      "x": 411.9,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "17",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_18_back",
+      "x": 377.5,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "18",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_18_front",
+      "x": 377.5,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "18",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_18_mid",
+      "x": 377.5,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "18",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_19_back",
+      "x": 345.8,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "19",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_19_front",
+      "x": 345.8,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "19",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_19_mid",
+      "x": 345.8,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "19",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_1_back",
+      "x": 850.8,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "1",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_1_front",
+      "x": 850.8,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "1",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_1_mid",
+      "x": 850.8,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "1",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_20_back",
+      "x": 313.8,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "20",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_20_front",
+      "x": 313.8,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "20",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_20_mid",
+      "x": 313.8,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "20",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_21_back",
+      "x": 279.0,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "frozen",
+      "aisle": "21",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_21_front",
+      "x": 279.0,
+      "y": 442.0,
+      "kind": "aisle",
+      "zone": "frozen",
+      "aisle": "21",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_21_mid",
+      "x": 279.0,
+      "y": 315.0,
+      "kind": "aisle",
+      "zone": "frozen",
+      "aisle": "21",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_22_back",
+      "x": 257.0,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "frozen",
+      "aisle": "22",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_22_front",
+      "x": 257.0,
+      "y": 442.0,
+      "kind": "aisle",
+      "zone": "frozen",
+      "aisle": "22",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_22_mid",
+      "x": 257.0,
+      "y": 315.0,
+      "kind": "aisle",
+      "zone": "frozen",
+      "aisle": "22",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_23_back",
+      "x": 235.0,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "frozen",
+      "aisle": "23",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_23_front",
+      "x": 235.0,
+      "y": 442.0,
+      "kind": "aisle",
+      "zone": "frozen",
+      "aisle": "23",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_23_mid",
+      "x": 235.0,
+      "y": 315.0,
+      "kind": "aisle",
+      "zone": "frozen",
+      "aisle": "23",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_24_back",
+      "x": 214.0,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "frozen",
+      "aisle": "24",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_24_front",
+      "x": 214.0,
+      "y": 442.0,
+      "kind": "aisle",
+      "zone": "frozen",
+      "aisle": "24",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_24_mid",
+      "x": 214.0,
+      "y": 315.0,
+      "kind": "aisle",
+      "zone": "frozen",
+      "aisle": "24",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_26_back",
+      "x": 88.0,
+      "y": 465.0,
+      "kind": "aisle",
+      "zone": "liquor",
+      "aisle": "26",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_26_front",
+      "x": 88.0,
+      "y": 608.0,
+      "kind": "aisle",
+      "zone": "liquor",
+      "aisle": "26",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_27_back",
+      "x": 75.0,
+      "y": 465.0,
+      "kind": "aisle",
+      "zone": "liquor",
+      "aisle": "27",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_27_front",
+      "x": 75.0,
+      "y": 608.0,
+      "kind": "aisle",
+      "zone": "liquor",
+      "aisle": "27",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_28_back",
+      "x": 62.0,
+      "y": 465.0,
+      "kind": "aisle",
+      "zone": "liquor",
+      "aisle": "28",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_28_front",
+      "x": 62.0,
+      "y": 608.0,
+      "kind": "aisle",
+      "zone": "liquor",
+      "aisle": "28",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_29_back",
+      "x": 49.0,
+      "y": 465.0,
+      "kind": "aisle",
+      "zone": "liquor",
+      "aisle": "29",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_29_front",
+      "x": 49.0,
+      "y": 608.0,
+      "kind": "aisle",
+      "zone": "liquor",
+      "aisle": "29",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_2_back",
+      "x": 818.4,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "2",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_2_front",
+      "x": 818.4,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "2",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_2_mid",
+      "x": 818.4,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "2",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_30_back",
+      "x": 38.0,
+      "y": 465.0,
+      "kind": "aisle",
+      "zone": "liquor",
+      "aisle": "30",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_30_front",
+      "x": 38.0,
+      "y": 608.0,
+      "kind": "aisle",
+      "zone": "liquor",
+      "aisle": "30",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_3_back",
+      "x": 783.7,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "3",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_3_front",
+      "x": 783.7,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "3",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_3_mid",
+      "x": 783.7,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "3",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_4_back",
+      "x": 748.4,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "4",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_4_front",
+      "x": 748.4,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "4",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_4_mid",
+      "x": 748.4,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "4",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_5_back",
+      "x": 714.9,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "5",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_5_front",
+      "x": 714.9,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "5",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_5_mid",
+      "x": 714.9,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "5",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_6_back",
+      "x": 681.3,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "6",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_6_front",
+      "x": 681.3,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "6",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_6_mid",
+      "x": 681.3,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "6",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_7_back",
+      "x": 658.9,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "7",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_7_front",
+      "x": 658.9,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "7",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_7_mid",
+      "x": 658.9,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "7",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_8_back",
+      "x": 636.5,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "8",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_8_front",
+      "x": 636.5,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "8",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_8_mid",
+      "x": 636.5,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "8",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_9_back",
+      "x": 614.1,
+      "y": 184.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "9",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_9_front",
+      "x": 614.1,
+      "y": 462.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "9",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_9_mid",
+      "x": 614.1,
+      "y": 322.0,
+      "kind": "aisle",
+      "zone": "dry",
+      "aisle": "9",
+      "bay_pos": 0.5
+    },
+    {
+      "id": "aisle_A_back",
+      "x": 872.0,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "candy",
+      "aisle": "A",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_A_front",
+      "x": 872.0,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "candy",
+      "aisle": "A",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_B_back",
+      "x": 850.8,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "candy",
+      "aisle": "B",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_B_front",
+      "x": 850.8,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "candy",
+      "aisle": "B",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_C_back",
+      "x": 829.6,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "candy",
+      "aisle": "C",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_C_front",
+      "x": 829.6,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "candy",
+      "aisle": "C",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_D_back",
+      "x": 806.8,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "candy",
+      "aisle": "D",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_D_front",
+      "x": 806.8,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "candy",
+      "aisle": "D",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_E_back",
+      "x": 780.5,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "candy",
+      "aisle": "E",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_E_front",
+      "x": 780.5,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "candy",
+      "aisle": "E",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_F_back",
+      "x": 758.0,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "F",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_F_front",
+      "x": 758.0,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "F",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_G_back",
+      "x": 736.6,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "G",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_G_front",
+      "x": 736.6,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "G",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_H_back",
+      "x": 714.1,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "H",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_H_front",
+      "x": 714.1,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "H",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_I_back",
+      "x": 689.7,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "I",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_I_front",
+      "x": 689.7,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "I",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_J_back",
+      "x": 667.7,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "J",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_J_front",
+      "x": 667.7,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "J",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_K_back",
+      "x": 646.4,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "K",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_K_front",
+      "x": 646.4,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "K",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_L_back",
+      "x": 623.4,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "L",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_L_front",
+      "x": 623.4,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "L",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_M_back",
+      "x": 602.9,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "M",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_M_front",
+      "x": 602.9,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "M",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_N_back",
+      "x": 580.0,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "N",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_N_front",
+      "x": 580.0,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "N",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_O_back",
+      "x": 557.6,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "O",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_O_front",
+      "x": 557.6,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "O",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_P_back",
+      "x": 534.5,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "P",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_P_front",
+      "x": 534.5,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "P",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_Q_back",
+      "x": 512.4,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "Q",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_Q_front",
+      "x": 512.4,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "Q",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_R_back",
+      "x": 489.8,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "R",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_R_front",
+      "x": 489.8,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "R",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_S_back",
+      "x": 467.0,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "S",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_S_front",
+      "x": 467.0,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "S",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_T_back",
+      "x": 443.9,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "T",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_T_front",
+      "x": 443.9,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "T",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_U_back",
+      "x": 424.8,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "U",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_U_front",
+      "x": 424.8,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "U",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_V_back",
+      "x": 396.4,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "V",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_V_front",
+      "x": 396.4,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "V",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_W_back",
+      "x": 377.4,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "W",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_W_front",
+      "x": 377.4,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "W",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_X_back",
+      "x": 357.4,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "X",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_X_front",
+      "x": 357.4,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "X",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_Y_back",
+      "x": 335.4,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "Y",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_Y_front",
+      "x": 335.4,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "Y",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "aisle_Z_back",
+      "x": 313.8,
+      "y": 495.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "Z",
+      "bay_pos": 1.0
+    },
+    {
+      "id": "aisle_Z_front",
+      "x": 313.8,
+      "y": 552.0,
+      "kind": "aisle",
+      "zone": "haba",
+      "aisle": "Z",
+      "bay_pos": 0.0
+    },
+    {
+      "id": "checkout_center",
+      "x": 580.0,
+      "y": 585.0,
+      "kind": "checkout",
+      "zone": "checkout"
+    },
+    {
+      "id": "checkout_east",
+      "x": 785.0,
+      "y": 585.0,
+      "kind": "checkout",
+      "zone": "checkout"
+    },
+    {
+      "id": "checkout_west",
+      "x": 410.0,
+      "y": 585.0,
+      "kind": "checkout",
+      "zone": "checkout"
+    },
+    {
+      "id": "east_front",
+      "x": 870.0,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front"
+    },
+    {
+      "id": "east_mid",
+      "x": 870.0,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_east"
+    },
+    {
+      "id": "east_north",
+      "x": 870.0,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_east"
+    },
+    {
+      "id": "entrance_center",
+      "x": 547.0,
+      "y": 646.0,
+      "kind": "entrance",
+      "zone": "entrance"
+    },
+    {
+      "id": "entrance_liquor",
+      "x": 73.0,
+      "y": 648.0,
+      "kind": "entrance",
+      "zone": "entrance"
+    },
+    {
+      "id": "entrance_produce",
+      "x": 844.0,
+      "y": 648.0,
+      "kind": "entrance",
+      "zone": "entrance"
+    },
+    {
+      "id": "entrance_sw",
+      "x": 207.0,
+      "y": 648.0,
+      "kind": "entrance",
+      "zone": "entrance"
+    },
+    {
+      "id": "front_A",
+      "x": 872.0,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "A"
+    },
+    {
+      "id": "front_B",
+      "x": 850.8,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "B"
+    },
+    {
+      "id": "front_C",
+      "x": 829.6,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "C"
+    },
+    {
+      "id": "front_D",
+      "x": 806.8,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "D"
+    },
+    {
+      "id": "front_E",
+      "x": 780.5,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "E"
+    },
+    {
+      "id": "front_F",
+      "x": 758.0,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "F"
+    },
+    {
+      "id": "front_G",
+      "x": 736.6,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "G"
+    },
+    {
+      "id": "front_H",
+      "x": 714.1,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "H"
+    },
+    {
+      "id": "front_I",
+      "x": 689.7,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "I"
+    },
+    {
+      "id": "front_J",
+      "x": 667.7,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "J"
+    },
+    {
+      "id": "front_K",
+      "x": 646.4,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "K"
+    },
+    {
+      "id": "front_L",
+      "x": 623.4,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "L"
+    },
+    {
+      "id": "front_M",
+      "x": 602.9,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "M"
+    },
+    {
+      "id": "front_N",
+      "x": 580.0,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "N"
+    },
+    {
+      "id": "front_O",
+      "x": 557.6,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "O"
+    },
+    {
+      "id": "front_P",
+      "x": 534.5,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "P"
+    },
+    {
+      "id": "front_Q",
+      "x": 512.4,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "Q"
+    },
+    {
+      "id": "front_R",
+      "x": 489.8,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "R"
+    },
+    {
+      "id": "front_S",
+      "x": 467.0,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "S"
+    },
+    {
+      "id": "front_T",
+      "x": 443.9,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "T"
+    },
+    {
+      "id": "front_U",
+      "x": 424.8,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "U"
+    },
+    {
+      "id": "front_V",
+      "x": 396.4,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "V"
+    },
+    {
+      "id": "front_W",
+      "x": 377.4,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "W"
+    },
+    {
+      "id": "front_X",
+      "x": 357.4,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "X"
+    },
+    {
+      "id": "front_Y",
+      "x": 335.4,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "Y"
+    },
+    {
+      "id": "front_Z",
+      "x": 313.8,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front",
+      "aisle": "Z"
+    },
+    {
+      "id": "front_sw_jct",
+      "x": 196.0,
+      "y": 558.0,
+      "kind": "concourse",
+      "zone": "concourse_front"
+    },
+    {
+      "id": "mid_1",
+      "x": 850.8,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "1"
+    },
+    {
+      "id": "mid_10",
+      "x": 591.8,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "10"
+    },
+    {
+      "id": "mid_11",
+      "x": 569.4,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "11"
+    },
+    {
+      "id": "mid_12",
+      "x": 547.0,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "12"
+    },
+    {
+      "id": "mid_13",
+      "x": 524.6,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "13"
+    },
+    {
+      "id": "mid_14",
+      "x": 502.2,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "14"
+    },
+    {
+      "id": "mid_15",
+      "x": 479.9,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "15"
+    },
+    {
+      "id": "mid_16",
+      "x": 445.8,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "16"
+    },
+    {
+      "id": "mid_17",
+      "x": 411.9,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "17"
+    },
+    {
+      "id": "mid_18",
+      "x": 377.5,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "18"
+    },
+    {
+      "id": "mid_19",
+      "x": 345.8,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "19"
+    },
+    {
+      "id": "mid_2",
+      "x": 818.4,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "2"
+    },
+    {
+      "id": "mid_20",
+      "x": 313.8,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "20"
+    },
+    {
+      "id": "mid_21",
+      "x": 279.0,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "21"
+    },
+    {
+      "id": "mid_22",
+      "x": 257.0,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "22"
+    },
+    {
+      "id": "mid_23",
+      "x": 235.0,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "23"
+    },
+    {
+      "id": "mid_24",
+      "x": 214.0,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "24"
+    },
+    {
+      "id": "mid_3",
+      "x": 783.7,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "3"
+    },
+    {
+      "id": "mid_4",
+      "x": 748.4,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "4"
+    },
+    {
+      "id": "mid_5",
+      "x": 714.9,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "5"
+    },
+    {
+      "id": "mid_6",
+      "x": 681.3,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "6"
+    },
+    {
+      "id": "mid_7",
+      "x": 658.9,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "7"
+    },
+    {
+      "id": "mid_8",
+      "x": 636.5,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "8"
+    },
+    {
+      "id": "mid_9",
+      "x": 614.1,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_mid",
+      "aisle": "9"
+    },
+    {
+      "id": "north_1",
+      "x": 850.8,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "1"
+    },
+    {
+      "id": "north_10",
+      "x": 591.8,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "10"
+    },
+    {
+      "id": "north_11",
+      "x": 569.4,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "11"
+    },
+    {
+      "id": "north_12",
+      "x": 547.0,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "12"
+    },
+    {
+      "id": "north_13",
+      "x": 524.6,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "13"
+    },
+    {
+      "id": "north_14",
+      "x": 502.2,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "14"
+    },
+    {
+      "id": "north_15",
+      "x": 479.9,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "15"
+    },
+    {
+      "id": "north_16",
+      "x": 445.8,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "16"
+    },
+    {
+      "id": "north_17",
+      "x": 411.9,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "17"
+    },
+    {
+      "id": "north_18",
+      "x": 377.5,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "18"
+    },
+    {
+      "id": "north_19",
+      "x": 345.8,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "19"
+    },
+    {
+      "id": "north_2",
+      "x": 818.4,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "2"
+    },
+    {
+      "id": "north_20",
+      "x": 313.8,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "20"
+    },
+    {
+      "id": "north_21",
+      "x": 279.0,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "21"
+    },
+    {
+      "id": "north_22",
+      "x": 257.0,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "22"
+    },
+    {
+      "id": "north_23",
+      "x": 235.0,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "23"
+    },
+    {
+      "id": "north_24",
+      "x": 214.0,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "24"
+    },
+    {
+      "id": "north_3",
+      "x": 783.7,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "3"
+    },
+    {
+      "id": "north_4",
+      "x": 748.4,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "4"
+    },
+    {
+      "id": "north_5",
+      "x": 714.9,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "5"
+    },
+    {
+      "id": "north_6",
+      "x": 681.3,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "6"
+    },
+    {
+      "id": "north_7",
+      "x": 658.9,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "7"
+    },
+    {
+      "id": "north_8",
+      "x": 636.5,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "8"
+    },
+    {
+      "id": "north_9",
+      "x": 614.1,
+      "y": 172.0,
+      "kind": "concourse",
+      "zone": "concourse_north",
+      "aisle": "9"
+    },
+    {
+      "id": "west_mid",
+      "x": 194.0,
+      "y": 476.0,
+      "kind": "concourse",
+      "zone": "concourse_west"
+    },
+    {
+      "id": "zone_bakery",
+      "x": 910.0,
+      "y": 513.0,
+      "kind": "zone",
+      "zone": "bakery",
+      "aisle": "BAKERY"
+    },
+    {
+      "id": "zone_charcoal",
+      "x": 214.0,
+      "y": 590.0,
+      "kind": "zone",
+      "zone": "dry",
+      "aisle": "CHARCOAL"
+    },
+    {
+      "id": "zone_chip_wall",
+      "x": 569.0,
+      "y": 166.0,
+      "kind": "zone",
+      "zone": "chips",
+      "aisle": "CHIP WALL"
+    },
+    {
+      "id": "zone_chip_wall_e",
+      "x": 748.0,
+      "y": 166.0,
+      "kind": "zone",
+      "zone": "chips",
+      "aisle": "CHIP WALL"
+    },
+    {
+      "id": "zone_chip_wall_w",
+      "x": 412.0,
+      "y": 166.0,
+      "kind": "zone",
+      "zone": "chips",
+      "aisle": "CHIP WALL"
+    },
+    {
+      "id": "zone_customer_service",
+      "x": 778.0,
+      "y": 624.0,
+      "kind": "zone",
+      "zone": "service"
+    },
+    {
+      "id": "zone_dairy",
+      "x": 378.0,
+      "y": 138.0,
+      "kind": "zone",
+      "zone": "dairy",
+      "aisle": "DAIRY"
+    },
+    {
+      "id": "zone_dairy_e",
+      "x": 480.0,
+      "y": 138.0,
+      "kind": "zone",
+      "zone": "dairy",
+      "aisle": "DAIRY"
+    },
+    {
+      "id": "zone_dairy_w",
+      "x": 285.0,
+      "y": 138.0,
+      "kind": "zone",
+      "zone": "dairy",
+      "aisle": "DAIRY"
+    },
+    {
+      "id": "zone_deli",
+      "x": 855.0,
+      "y": 138.0,
+      "kind": "zone",
+      "zone": "meat",
+      "aisle": "DELI"
+    },
+    {
+      "id": "zone_frozen",
+      "x": 246.0,
+      "y": 315.0,
+      "kind": "zone",
+      "zone": "frozen",
+      "aisle": "FROZEN FOOD"
+    },
+    {
+      "id": "zone_ice_cream",
+      "x": 225.0,
+      "y": 458.0,
+      "kind": "zone",
+      "zone": "frozen",
+      "aisle": "ICE CREAM"
+    },
+    {
+      "id": "zone_liquor",
+      "x": 62.0,
+      "y": 535.0,
+      "kind": "zone",
+      "zone": "liquor",
+      "aisle": "LIQUOR"
+    },
+    {
+      "id": "zone_meat",
+      "x": 700.0,
+      "y": 138.0,
+      "kind": "zone",
+      "zone": "meat",
+      "aisle": "MEAT"
+    },
+    {
+      "id": "zone_pet",
+      "x": 148.0,
+      "y": 495.0,
+      "kind": "zone",
+      "zone": "pet",
+      "aisle": "PET"
+    },
+    {
+      "id": "zone_produce",
+      "x": 910.0,
+      "y": 306.0,
+      "kind": "zone",
+      "zone": "produce",
+      "aisle": "PRODUCE"
+    },
+    {
+      "id": "zone_produce_n",
+      "x": 910.0,
+      "y": 225.0,
+      "kind": "zone",
+      "zone": "produce",
+      "aisle": "PRODUCE"
+    },
+    {
+      "id": "zone_produce_s",
+      "x": 910.0,
+      "y": 395.0,
+      "kind": "zone",
+      "zone": "produce",
+      "aisle": "PRODUCE"
+    },
+    {
+      "id": "zone_soda",
+      "x": 304.0,
+      "y": 588.0,
+      "kind": "zone",
+      "zone": "soda",
+      "aisle": "SODA"
+    }
+  ],
+  "edges": [
+    {
+      "u": "aisle_10_back",
+      "v": "aisle_10_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_10_back",
+      "v": "north_10",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_10_front",
+      "v": "aisle_10_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_10_front",
+      "v": "mid_10",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_11_back",
+      "v": "aisle_11_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_11_back",
+      "v": "north_11",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_11_front",
+      "v": "aisle_11_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_11_front",
+      "v": "mid_11",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_12_back",
+      "v": "aisle_12_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_12_back",
+      "v": "north_12",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_12_front",
+      "v": "aisle_12_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_12_front",
+      "v": "mid_12",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_13_back",
+      "v": "aisle_13_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_13_back",
+      "v": "north_13",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_13_front",
+      "v": "aisle_13_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_13_front",
+      "v": "mid_13",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_14_back",
+      "v": "aisle_14_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_14_back",
+      "v": "north_14",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_14_front",
+      "v": "aisle_14_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_14_front",
+      "v": "mid_14",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_15_back",
+      "v": "aisle_15_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_15_back",
+      "v": "north_15",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_15_front",
+      "v": "aisle_15_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_15_front",
+      "v": "mid_15",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_16_back",
+      "v": "aisle_16_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_16_back",
+      "v": "north_16",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_16_front",
+      "v": "aisle_16_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_16_front",
+      "v": "mid_16",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_17_back",
+      "v": "aisle_17_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_17_back",
+      "v": "north_17",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_17_front",
+      "v": "aisle_17_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_17_front",
+      "v": "mid_17",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_18_back",
+      "v": "aisle_18_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_18_back",
+      "v": "north_18",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_18_front",
+      "v": "aisle_18_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_18_front",
+      "v": "mid_18",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_19_back",
+      "v": "aisle_19_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_19_back",
+      "v": "north_19",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_19_front",
+      "v": "aisle_19_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_19_front",
+      "v": "mid_19",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_1_back",
+      "v": "aisle_1_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_1_back",
+      "v": "north_1",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_1_front",
+      "v": "aisle_1_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_1_front",
+      "v": "mid_1",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_20_back",
+      "v": "aisle_20_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_20_back",
+      "v": "north_20",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_20_front",
+      "v": "aisle_20_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_20_front",
+      "v": "mid_20",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_21_back",
+      "v": "aisle_21_mid",
+      "weight": 131.0
+    },
+    {
+      "u": "aisle_21_back",
+      "v": "north_21",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_21_front",
+      "v": "aisle_21_mid",
+      "weight": 127.0
+    },
+    {
+      "u": "aisle_21_front",
+      "v": "mid_21",
+      "weight": 34.0
+    },
+    {
+      "u": "aisle_22_back",
+      "v": "aisle_22_mid",
+      "weight": 131.0
+    },
+    {
+      "u": "aisle_22_back",
+      "v": "north_22",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_22_front",
+      "v": "aisle_22_mid",
+      "weight": 127.0
+    },
+    {
+      "u": "aisle_22_front",
+      "v": "mid_22",
+      "weight": 34.0
+    },
+    {
+      "u": "aisle_22_mid",
+      "v": "zone_frozen",
+      "weight": 11.0
+    },
+    {
+      "u": "aisle_23_back",
+      "v": "aisle_23_mid",
+      "weight": 131.0
+    },
+    {
+      "u": "aisle_23_back",
+      "v": "north_23",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_23_front",
+      "v": "aisle_23_mid",
+      "weight": 127.0
+    },
+    {
+      "u": "aisle_23_front",
+      "v": "mid_23",
+      "weight": 34.0
+    },
+    {
+      "u": "aisle_23_front",
+      "v": "zone_ice_cream",
+      "weight": 18.9
+    },
+    {
+      "u": "aisle_23_mid",
+      "v": "zone_frozen",
+      "weight": 11.0
+    },
+    {
+      "u": "aisle_24_back",
+      "v": "aisle_24_mid",
+      "weight": 131.0
+    },
+    {
+      "u": "aisle_24_back",
+      "v": "north_24",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_24_front",
+      "v": "aisle_24_mid",
+      "weight": 127.0
+    },
+    {
+      "u": "aisle_24_front",
+      "v": "mid_24",
+      "weight": 34.0
+    },
+    {
+      "u": "aisle_24_front",
+      "v": "zone_ice_cream",
+      "weight": 19.4
+    },
+    {
+      "u": "aisle_26_back",
+      "v": "aisle_26_front",
+      "weight": 143.0
+    },
+    {
+      "u": "aisle_26_back",
+      "v": "zone_liquor",
+      "weight": 74.7
+    },
+    {
+      "u": "aisle_26_front",
+      "v": "zone_liquor",
+      "weight": 77.5
+    },
+    {
+      "u": "aisle_27_back",
+      "v": "aisle_27_front",
+      "weight": 143.0
+    },
+    {
+      "u": "aisle_27_back",
+      "v": "zone_liquor",
+      "weight": 71.2
+    },
+    {
+      "u": "aisle_27_front",
+      "v": "zone_liquor",
+      "weight": 74.1
+    },
+    {
+      "u": "aisle_28_back",
+      "v": "aisle_28_front",
+      "weight": 143.0
+    },
+    {
+      "u": "aisle_28_back",
+      "v": "zone_liquor",
+      "weight": 70.0
+    },
+    {
+      "u": "aisle_28_front",
+      "v": "entrance_liquor",
+      "weight": 41.5
+    },
+    {
+      "u": "aisle_28_front",
+      "v": "zone_liquor",
+      "weight": 73.0
+    },
+    {
+      "u": "aisle_29_back",
+      "v": "aisle_29_front",
+      "weight": 143.0
+    },
+    {
+      "u": "aisle_29_back",
+      "v": "zone_liquor",
+      "weight": 71.2
+    },
+    {
+      "u": "aisle_29_front",
+      "v": "zone_liquor",
+      "weight": 74.1
+    },
+    {
+      "u": "aisle_2_back",
+      "v": "aisle_2_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_2_back",
+      "v": "north_2",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_2_front",
+      "v": "aisle_2_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_2_front",
+      "v": "mid_2",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_30_back",
+      "v": "aisle_30_front",
+      "weight": 143.0
+    },
+    {
+      "u": "aisle_30_back",
+      "v": "zone_liquor",
+      "weight": 74.0
+    },
+    {
+      "u": "aisle_30_front",
+      "v": "entrance_liquor",
+      "weight": 53.2
+    },
+    {
+      "u": "aisle_30_front",
+      "v": "zone_liquor",
+      "weight": 76.8
+    },
+    {
+      "u": "aisle_3_back",
+      "v": "aisle_3_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_3_back",
+      "v": "north_3",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_3_front",
+      "v": "aisle_3_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_3_front",
+      "v": "mid_3",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_4_back",
+      "v": "aisle_4_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_4_back",
+      "v": "north_4",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_4_front",
+      "v": "aisle_4_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_4_front",
+      "v": "mid_4",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_5_back",
+      "v": "aisle_5_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_5_back",
+      "v": "north_5",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_5_front",
+      "v": "aisle_5_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_5_front",
+      "v": "mid_5",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_6_back",
+      "v": "aisle_6_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_6_back",
+      "v": "north_6",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_6_front",
+      "v": "aisle_6_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_6_front",
+      "v": "mid_6",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_7_back",
+      "v": "aisle_7_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_7_back",
+      "v": "north_7",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_7_front",
+      "v": "aisle_7_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_7_front",
+      "v": "mid_7",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_8_back",
+      "v": "aisle_8_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_8_back",
+      "v": "north_8",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_8_front",
+      "v": "aisle_8_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_8_front",
+      "v": "mid_8",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_9_back",
+      "v": "aisle_9_mid",
+      "weight": 138.0
+    },
+    {
+      "u": "aisle_9_back",
+      "v": "north_9",
+      "weight": 12.0
+    },
+    {
+      "u": "aisle_9_front",
+      "v": "aisle_9_mid",
+      "weight": 140.0
+    },
+    {
+      "u": "aisle_9_front",
+      "v": "mid_9",
+      "weight": 14.0
+    },
+    {
+      "u": "aisle_A_back",
+      "v": "aisle_A_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_A_back",
+      "v": "east_mid",
+      "weight": 19.1
+    },
+    {
+      "u": "aisle_A_back",
+      "v": "mid_1",
+      "weight": 28.5
+    },
+    {
+      "u": "aisle_A_front",
+      "v": "front_A",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_B_back",
+      "v": "aisle_B_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_B_back",
+      "v": "mid_1",
+      "weight": 19.0
+    },
+    {
+      "u": "aisle_B_front",
+      "v": "front_B",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_C_back",
+      "v": "aisle_C_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_C_back",
+      "v": "mid_2",
+      "weight": 22.1
+    },
+    {
+      "u": "aisle_C_front",
+      "v": "front_C",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_D_back",
+      "v": "aisle_D_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_D_back",
+      "v": "mid_2",
+      "weight": 22.3
+    },
+    {
+      "u": "aisle_D_front",
+      "v": "front_D",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_E_back",
+      "v": "aisle_E_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_E_back",
+      "v": "mid_3",
+      "weight": 19.3
+    },
+    {
+      "u": "aisle_E_front",
+      "v": "front_E",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_F_back",
+      "v": "aisle_F_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_F_back",
+      "v": "mid_4",
+      "weight": 21.3
+    },
+    {
+      "u": "aisle_F_front",
+      "v": "front_F",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_G_back",
+      "v": "aisle_G_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_G_back",
+      "v": "mid_4",
+      "weight": 22.4
+    },
+    {
+      "u": "aisle_G_front",
+      "v": "front_G",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_H_back",
+      "v": "aisle_H_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_H_back",
+      "v": "mid_5",
+      "weight": 19.0
+    },
+    {
+      "u": "aisle_H_front",
+      "v": "front_H",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_I_back",
+      "v": "aisle_I_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_I_back",
+      "v": "mid_6",
+      "weight": 20.8
+    },
+    {
+      "u": "aisle_I_front",
+      "v": "front_I",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_J_back",
+      "v": "aisle_J_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_J_back",
+      "v": "mid_7",
+      "weight": 20.9
+    },
+    {
+      "u": "aisle_J_front",
+      "v": "front_J",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_K_back",
+      "v": "aisle_K_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_K_back",
+      "v": "mid_8",
+      "weight": 21.4
+    },
+    {
+      "u": "aisle_K_front",
+      "v": "front_K",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_L_back",
+      "v": "aisle_L_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_L_back",
+      "v": "mid_9",
+      "weight": 21.2
+    },
+    {
+      "u": "aisle_L_front",
+      "v": "front_L",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_M_back",
+      "v": "aisle_M_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_M_back",
+      "v": "mid_10",
+      "weight": 22.0
+    },
+    {
+      "u": "aisle_M_front",
+      "v": "front_M",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_N_back",
+      "v": "aisle_N_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_N_back",
+      "v": "mid_11",
+      "weight": 21.8
+    },
+    {
+      "u": "aisle_N_front",
+      "v": "front_N",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_O_back",
+      "v": "aisle_O_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_O_back",
+      "v": "mid_12",
+      "weight": 21.8
+    },
+    {
+      "u": "aisle_O_front",
+      "v": "front_O",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_P_back",
+      "v": "aisle_P_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_P_back",
+      "v": "mid_13",
+      "weight": 21.4
+    },
+    {
+      "u": "aisle_P_front",
+      "v": "front_P",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_Q_back",
+      "v": "aisle_Q_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_Q_back",
+      "v": "mid_14",
+      "weight": 21.6
+    },
+    {
+      "u": "aisle_Q_front",
+      "v": "front_Q",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_R_back",
+      "v": "aisle_R_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_R_back",
+      "v": "mid_15",
+      "weight": 21.4
+    },
+    {
+      "u": "aisle_R_front",
+      "v": "front_R",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_S_back",
+      "v": "aisle_S_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_S_back",
+      "v": "mid_15",
+      "weight": 23.0
+    },
+    {
+      "u": "aisle_S_front",
+      "v": "front_S",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_T_back",
+      "v": "aisle_T_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_T_back",
+      "v": "mid_16",
+      "weight": 19.1
+    },
+    {
+      "u": "aisle_T_front",
+      "v": "front_T",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_U_back",
+      "v": "aisle_U_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_U_back",
+      "v": "mid_17",
+      "weight": 23.0
+    },
+    {
+      "u": "aisle_U_front",
+      "v": "front_U",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_V_back",
+      "v": "aisle_V_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_V_back",
+      "v": "mid_17",
+      "weight": 24.5
+    },
+    {
+      "u": "aisle_V_front",
+      "v": "front_V",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_W_back",
+      "v": "aisle_W_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_W_back",
+      "v": "mid_18",
+      "weight": 19.0
+    },
+    {
+      "u": "aisle_W_front",
+      "v": "front_W",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_X_back",
+      "v": "aisle_X_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_X_back",
+      "v": "mid_19",
+      "weight": 22.3
+    },
+    {
+      "u": "aisle_X_front",
+      "v": "front_X",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_Y_back",
+      "v": "aisle_Y_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_Y_back",
+      "v": "mid_19",
+      "weight": 21.7
+    },
+    {
+      "u": "aisle_Y_front",
+      "v": "front_Y",
+      "weight": 6.0
+    },
+    {
+      "u": "aisle_Z_back",
+      "v": "aisle_Z_front",
+      "weight": 57.0
+    },
+    {
+      "u": "aisle_Z_back",
+      "v": "mid_20",
+      "weight": 19.0
+    },
+    {
+      "u": "aisle_Z_front",
+      "v": "front_Z",
+      "weight": 6.0
+    },
+    {
+      "u": "checkout_center",
+      "v": "checkout_east",
+      "weight": 205.0
+    },
+    {
+      "u": "checkout_center",
+      "v": "checkout_west",
+      "weight": 170.0
+    },
+    {
+      "u": "checkout_center",
+      "v": "entrance_center",
+      "weight": 69.4
+    },
+    {
+      "u": "checkout_center",
+      "v": "front_M",
+      "weight": 35.4
+    },
+    {
+      "u": "checkout_center",
+      "v": "front_N",
+      "weight": 27.0
+    },
+    {
+      "u": "checkout_east",
+      "v": "east_front",
+      "weight": 89.2
+    },
+    {
+      "u": "checkout_east",
+      "v": "entrance_produce",
+      "weight": 86.3
+    },
+    {
+      "u": "checkout_east",
+      "v": "front_D",
+      "weight": 34.7
+    },
+    {
+      "u": "checkout_east",
+      "v": "front_E",
+      "weight": 27.4
+    },
+    {
+      "u": "checkout_east",
+      "v": "zone_customer_service",
+      "weight": 39.6
+    },
+    {
+      "u": "checkout_west",
+      "v": "front_U",
+      "weight": 30.8
+    },
+    {
+      "u": "checkout_west",
+      "v": "zone_soda",
+      "weight": 106.0
+    },
+    {
+      "u": "east_front",
+      "v": "east_mid",
+      "weight": 82.0
+    },
+    {
+      "u": "east_front",
+      "v": "entrance_produce",
+      "weight": 93.7
+    },
+    {
+      "u": "east_front",
+      "v": "front_A",
+      "weight": 2.0
+    },
+    {
+      "u": "east_front",
+      "v": "zone_bakery",
+      "weight": 60.2
+    },
+    {
+      "u": "east_mid",
+      "v": "east_north",
+      "weight": 304.0
+    },
+    {
+      "u": "east_mid",
+      "v": "mid_1",
+      "weight": 19.2
+    },
+    {
+      "u": "east_mid",
+      "v": "zone_bakery",
+      "weight": 54.5
+    },
+    {
+      "u": "east_mid",
+      "v": "zone_produce_s",
+      "weight": 90.3
+    },
+    {
+      "u": "east_north",
+      "v": "north_1",
+      "weight": 19.2
+    },
+    {
+      "u": "east_north",
+      "v": "zone_deli",
+      "weight": 37.2
+    },
+    {
+      "u": "east_north",
+      "v": "zone_produce_n",
+      "weight": 66.4
+    },
+    {
+      "u": "entrance_center",
+      "v": "entrance_produce",
+      "weight": 297.0
+    },
+    {
+      "u": "entrance_center",
+      "v": "entrance_sw",
+      "weight": 340.0
+    },
+    {
+      "u": "entrance_liquor",
+      "v": "entrance_sw",
+      "weight": 134.0
+    },
+    {
+      "u": "entrance_liquor",
+      "v": "zone_liquor",
+      "weight": 113.5
+    },
+    {
+      "u": "entrance_produce",
+      "v": "zone_customer_service",
+      "weight": 70.2
+    },
+    {
+      "u": "entrance_sw",
+      "v": "front_sw_jct",
+      "weight": 90.7
+    },
+    {
+      "u": "entrance_sw",
+      "v": "zone_charcoal",
+      "weight": 58.4
+    },
+    {
+      "u": "front_A",
+      "v": "front_B",
+      "weight": 21.2
+    },
+    {
+      "u": "front_B",
+      "v": "front_C",
+      "weight": 21.2
+    },
+    {
+      "u": "front_C",
+      "v": "front_D",
+      "weight": 22.8
+    },
+    {
+      "u": "front_D",
+      "v": "front_E",
+      "weight": 26.3
+    },
+    {
+      "u": "front_E",
+      "v": "front_F",
+      "weight": 22.5
+    },
+    {
+      "u": "front_F",
+      "v": "front_G",
+      "weight": 21.4
+    },
+    {
+      "u": "front_G",
+      "v": "front_H",
+      "weight": 22.5
+    },
+    {
+      "u": "front_H",
+      "v": "front_I",
+      "weight": 24.4
+    },
+    {
+      "u": "front_I",
+      "v": "front_J",
+      "weight": 22.0
+    },
+    {
+      "u": "front_J",
+      "v": "front_K",
+      "weight": 21.3
+    },
+    {
+      "u": "front_K",
+      "v": "front_L",
+      "weight": 23.0
+    },
+    {
+      "u": "front_L",
+      "v": "front_M",
+      "weight": 20.5
+    },
+    {
+      "u": "front_M",
+      "v": "front_N",
+      "weight": 22.9
+    },
+    {
+      "u": "front_N",
+      "v": "front_O",
+      "weight": 22.4
+    },
+    {
+      "u": "front_O",
+      "v": "front_P",
+      "weight": 23.1
+    },
+    {
+      "u": "front_P",
+      "v": "front_Q",
+      "weight": 22.1
+    },
+    {
+      "u": "front_Q",
+      "v": "front_R",
+      "weight": 22.6
+    },
+    {
+      "u": "front_R",
+      "v": "front_S",
+      "weight": 22.8
+    },
+    {
+      "u": "front_S",
+      "v": "front_T",
+      "weight": 23.1
+    },
+    {
+      "u": "front_T",
+      "v": "front_U",
+      "weight": 19.1
+    },
+    {
+      "u": "front_U",
+      "v": "front_V",
+      "weight": 28.4
+    },
+    {
+      "u": "front_V",
+      "v": "front_W",
+      "weight": 19.0
+    },
+    {
+      "u": "front_W",
+      "v": "front_X",
+      "weight": 20.0
+    },
+    {
+      "u": "front_W",
+      "v": "zone_soda",
+      "weight": 79.3
+    },
+    {
+      "u": "front_X",
+      "v": "front_Y",
+      "weight": 22.0
+    },
+    {
+      "u": "front_Y",
+      "v": "front_Z",
+      "weight": 21.6
+    },
+    {
+      "u": "front_Z",
+      "v": "front_sw_jct",
+      "weight": 117.8
+    },
+    {
+      "u": "front_Z",
+      "v": "zone_soda",
+      "weight": 31.6
+    },
+    {
+      "u": "front_sw_jct",
+      "v": "west_mid",
+      "weight": 82.0
+    },
+    {
+      "u": "front_sw_jct",
+      "v": "zone_charcoal",
+      "weight": 36.7
+    },
+    {
+      "u": "front_sw_jct",
+      "v": "zone_pet",
+      "weight": 79.2
+    },
+    {
+      "u": "front_sw_jct",
+      "v": "zone_soda",
+      "weight": 112.1
+    },
+    {
+      "u": "mid_1",
+      "v": "mid_2",
+      "weight": 32.4
+    },
+    {
+      "u": "mid_10",
+      "v": "mid_11",
+      "weight": 22.4
+    },
+    {
+      "u": "mid_10",
+      "v": "mid_9",
+      "weight": 22.3
+    },
+    {
+      "u": "mid_11",
+      "v": "mid_12",
+      "weight": 22.4
+    },
+    {
+      "u": "mid_12",
+      "v": "mid_13",
+      "weight": 22.4
+    },
+    {
+      "u": "mid_13",
+      "v": "mid_14",
+      "weight": 22.4
+    },
+    {
+      "u": "mid_14",
+      "v": "mid_15",
+      "weight": 22.3
+    },
+    {
+      "u": "mid_15",
+      "v": "mid_16",
+      "weight": 34.1
+    },
+    {
+      "u": "mid_16",
+      "v": "mid_17",
+      "weight": 33.9
+    },
+    {
+      "u": "mid_17",
+      "v": "mid_18",
+      "weight": 34.4
+    },
+    {
+      "u": "mid_18",
+      "v": "mid_19",
+      "weight": 31.7
+    },
+    {
+      "u": "mid_19",
+      "v": "mid_20",
+      "weight": 32.0
+    },
+    {
+      "u": "mid_2",
+      "v": "mid_3",
+      "weight": 34.7
+    },
+    {
+      "u": "mid_20",
+      "v": "mid_21",
+      "weight": 34.8
+    },
+    {
+      "u": "mid_21",
+      "v": "mid_22",
+      "weight": 22.0
+    },
+    {
+      "u": "mid_22",
+      "v": "mid_23",
+      "weight": 22.0
+    },
+    {
+      "u": "mid_23",
+      "v": "mid_24",
+      "weight": 21.0
+    },
+    {
+      "u": "mid_24",
+      "v": "west_mid",
+      "weight": 20.0
+    },
+    {
+      "u": "mid_24",
+      "v": "zone_ice_cream",
+      "weight": 21.1
+    },
+    {
+      "u": "mid_3",
+      "v": "mid_4",
+      "weight": 35.3
+    },
+    {
+      "u": "mid_4",
+      "v": "mid_5",
+      "weight": 33.5
+    },
+    {
+      "u": "mid_5",
+      "v": "mid_6",
+      "weight": 33.6
+    },
+    {
+      "u": "mid_6",
+      "v": "mid_7",
+      "weight": 22.4
+    },
+    {
+      "u": "mid_7",
+      "v": "mid_8",
+      "weight": 22.4
+    },
+    {
+      "u": "mid_8",
+      "v": "mid_9",
+      "weight": 22.4
+    },
+    {
+      "u": "north_1",
+      "v": "north_2",
+      "weight": 32.4
+    },
+    {
+      "u": "north_1",
+      "v": "zone_deli",
+      "weight": 34.3
+    },
+    {
+      "u": "north_10",
+      "v": "north_11",
+      "weight": 22.4
+    },
+    {
+      "u": "north_10",
+      "v": "north_9",
+      "weight": 22.3
+    },
+    {
+      "u": "north_10",
+      "v": "zone_chip_wall",
+      "weight": 23.6
+    },
+    {
+      "u": "north_10",
+      "v": "zone_meat",
+      "weight": 113.4
+    },
+    {
+      "u": "north_11",
+      "v": "north_12",
+      "weight": 22.4
+    },
+    {
+      "u": "north_11",
+      "v": "zone_chip_wall",
+      "weight": 6.0
+    },
+    {
+      "u": "north_12",
+      "v": "north_13",
+      "weight": 22.4
+    },
+    {
+      "u": "north_13",
+      "v": "north_14",
+      "weight": 22.4
+    },
+    {
+      "u": "north_14",
+      "v": "north_15",
+      "weight": 22.3
+    },
+    {
+      "u": "north_14",
+      "v": "zone_dairy_e",
+      "weight": 40.6
+    },
+    {
+      "u": "north_15",
+      "v": "north_16",
+      "weight": 34.1
+    },
+    {
+      "u": "north_15",
+      "v": "zone_dairy_e",
+      "weight": 34.0
+    },
+    {
+      "u": "north_16",
+      "v": "north_17",
+      "weight": 33.9
+    },
+    {
+      "u": "north_17",
+      "v": "north_18",
+      "weight": 34.4
+    },
+    {
+      "u": "north_17",
+      "v": "zone_chip_wall_w",
+      "weight": 6.0
+    },
+    {
+      "u": "north_17",
+      "v": "zone_dairy",
+      "weight": 48.0
+    },
+    {
+      "u": "north_18",
+      "v": "north_19",
+      "weight": 31.7
+    },
+    {
+      "u": "north_18",
+      "v": "zone_dairy",
+      "weight": 34.0
+    },
+    {
+      "u": "north_19",
+      "v": "north_20",
+      "weight": 32.0
+    },
+    {
+      "u": "north_2",
+      "v": "north_3",
+      "weight": 34.7
+    },
+    {
+      "u": "north_20",
+      "v": "north_21",
+      "weight": 34.8
+    },
+    {
+      "u": "north_20",
+      "v": "zone_dairy_w",
+      "weight": 44.6
+    },
+    {
+      "u": "north_21",
+      "v": "north_22",
+      "weight": 22.0
+    },
+    {
+      "u": "north_21",
+      "v": "zone_dairy_w",
+      "weight": 34.5
+    },
+    {
+      "u": "north_22",
+      "v": "north_23",
+      "weight": 22.0
+    },
+    {
+      "u": "north_23",
+      "v": "north_24",
+      "weight": 21.0
+    },
+    {
+      "u": "north_3",
+      "v": "north_4",
+      "weight": 35.3
+    },
+    {
+      "u": "north_4",
+      "v": "north_5",
+      "weight": 33.5
+    },
+    {
+      "u": "north_4",
+      "v": "zone_chip_wall_e",
+      "weight": 6.0
+    },
+    {
+      "u": "north_5",
+      "v": "north_6",
+      "weight": 33.6
+    },
+    {
+      "u": "north_6",
+      "v": "north_7",
+      "weight": 22.4
+    },
+    {
+      "u": "north_6",
+      "v": "zone_meat",
+      "weight": 38.8
+    },
+    {
+      "u": "north_7",
+      "v": "north_8",
+      "weight": 22.4
+    },
+    {
+      "u": "north_8",
+      "v": "north_9",
+      "weight": 22.4
+    },
+    {
+      "u": "west_mid",
+      "v": "zone_pet",
+      "weight": 49.8
+    },
+    {
+      "u": "zone_chip_wall",
+      "v": "zone_chip_wall_e",
+      "weight": 179.0
+    },
+    {
+      "u": "zone_chip_wall",
+      "v": "zone_chip_wall_w",
+      "weight": 157.0
+    },
+    {
+      "u": "zone_dairy",
+      "v": "zone_dairy_e",
+      "weight": 102.0
+    },
+    {
+      "u": "zone_dairy",
+      "v": "zone_dairy_w",
+      "weight": 93.0
+    },
+    {
+      "u": "zone_dairy_e",
+      "v": "zone_meat",
+      "weight": 220.0
+    },
+    {
+      "u": "zone_deli",
+      "v": "zone_meat",
+      "weight": 155.0
+    },
+    {
+      "u": "zone_liquor",
+      "v": "zone_pet",
+      "weight": 94.8
+    },
+    {
+      "u": "zone_produce",
+      "v": "zone_produce_n",
+      "weight": 81.0
+    },
+    {
+      "u": "zone_produce",
+      "v": "zone_produce_s",
+      "weight": 89.0
+    }
+  ],
+  "pack_hash": "sha256:c39afcbe45b4447c"
+}
